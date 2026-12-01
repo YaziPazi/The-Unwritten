@@ -12,14 +12,14 @@ This replaces `art/rooms/bar/`, the 320x240 bar. Keep the old folder for referen
 2. Bartender, feet at (300, 360), with a 2 native px dark band where the counter meets him. He stands on a raised step behind the counter, so the counter top cuts him at the belt and his hands rest on it.
 3. `bar_front.png`: the counter (from its back edge at y 321) and the stools. The stools are hand-drawn flat side-view pedestal stools (`source/stools.py`); the AI perspective stools were removed. The counter-front books are hand-built spines too (`source/books.py`).
 4. Contact shadows: a dark ellipse 3 character pixels tall, colour (18,8,10) with alpha 150, drawn in 3x blocks. It is 22 character pixels wide under the apprentice and 14 under Inky.
-5. Apprentice, feet at (150, 440). Inky is always drawn in front of her.
+5. Apprentice (Shroomy v3, `art/characters/shroomy_v3/shroomy_v3_front.png`), feet at (150, 440). Inky is always drawn in front of her.
 6. Inky, feet on the floor line y 440.
 7. `bar_edge_fade.png`: shadow at the right edge where the floor leaves the room.
 
 ## Making the characters sit in the light
 This is what the preview does; in Godot, use 2D lights:
 - Warm PointLight2D lights sit on the lanterns, pendant lamps, wall lamp and candles. Their positions are in `bar_layout.json`, under `lights`. The light mask affects the characters only.
-- The characters get a warm tint, and the apprentice is turned down to 0.83 brightness.
+- The characters get a warm tint, and the apprentice is turned down to 0.88 brightness.
 - One warm rim pixel goes on the side facing the nearest light, on the upper body only. The bartender gets none.
 - The contact shadows are 2 native rows deep.
 

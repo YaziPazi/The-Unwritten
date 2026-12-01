@@ -24,7 +24,9 @@
    441
   ],
   "draw": "Inky always drawn in front of her",
-  "brightness": 0.83
+  "brightness": 0.88,
+  "sprite": "art/characters/shroomy_v3/shroomy_v3_front.png",
+  "note": "Shroomy v3 redesign (front still only; idle/wave frames still need drawing for v3)"
  },
  "spawns": {
   "from_lobby": [
@@ -130,6 +132,6 @@
   ]
  },
  "character_rim": "1 native px warm rim (255,196,120 at 45%) on the edge facing the nearest light, upper half of the body only; none on the bartender",
- "contact_shadow": "2 native rows, colour (12,6,8) at 70%, about 1.5x the feet width",
+ "contact_shadow": "2 native rows, colour (12,6,8) at 70%; 20 character px wide under the apprentice, 12 under Inky",
  "camera_note": "snap the camera x to multiples of 3 so the 3x pixel grid of the room and characters stays aligned"
 }

@@ -47,7 +47,7 @@ def paste(img,a,ox,oy):
     al=a[...,3]/255; h,w=al.shape
     sub=img[oy:oy+h,ox:ox+w]; sub[:]=sub*(1-al[...,None])+a[...,:3]*al[...,None]
 bt=load(R+'bar_duo/frames/bartender_idle_south_00.png')
-sh=load(R+'bar_duo/frames/apprentice_idle_00.png')
+sh=load(R+'shroomy_v3/shroomy_v3_front.png')
 ink=load(R+'inky/hkm/inky_hkm_sheet.png')[0:32,96:120]
 def scene(ink_x,sh_x,bt_x=100,bt_feet=120):
     img=bg.copy()
@@ -56,7 +56,7 @@ def scene(ink_x,sh_x,bt_x=100,bt_feet=120):
     front=np.array(Image.open('bar_bg_native.png').convert('RGB')).astype(float)
     img[COUNTER_Y:144,45:]=front[COUNTER_Y:144,45:]
     # re-apply light pools are in bg already
-    for a,x,wc,dm in ((sh,sh_x,22,0.83),(ink,ink_x,12,1.0)):
+    for a,x,wc,dm in ((sh,sh_x,20,0.88),(ink,ink_x,12,1.0)):
         fy,fx=feet(a); ox,oy=x-fx,FLOOR-fy
         shadow(img,x,FLOOR,wc)
         paste(img,light_char(a,ox,oy,dim=dm),ox,oy)
