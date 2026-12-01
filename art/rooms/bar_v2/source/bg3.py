@@ -34,6 +34,8 @@ for lx in (124,156):
         ia[core]+=add; ia[band&(d>=0.45)&(d<1)]+=np.array(add)*0.5
 ia=np.clip(ia,0,255).astype(int)
 from stools import rail
+import books
+ia=books.draw(ia)
 ia=rail(ia)
 for c in STOOLS: ia=draw(ia,c)
 ia=np.clip(ia,0,255).astype(np.uint8)
