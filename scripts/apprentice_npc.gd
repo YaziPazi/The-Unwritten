@@ -1,6 +1,6 @@
 extends Node2D
 ## Mushroom apprentice NPC: idles, waves once (1.0 s) when Inky walks by, then goes back to idle.
-## Put this node in the lobby. Set `inky_path` to the Inky node.
+## Put this node in a room (it is in the Bar). Set `inky_path` to the Inky node.
 
 @export var inky_path: NodePath
 @export var wave_radius := 40.0      # px from the apprentice's feet

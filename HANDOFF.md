@@ -7,11 +7,42 @@ project; no ripped or paid assets.
 
 ## Run it
 
-Open this folder in Godot 4.7 and press Play (F5). You get the UDLR test room: move Inky with
-WASD, the arrow keys or the D-pad. Nothing else is wired up yet.
+Open this folder in Godot 4.7 and press Play (F5). The game starts in the **lobby** (UDLR), which has two
+doors: **Library** (back wall) and **Bar** (right wall). Both lead to HKM side-view rooms with a door on
+their left edge back to the lobby.
 
-Note: this starter was written without being run (Godot could not be run where it was made). If Godot reports
-an error on first open, fix it first.
+Controls: move with WASD, the arrow keys or the D-pad; jump with Space or pad A (HKM); crouch with S or
+Down (HKM); interact with E or Enter (doors, NPC dialogue; also closes the dialogue box).
+
+Automated play-test (walks through every door both ways, jumps, crouches, wave, both dialogues; 94 checks):
+
+    godot --path . -- --autotest                 # prints PASS/FAIL, exit code 0 if all pass
+    godot --path . -- --autotest --shots=/tmp/s  # also saves 320x240 screenshots
+
+`tests/autotest.gd` is an autoload that removes itself unless `--autotest` is passed.
+
+## Code layout (first playable slice)
+
+- `scripts/scene_manager.gd` (autoload `SceneManager`): `change_room(scene, spawn)` does a stepped fade
+  (6 steps out, 6 in, 0.05 s each), loads the room and puts Inky on `Spawns/<spawn>`. Each door's target
+  spawn is named after where Inky comes from (`from_lobby`, `from_library`, `from_bar`); `start` is used
+  when a room is opened directly. Add a room = new scene + door with `target_scene`/`target_spawn` + a
+  matching spawn marker.
+- `scripts/door.gd`: Area2D door. Touching shows a small prompt, then the fade starts after 0.35 s;
+  interact goes at once. A door ignores Inky until he has stepped off it (no bounce on spawning).
+- `scripts/dialogue.gd` (autoload `Dialogue`): placeholder text box. `scripts/talk_zone.gd`: NPC talk area.
+- `scripts/inky_udlr.gd` + `scenes/actors/inky_udlr.tscn`: top-down Inky (now a CharacterBody2D with a
+  10x6 feet collider and a Camera2D clamped to the room by `scripts/room.gd`).
+- `scripts/inky_hkm.gd` + `scenes/actors/inky_hkm.tscn`: side-view Inky. Reads every number, frame timing
+  and collider from `inky_hkm.json`. Midpoint gravity integration so the held jump peaks at 80 px.
+  Crouching stops walking; he only stands up if there is head room. Land splat effect included;
+  `run_kick` is not used yet.
+- `scripts/bartender_npc.gd`: idle; shake loop while Inky is within 56 px (finishes the loop when he
+  leaves). `scripts/apprentice_npc.gd` is unchanged and works as specified (wave 1.0 s, 4 s cooldown).
+- Rooms (`scenes/rooms/`): layers in order Background, Props, Floor, Walls, Collision, Doors, NPCs,
+  PropsFront, Inky, Spawns (documented in `scripts/room.gd`). Art layers hold placeholder ColorRects;
+  collision is separate StaticBody2D shapes, so final art can replace the placeholders without touching
+  code. The lobby floor is the real `lobby_wood_floor_96.png` tile (repeat, nearest).
 
 ## Display rules
 
@@ -52,7 +83,7 @@ an error on first open, fix it first.
     The user chose short, equal arms, so the tray at head height is intended.
     **Wave behaviour (user's decision):** `cheer` is a one-shot wave of exactly 1.0 s. When Inky walks
     by (within about 40 px), she waves once, then returns to idle. A 4 s cooldown stops her waving on loop.
-    This is implemented in `scripts/apprentice_npc.gd` (untested).
+    This is implemented in `scripts/apprentice_npc.gd` (tested in the Bar room by the autotest).
   - **Portraits:** `portraits/`. The old v2 conversion is in `_old_v2/` (do not use).
 - Saved for later characters: a masked gothic lady with a frog apprentice; a horned lantern-keeper spirit.
 
@@ -64,7 +95,7 @@ an error on first open, fix it first.
   Enter/Space/Z/A, mouse hover and click. The chosen option blinks for 0.8 s.
   Custom pen cursor (`ui_pen_cursor.png`) snapped to game pixels; the system cursor is hidden.
   Sounds: `audio/menu_select.ogg` on select (volume 0.6), `audio/menu_music.ogg` looped (0.35).
-  New Game: go to the test room.
+  New Game: go to the lobby (`scenes/rooms/lobby.tscn`).
 - **Pause menu** (`art/pause/`): **final and locked**. Read `art/pause/BUILD_NOTES.md` and `pause_layout.json`.
   The 1x composite rebuilt from the sprites with the JSON matches `final.png` exactly.
   - Options: Resume, Save, Settings, Main Menu.
@@ -78,11 +109,12 @@ an error on first open, fix it first.
 
 ## Next steps (suggested order)
 
-1. Confirm the test room runs; fix anything Godot flags.
+1. Done: lobby + Library + Bar slice with SceneManager (see above). Old `test_room` removed.
 2. Port the title screen, then the pause menu, from the layout JSONs.
 3. Save system (local `user://` saves; later Steam Cloud). Continue on the title screen.
-4. The Library lobby (UDLR) with the Librarian and the bar duo; a door into one HKM test room.
-5. HKM movement with the JSON physics; tune the feel with the user.
+4. Put the Librarian in the lobby; replace placeholder walls/doors/signs/text box with real art and a
+   pixel font (the default engine font is a stand-in).
+5. Tune the HKM feel with the user (values are the JSON's, untuned by eye).
 6. Before more art: design the core loop and the ink mechanic on paper, then build a 10-15 minute vertical slice
    and playtest it with strangers.
 

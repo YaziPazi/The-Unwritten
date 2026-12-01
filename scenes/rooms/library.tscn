@@ -1,0 +1,361 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/room.gd" id="1_r"]
+[ext_resource type="Script" path="res://scripts/spawn.gd" id="2_r"]
+[ext_resource type="Script" path="res://scripts/door.gd" id="3_r"]
+[ext_resource type="PackedScene" path="res://scenes/actors/inky_hkm.tscn" id="4_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(480, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(480, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(16, 208)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(16, 208)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
+size = Vector2(64, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
+size = Vector2(64, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7"]
+size = Vector2(72, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8"]
+size = Vector2(16, 40)
+
+[node name="Library" type="Node2D"]
+script = ExtResource("1_r")
+room_size = Vector2i(480, 240)
+
+[node name="Background" type="Node2D" parent="."]
+
+[node name="BackWall" type="ColorRect" parent="Background"]
+offset_left = 0
+offset_top = 0
+offset_right = 480
+offset_bottom = 208
+mouse_filter = 2
+color = Color(0.0784, 0.1882, 0.2275, 1.0)
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Shelf1" type="ColorRect" parent="Props"]
+offset_left = 136
+offset_top = 40
+offset_right = 192
+offset_bottom = 190
+mouse_filter = 2
+color = Color(0.2353, 0.1647, 0.1333, 1.0)
+
+[node name="Shelf2" type="ColorRect" parent="Props"]
+offset_left = 232
+offset_top = 40
+offset_right = 288
+offset_bottom = 190
+mouse_filter = 2
+color = Color(0.2353, 0.1647, 0.1333, 1.0)
+
+[node name="Shelf3" type="ColorRect" parent="Props"]
+offset_left = 328
+offset_top = 40
+offset_right = 384
+offset_bottom = 190
+mouse_filter = 2
+color = Color(0.2353, 0.1647, 0.1333, 1.0)
+
+[node name="Shelf4" type="ColorRect" parent="Props"]
+offset_left = 424
+offset_top = 40
+offset_right = 480
+offset_bottom = 190
+mouse_filter = 2
+color = Color(0.2353, 0.1647, 0.1333, 1.0)
+
+[node name="ShelfBooks1_0" type="ColorRect" parent="Props"]
+offset_left = 140
+offset_top = 48
+offset_right = 188
+offset_bottom = 72
+mouse_filter = 2
+color = Color(0.1647, 0.2902, 0.4157, 1.0)
+
+[node name="ShelfBooks1_1" type="ColorRect" parent="Props"]
+offset_left = 140
+offset_top = 84
+offset_right = 188
+offset_bottom = 108
+mouse_filter = 2
+color = Color(0.5961, 0.4235, 0.2118, 1.0)
+
+[node name="ShelfBooks1_2" type="ColorRect" parent="Props"]
+offset_left = 140
+offset_top = 120
+offset_right = 188
+offset_bottom = 144
+mouse_filter = 2
+color = Color(0.4314, 0.1412, 0.2196, 1.0)
+
+[node name="ShelfBooks1_3" type="ColorRect" parent="Props"]
+offset_left = 140
+offset_top = 156
+offset_right = 188
+offset_bottom = 180
+mouse_filter = 2
+color = Color(0.1647, 0.2902, 0.4157, 1.0)
+
+[node name="ShelfBooks2_0" type="ColorRect" parent="Props"]
+offset_left = 236
+offset_top = 48
+offset_right = 284
+offset_bottom = 72
+mouse_filter = 2
+color = Color(0.5961, 0.4235, 0.2118, 1.0)
+
+[node name="ShelfBooks2_1" type="ColorRect" parent="Props"]
+offset_left = 236
+offset_top = 84
+offset_right = 284
+offset_bottom = 108
+mouse_filter = 2
+color = Color(0.4314, 0.1412, 0.2196, 1.0)
+
+[node name="ShelfBooks2_2" type="ColorRect" parent="Props"]
+offset_left = 236
+offset_top = 120
+offset_right = 284
+offset_bottom = 144
+mouse_filter = 2
+color = Color(0.1647, 0.2902, 0.4157, 1.0)
+
+[node name="ShelfBooks2_3" type="ColorRect" parent="Props"]
+offset_left = 236
+offset_top = 156
+offset_right = 284
+offset_bottom = 180
+mouse_filter = 2
+color = Color(0.5961, 0.4235, 0.2118, 1.0)
+
+[node name="ShelfBooks3_0" type="ColorRect" parent="Props"]
+offset_left = 332
+offset_top = 48
+offset_right = 380
+offset_bottom = 72
+mouse_filter = 2
+color = Color(0.4314, 0.1412, 0.2196, 1.0)
+
+[node name="ShelfBooks3_1" type="ColorRect" parent="Props"]
+offset_left = 332
+offset_top = 84
+offset_right = 380
+offset_bottom = 108
+mouse_filter = 2
+color = Color(0.1647, 0.2902, 0.4157, 1.0)
+
+[node name="ShelfBooks3_2" type="ColorRect" parent="Props"]
+offset_left = 332
+offset_top = 120
+offset_right = 380
+offset_bottom = 144
+mouse_filter = 2
+color = Color(0.5961, 0.4235, 0.2118, 1.0)
+
+[node name="ShelfBooks3_3" type="ColorRect" parent="Props"]
+offset_left = 332
+offset_top = 156
+offset_right = 380
+offset_bottom = 180
+mouse_filter = 2
+color = Color(0.4314, 0.1412, 0.2196, 1.0)
+
+[node name="ShelfBooks4_0" type="ColorRect" parent="Props"]
+offset_left = 428
+offset_top = 48
+offset_right = 476
+offset_bottom = 72
+mouse_filter = 2
+color = Color(0.1647, 0.2902, 0.4157, 1.0)
+
+[node name="ShelfBooks4_1" type="ColorRect" parent="Props"]
+offset_left = 428
+offset_top = 84
+offset_right = 476
+offset_bottom = 108
+mouse_filter = 2
+color = Color(0.5961, 0.4235, 0.2118, 1.0)
+
+[node name="ShelfBooks4_2" type="ColorRect" parent="Props"]
+offset_left = 428
+offset_top = 120
+offset_right = 476
+offset_bottom = 144
+mouse_filter = 2
+color = Color(0.4314, 0.1412, 0.2196, 1.0)
+
+[node name="ShelfBooks4_3" type="ColorRect" parent="Props"]
+offset_left = 428
+offset_top = 156
+offset_right = 476
+offset_bottom = 180
+mouse_filter = 2
+color = Color(0.1647, 0.2902, 0.4157, 1.0)
+
+[node name="Floor" type="Node2D" parent="."]
+
+[node name="FloorBlock" type="ColorRect" parent="Floor"]
+offset_left = 0
+offset_top = 208
+offset_right = 480
+offset_bottom = 240
+mouse_filter = 2
+color = Color(0.2039, 0.1647, 0.2667, 1.0)
+
+[node name="FloorEdge" type="ColorRect" parent="Floor"]
+offset_left = 0
+offset_top = 208
+offset_right = 480
+offset_bottom = 210
+mouse_filter = 2
+color = Color(0.8157, 0.6431, 0.3294, 1.0)
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="Ceiling" type="ColorRect" parent="Walls"]
+offset_left = 0
+offset_top = 0
+offset_right = 480
+offset_bottom = 16
+mouse_filter = 2
+color = Color(0.1255, 0.0980, 0.1725, 1.0)
+
+[node name="LeftWall" type="ColorRect" parent="Walls"]
+offset_left = 0
+offset_top = 0
+offset_right = 16
+offset_bottom = 208
+mouse_filter = 2
+color = Color(0.1255, 0.0980, 0.1725, 1.0)
+
+[node name="RightWall" type="ColorRect" parent="Walls"]
+offset_left = 464
+offset_top = 0
+offset_right = 480
+offset_bottom = 208
+mouse_filter = 2
+color = Color(0.1255, 0.0980, 0.1725, 1.0)
+
+[node name="DoorFrame" type="ColorRect" parent="Walls"]
+offset_left = 0
+offset_top = 156
+offset_right = 24
+offset_bottom = 208
+mouse_filter = 2
+color = Color(0.5961, 0.4235, 0.2118, 1.0)
+
+[node name="Door" type="ColorRect" parent="Walls"]
+offset_left = 0
+offset_top = 160
+offset_right = 20
+offset_bottom = 208
+mouse_filter = 2
+color = Color(0.2745, 0.0941, 0.1647, 1.0)
+
+[node name="Platform1" type="ColorRect" parent="Walls"]
+offset_left = 112
+offset_top = 168
+offset_right = 176
+offset_bottom = 176
+mouse_filter = 2
+color = Color(0.4157, 0.3608, 0.5020, 1.0)
+
+[node name="Platform2" type="ColorRect" parent="Walls"]
+offset_left = 216
+offset_top = 128
+offset_right = 280
+offset_bottom = 136
+mouse_filter = 2
+color = Color(0.4157, 0.3608, 0.5020, 1.0)
+
+[node name="Platform3" type="ColorRect" parent="Walls"]
+offset_left = 328
+offset_top = 96
+offset_right = 400
+offset_bottom = 104
+mouse_filter = 2
+color = Color(0.4157, 0.3608, 0.5020, 1.0)
+
+[node name="DoorSign" type="Label" parent="Walls"]
+offset_left = 2
+offset_top = 146
+offset_right = 62
+offset_bottom = 158
+theme_override_colors/font_color = Color(0.9647, 0.8549, 0.5647, 1.0)
+theme_override_font_sizes/font_size = 8
+text = "LOBBY"
+
+[node name="Collision" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Floor" type="CollisionShape2D" parent="Collision"]
+position = Vector2(240.0, 224.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Collision"]
+position = Vector2(240.0, 8.0)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="Left" type="CollisionShape2D" parent="Collision"]
+position = Vector2(8.0, 104.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="Right" type="CollisionShape2D" parent="Collision"]
+position = Vector2(472.0, 104.0)
+shape = SubResource("RectangleShape2D_4")
+
+[node name="Platform1" type="CollisionShape2D" parent="Collision"]
+position = Vector2(144.0, 172.0)
+shape = SubResource("RectangleShape2D_5")
+
+[node name="Platform2" type="CollisionShape2D" parent="Collision"]
+position = Vector2(248.0, 132.0)
+shape = SubResource("RectangleShape2D_6")
+
+[node name="Platform3" type="CollisionShape2D" parent="Collision"]
+position = Vector2(364.0, 100.0)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="Doors" type="Node2D" parent="."]
+
+[node name="LobbyDoor" type="Area2D" parent="Doors"]
+position = Vector2(18, 188)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3_r")
+target_scene = "res://scenes/rooms/lobby.tscn"
+target_spawn = "from_library"
+label = "Lobby"
+prompt_offset = Vector2(10, -40)
+
+[node name="Shape" type="CollisionShape2D" parent="Doors/LobbyDoor"]
+shape = SubResource("RectangleShape2D_8")
+
+[node name="Inky" parent="." instance=ExtResource("4_r")]
+position = Vector2(44, 208)
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Spawns"]
+position = Vector2(44, 208)
+script = ExtResource("2_r")
+facing = "right"
+
+[node name="from_lobby" type="Marker2D" parent="Spawns"]
+position = Vector2(44, 208)
+script = ExtResource("2_r")
+facing = "right"

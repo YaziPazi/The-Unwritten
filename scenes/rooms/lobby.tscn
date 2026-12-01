@@ -1,0 +1,206 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/room.gd" id="1_r"]
+[ext_resource type="Script" path="res://scripts/spawn.gd" id="2_r"]
+[ext_resource type="Script" path="res://scripts/door.gd" id="3_r"]
+[ext_resource type="Texture2D" path="res://art/tiles/lobby_wood_floor_96.png" id="4_r"]
+[ext_resource type="PackedScene" path="res://scenes/actors/inky_udlr.tscn" id="5_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(672, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(16, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(16, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(672, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
+size = Vector2(28, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
+size = Vector2(8, 36)
+
+[node name="Lobby" type="Node2D"]
+script = ExtResource("1_r")
+room_size = Vector2i(672, 480)
+
+[node name="Floor" type="Node2D" parent="."]
+
+[node name="Wood" type="Sprite2D" parent="Floor"]
+texture_repeat = 2
+texture = ExtResource("4_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 672, 480)
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="BackWall" type="ColorRect" parent="Walls"]
+offset_left = 0
+offset_top = 0
+offset_right = 672
+offset_bottom = 64
+mouse_filter = 2
+color = Color(0.2039, 0.1647, 0.2667, 1.0)
+
+[node name="BackWallTop" type="ColorRect" parent="Walls"]
+offset_left = 0
+offset_top = 0
+offset_right = 672
+offset_bottom = 8
+mouse_filter = 2
+color = Color(0.1255, 0.0980, 0.1725, 1.0)
+
+[node name="Baseboard" type="ColorRect" parent="Walls"]
+offset_left = 0
+offset_top = 58
+offset_right = 672
+offset_bottom = 64
+mouse_filter = 2
+color = Color(0.2980, 0.2510, 0.3765, 1.0)
+
+[node name="LeftWall" type="ColorRect" parent="Walls"]
+offset_left = 0
+offset_top = 0
+offset_right = 16
+offset_bottom = 480
+mouse_filter = 2
+color = Color(0.1255, 0.0980, 0.1725, 1.0)
+
+[node name="RightWall" type="ColorRect" parent="Walls"]
+offset_left = 656
+offset_top = 0
+offset_right = 672
+offset_bottom = 480
+mouse_filter = 2
+color = Color(0.1255, 0.0980, 0.1725, 1.0)
+
+[node name="BottomWall" type="ColorRect" parent="Walls"]
+offset_left = 0
+offset_top = 464
+offset_right = 672
+offset_bottom = 480
+mouse_filter = 2
+color = Color(0.1255, 0.0980, 0.1725, 1.0)
+
+[node name="LibraryDoorFrame" type="ColorRect" parent="Walls"]
+offset_left = 156
+offset_top = 12
+offset_right = 196
+offset_bottom = 64
+mouse_filter = 2
+color = Color(0.5961, 0.4235, 0.2118, 1.0)
+
+[node name="LibraryDoor" type="ColorRect" parent="Walls"]
+offset_left = 160
+offset_top = 16
+offset_right = 192
+offset_bottom = 64
+mouse_filter = 2
+color = Color(0.2745, 0.0941, 0.1647, 1.0)
+
+[node name="BarDoorFrame" type="ColorRect" parent="Walls"]
+offset_left = 654
+offset_top = 236
+offset_right = 672
+offset_bottom = 284
+mouse_filter = 2
+color = Color(0.5961, 0.4235, 0.2118, 1.0)
+
+[node name="BarDoor" type="ColorRect" parent="Walls"]
+offset_left = 656
+offset_top = 240
+offset_right = 672
+offset_bottom = 280
+mouse_filter = 2
+color = Color(0.2745, 0.0941, 0.1647, 1.0)
+
+[node name="LibrarySign" type="Label" parent="Walls"]
+offset_left = 158
+offset_top = 2
+offset_right = 218
+offset_bottom = 14
+theme_override_colors/font_color = Color(0.9647, 0.8549, 0.5647, 1.0)
+theme_override_font_sizes/font_size = 8
+text = "LIBRARY"
+
+[node name="BarSign" type="Label" parent="Walls"]
+offset_left = 630
+offset_top = 222
+offset_right = 690
+offset_bottom = 234
+theme_override_colors/font_color = Color(0.9647, 0.8549, 0.5647, 1.0)
+theme_override_font_sizes/font_size = 8
+text = "BAR"
+
+[node name="Collision" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Collision"]
+position = Vector2(336.0, 32.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Left" type="CollisionShape2D" parent="Collision"]
+position = Vector2(8.0, 240.0)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="Right" type="CollisionShape2D" parent="Collision"]
+position = Vector2(664.0, 240.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="Bottom" type="CollisionShape2D" parent="Collision"]
+position = Vector2(336.0, 472.0)
+shape = SubResource("RectangleShape2D_4")
+
+[node name="Doors" type="Node2D" parent="."]
+
+[node name="LibraryDoor" type="Area2D" parent="Doors"]
+position = Vector2(176, 64)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3_r")
+target_scene = "res://scenes/rooms/library.tscn"
+target_spawn = "from_lobby"
+label = "Library"
+prompt_offset = Vector2(0, -36)
+
+[node name="Shape" type="CollisionShape2D" parent="Doors/LibraryDoor"]
+shape = SubResource("RectangleShape2D_5")
+
+[node name="BarDoor" type="Area2D" parent="Doors"]
+position = Vector2(656, 260)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3_r")
+target_scene = "res://scenes/rooms/bar.tscn"
+target_spawn = "from_lobby"
+label = "Bar"
+prompt_offset = Vector2(-26, -30)
+
+[node name="Shape" type="CollisionShape2D" parent="Doors/BarDoor"]
+shape = SubResource("RectangleShape2D_6")
+
+[node name="Inky" parent="." instance=ExtResource("5_r")]
+position = Vector2(336, 300)
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Spawns"]
+position = Vector2(336, 300)
+script = ExtResource("2_r")
+facing = "down"
+
+[node name="from_library" type="Marker2D" parent="Spawns"]
+position = Vector2(176, 96)
+script = ExtResource("2_r")
+facing = "down"
+
+[node name="from_bar" type="Marker2D" parent="Spawns"]
+position = Vector2(628, 264)
+script = ExtResource("2_r")
+facing = "left"
