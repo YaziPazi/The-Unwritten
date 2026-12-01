@@ -21,6 +21,8 @@ for _ in range(3):
         if c.max()>=4: out[y,x]=v[c.argmax()]
     idx=out
 ia=pal[idx].astype(float)
+from stools import erase, draw, STOOLS
+ia=erase(ia).astype(float)
 # --- warm light pools under the two pendant lamps (floor and counter top), stepped, dithered edge
 yy,xx=np.mgrid[0:h,0:w]
 for lx in (124,156):
@@ -30,6 +32,10 @@ for lx in (124,156):
         band=(yy>=y0)&(yy<y1)
         core=band&(d<0.45); edge=band&(d>=0.45)&(d<1)&((xx+yy)%2==0)
         ia[core]+=add; ia[band&(d>=0.45)&(d<1)]+=np.array(add)*0.5
+ia=np.clip(ia,0,255).astype(int)
+from stools import rail
+ia=rail(ia)
+for c in STOOLS: ia=draw(ia,c)
 ia=np.clip(ia,0,255).astype(np.uint8)
 # --- paintings rendered natively at this size
 F=[('lady',(505,73,540,118),True),('night_ship',(563,72,615,118),False),('willow',(642,73,693,115),False),

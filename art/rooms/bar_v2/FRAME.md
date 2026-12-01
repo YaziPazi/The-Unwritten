@@ -10,7 +10,7 @@ This replaces `art/rooms/bar/`, the 320x240 bar. Keep the old folder for referen
 ## Layers, back to front (all 852x480, place at 0,0)
 1. `bar_bg.png`: the whole room.
 2. Bartender, feet at (300, 360), with a 2 native px dark band where the counter meets him. He stands on a raised step behind the counter, so the counter top cuts him at the belt and his hands rest on it.
-3. `bar_front.png`: the counter (from its back edge at y 320) and the stools.
+3. `bar_front.png`: the counter (from its back edge at y 321) and the stools. The stools are hand-drawn flat side-view pedestal stools (`source/stools.py`); the AI perspective stools were removed.
 4. Contact shadows: a dark ellipse 3 character pixels tall, colour (18,8,10) with alpha 150, drawn in 3x blocks. It is 22 character pixels wide under the apprentice and 14 under Inky.
 5. Apprentice, feet at (150, 440). Inky is always drawn in front of her.
 6. Inky, feet on the floor line y 440.
