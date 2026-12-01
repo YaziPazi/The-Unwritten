@@ -1,0 +1,79 @@
+{
+ "room_size": [
+  853,
+  480
+ ],
+ "char_scale": 3,
+ "floor_y": 440,
+ "counter_back_edge_y": 320,
+ "counter_x": [
+  136,
+  853
+ ],
+ "bartender": {
+  "feet": [
+   300,
+   360
+  ],
+  "layer": "between bar_bg and bar_front",
+  "note": "stands on a raised step behind the counter so his waist is at the counter top"
+ },
+ "apprentice": {
+  "feet": [
+   150,
+   440
+  ],
+  "draw": "Inky always drawn in front of her"
+ },
+ "spawns": {
+  "from_lobby": [
+   800,
+   440
+  ]
+ },
+ "exits": {
+  "to_lobby": {
+   "rect": [
+    838,
+    330,
+    853,
+    440
+   ],
+   "target": "lobby",
+   "spawn": "from_bar"
+  }
+ },
+ "walk_x": [
+  12,
+  841
+ ],
+ "talk_zones": {
+  "bartender": [
+   240,
+   300,
+   360,
+   440
+  ],
+  "apprentice": [
+   110,
+   300,
+   190,
+   440
+  ]
+ },
+ "layers_back_to_front": [
+  "bar_bg.png",
+  "bartender",
+  "bar_front.png",
+  "contact shadows",
+  "apprentice",
+  "Inky",
+  "bar_edge_fade.png"
+ ],
+ "character_modulate": [
+  1.0,
+  0.88,
+  0.76
+ ],
+ "exit_note": "the floor runs off the right edge into shadow (Hollow Knight style edge exit)"
+}

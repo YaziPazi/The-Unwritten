@@ -15,9 +15,15 @@ an error on first open, fix it first.
 
 ## Display rules
 
-- Native canvas **320x240**, window 960x720, integer scaling, nearest filtering, pixel snap (set in `project.godot`).
+- **Decided (Dec 1, 2026): the game canvas is 640x480** (window 1280x960 or fullscreen), integer scaling,
+  nearest filtering, pixel snap. `project.godot` still says 320x240 and must be changed. The 320x240
+  screens (title, pause menu, talk UI) are shown at exactly 2x inside the 640x480 canvas, so their art doesn't change.
+- Mixed pixel sizes are allowed (user decision), but every object keeps one pixel size:
+  - Room backgrounds: 1 art pixel = 1 screen pixel (the lobby is 720x480, the bar is 853x480; the camera scrolls).
+  - Characters: **2x** in the UDLR lobby, **3x** in HKM side-view rooms (bigger Inky in side view, as wanted).
+  - UI: 2x.
 - Never scale pixel art by non-integer amounts. Animations are stepped (about 8-10 updates/s), not smooth tweens.
-- HKM rooms may later use a **640x480** canvas with HD Inky (48x64); this is a concept, not decided.
+- The bar is now `art/rooms/bar_v2/` (see its FRAME.md). `art/rooms/bar/` (320x240) is superseded.
 
 ## Game structure
 
