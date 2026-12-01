@@ -1,6 +1,6 @@
 {
  "room_size": [
-  853,
+  852,
   480
  ],
  "char_scale": 3,
@@ -36,7 +36,7 @@
    "rect": [
     838,
     330,
-    853,
+    852,
     440
    ],
    "target": "lobby",
@@ -45,7 +45,7 @@
  },
  "walk_x": [
   12,
-  841
+  840
  ],
  "talk_zones": {
   "bartender": [
@@ -75,5 +75,6 @@
   0.88,
   0.76
  ],
- "exit_note": "the floor runs off the right edge into shadow (Hollow Knight style edge exit)"
+ "exit_note": "the floor runs off the right edge into shadow (Hollow Knight style edge exit)",
+ "background_pixel_size": 2
 }
