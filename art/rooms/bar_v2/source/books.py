@@ -19,7 +19,7 @@ COLS={'crimson':(128,32,36),'emerald':(34,96,64),'royal':(46,62,120),'mustard':(
 GOLD=[(244,206,120),(204,156,70),(132,92,40)]
 CREAM=[(232,216,176),(196,176,134)]
 def light(x):
-    d=min(abs(x-124),abs(x-156)); return max(0.6,0.92-d/260)
+    d=min(abs(x-124),abs(x-156)); return max(0.45,0.72-d/260)
 def put(ia,x,y,col,k): ia[y,x]=[int(v*k) for v in col]
 def book(ia,x,w,top,R,style,rng,k):
     # rounded spine: highlight on the left, deep shadow on the right
