@@ -4,8 +4,8 @@
   480
  ],
  "char_scale": 3,
- "floor_y": 440,
- "counter_back_edge_y": 320,
+ "floor_y": 441,
+ "counter_back_edge_y": 321,
  "counter_x": [
   136,
   853
@@ -16,14 +16,15 @@
    360
   ],
   "layer": "between bar_bg and bar_front",
-  "note": "stands on a raised step behind the counter so his waist is at the counter top"
+  "note": "raised step behind the counter; 2 native px dark band where the counter meets him"
  },
  "apprentice": {
   "feet": [
    150,
-   440
+   441
   ],
-  "draw": "Inky always drawn in front of her"
+  "draw": "Inky always drawn in front of her",
+  "brightness": 0.83
  },
  "spawns": {
   "from_lobby": [
@@ -76,5 +77,59 @@
   0.76
  ],
  "exit_note": "the floor runs off the right edge into shadow (Hollow Knight style edge exit)",
- "background_pixel_size": 2
+ "background_pixel_size": 3,
+ "native_size": [
+  284,
+  160
+ ],
+ "lights": {
+  "note": "room-pixel coords (x3 of native). Use PointLight2D, warm (1.0,0.78,0.5), on these, with the light mask affecting characters only; CanvasModulate-style warm tint (1.0,0.88,0.76) on characters.",
+  "lanterns": [
+   [
+    156,
+    105
+   ],
+   [
+    327,
+    105
+   ],
+   [
+    468,
+    105
+   ],
+   [
+    804,
+    105
+   ]
+  ],
+  "pendants": [
+   [
+    372,
+    186
+   ],
+   [
+    468,
+    186
+   ]
+  ],
+  "wall_lamp": [
+   [
+    147,
+    216
+   ]
+  ],
+  "candles": [
+   [
+    600,
+    216
+   ],
+   [
+    720,
+    216
+   ]
+  ]
+ },
+ "character_rim": "1 native px warm rim (255,196,120 at 45%) on the edge facing the nearest light, upper half of the body only; none on the bartender",
+ "contact_shadow": "2 native rows, colour (12,6,8) at 70%, about 1.5x the feet width",
+ "camera_note": "snap the camera x to multiples of 3 so the 3x pixel grid of the room and characters stays aligned"
 }

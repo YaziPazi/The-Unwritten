@@ -3,18 +3,25 @@
 This replaces `art/rooms/bar/`, the 320x240 bar. Keep the old folder for reference only.
 
 ## Size and scale
-- Room art: 852x480, drawn with **2x2 pixels** (the native art is `source/bar_bg_native_426x240.png`; the shipped layers are that, upscaled 2x with nearest). The camera scrolls horizontally (0 to 212). The user asked for a more pixelated background (Dec 1, 2026).
+- Room art: 852x480, drawn with **3x3 pixels**: the same pixel size as the characters, so they share one grid. The native art is `source/bar_bg_native_284x160.png`; the shipped layers are that, upscaled 3x with nearest. Snap the camera to multiples of 3. The user picked this chunkier look (Dec 1, 2026).
 - Characters in this room are drawn at **3x** with nearest scaling (Inky HKM 24x32 cell becomes 72x96, the bartender 56x56 cell becomes 168x168, the apprentice 54x52 cell becomes 162x156). Mixed pixel sizes are a user decision: each object keeps one pixel size.
 - Tint characters with modulate `Color(1.0, 0.88, 0.76)` so they sit in the warm lamp light.
 
 ## Layers, back to front (all 852x480, place at 0,0)
 1. `bar_bg.png`: the whole room.
-2. Bartender, feet at (300, 360). He stands on a raised step behind the counter, so the counter top cuts him at the belt and his hands rest on it.
+2. Bartender, feet at (300, 360), with a 2 native px dark band where the counter meets him. He stands on a raised step behind the counter, so the counter top cuts him at the belt and his hands rest on it.
 3. `bar_front.png`: the counter (from its back edge at y 320) and the stools.
 4. Contact shadows: a dark ellipse 3 character pixels tall, colour (18,8,10) with alpha 150, drawn in 3x blocks. It is 22 character pixels wide under the apprentice and 14 under Inky.
 5. Apprentice, feet at (150, 440). Inky is always drawn in front of her.
 6. Inky, feet on the floor line y 440.
 7. `bar_edge_fade.png`: shadow at the right edge where the floor leaves the room.
+
+## Making the characters sit in the light
+This is what the preview does; in Godot, use 2D lights:
+- Warm PointLight2D lights sit on the lanterns, pendant lamps, wall lamp and candles. Their positions are in `bar_layout.json`, under `lights`. The light mask affects the characters only.
+- The characters get a warm tint, and the apprentice is turned down to 0.83 brightness.
+- One warm rim pixel goes on the side facing the nearest light, on the upper body only. The bartender gets none.
+- The contact shadows are 2 native rows deep.
 
 ## Gameplay data
 These live in `bar_layout.json`:
@@ -28,7 +35,9 @@ These live in `bar_layout.json`:
 - All 11 gallery paintings are original procedural pixel paintings (`source/paintings.py`, `source/paintings2.py`). None of Grok's paintings remain.
 - Check xAI's terms for commercial use of Grok images before selling the game.
 
-## Known weak spots (critic, round 2)
+## Known weak spots (critic)
+- At 3x the small paintings are only readable as shapes.
+- The ivy and wall grime are a bit noisy.
 - There's an empty dark panel behind the middle of the counter. It could take taps or a till.
 - The counter's left end has no end cap.
 - The pendant lamps throw no light pool on the floor.
