@@ -1,0 +1,376 @@
+{
+ "room_size": [
+  480,
+  320
+ ],
+ "props": [
+  {
+   "name": "armchair_left",
+   "file": "props/armchair_left.png",
+   "pos": [
+    162,
+    196
+   ],
+   "y_sort_origin": 232,
+   "collision": [
+    167,
+    220,
+    22,
+    10
+   ]
+  },
+  {
+   "name": "armchair_right",
+   "file": "props/armchair_right.png",
+   "pos": [
+    288,
+    196
+   ],
+   "y_sort_origin": 232,
+   "collision": [
+    293,
+    220,
+    22,
+    10
+   ]
+  },
+  {
+   "name": "fireside_chair",
+   "file": "props/fireside_chair.png",
+   "pos": [
+    104,
+    96
+   ],
+   "y_sort_origin": 132,
+   "collision": [
+    109,
+    120,
+    22,
+    10
+   ]
+  },
+  {
+   "name": "coffee_table",
+   "file": "props/coffee_table.png",
+   "pos": [
+    222,
+    214
+   ],
+   "y_sort_origin": 234,
+   "collision": [
+    225,
+    224,
+    30,
+    8
+   ]
+  },
+  {
+   "name": "sofa",
+   "file": "props/sofa.png",
+   "pos": [
+    204,
+    250
+   ],
+   "y_sort_origin": 274,
+   "collision": [
+    206,
+    258,
+    68,
+    14
+   ]
+  },
+  {
+   "name": "floor_lamp_left",
+   "file": "props/floor_lamp_left.png",
+   "pos": [
+    128,
+    168
+   ],
+   "y_sort_origin": 212,
+   "collision": [
+    131,
+    206,
+    12,
+    6
+   ]
+  },
+  {
+   "name": "floor_lamp_right",
+   "file": "props/floor_lamp_right.png",
+   "pos": [
+    336,
+    168
+   ],
+   "y_sort_origin": 212,
+   "collision": [
+    339,
+    206,
+    12,
+    6
+   ]
+  },
+  {
+   "name": "palm_nw",
+   "file": "props/palm_nw.png",
+   "pos": [
+    20,
+    76
+   ],
+   "y_sort_origin": 118,
+   "collision": [
+    28,
+    110,
+    14,
+    8
+   ]
+  },
+  {
+   "name": "fern_ne",
+   "file": "props/fern_ne.png",
+   "pos": [
+    440,
+    84
+   ],
+   "y_sort_origin": 112,
+   "collision": [
+    446,
+    105,
+    14,
+    8
+   ]
+  },
+  {
+   "name": "ivy_sw",
+   "file": "props/ivy_sw.png",
+   "pos": [
+    24,
+    256
+   ],
+   "y_sort_origin": 296,
+   "collision": [
+    29,
+    290,
+    12,
+    6
+   ]
+  },
+  {
+   "name": "palm_se",
+   "file": "props/palm_se.png",
+   "pos": [
+    434,
+    262
+   ],
+   "y_sort_origin": 304,
+   "collision": [
+    442,
+    296,
+    14,
+    8
+   ]
+  },
+  {
+   "name": "grandfather_clock",
+   "file": "props/grandfather_clock.png",
+   "pos": [
+    300,
+    34
+   ],
+   "y_sort_origin": 86,
+   "collision": [
+    301,
+    80,
+    18,
+    6
+   ]
+  },
+  {
+   "name": "key_rack",
+   "file": "props/key_rack.png",
+   "pos": [
+    410,
+    120
+   ],
+   "y_sort_origin": 162,
+   "collision": [
+    410,
+    154,
+    50,
+    8
+   ]
+  },
+  {
+   "name": "reception_desk",
+   "file": "props/reception_desk.png",
+   "pos": [
+    352,
+    172
+   ],
+   "y_sort_origin": 210,
+   "collision": [
+    354,
+    184,
+    100,
+    22
+   ]
+  },
+  {
+   "name": "writing_desk",
+   "file": "props/writing_desk.png",
+   "pos": [
+    20,
+    198
+   ],
+   "y_sort_origin": 230,
+   "collision": [
+    22,
+    210,
+    40,
+    16
+   ]
+  },
+  {
+   "name": "luggage_trolley",
+   "file": "props/luggage_trolley.png",
+   "pos": [
+    24,
+    126
+   ],
+   "y_sort_origin": 168,
+   "collision": [
+    28,
+    160,
+    32,
+    8
+   ]
+  },
+  {
+   "name": "bookshelf_left",
+   "file": "props/bookshelf_left.png",
+   "pos": [
+    17,
+    29
+   ],
+   "y_sort_origin": 68,
+   "collision": [
+    18,
+    64,
+    44,
+    4
+   ]
+  },
+  {
+   "name": "bookshelf_right",
+   "file": "props/bookshelf_right.png",
+   "pos": [
+    417,
+    29
+   ],
+   "y_sort_origin": 68,
+   "collision": [
+    418,
+    64,
+    44,
+    4
+   ]
+  },
+  {
+   "name": "velvet_rope",
+   "file": "props/velvet_rope.png",
+   "pos": [
+    187,
+    102
+   ],
+   "y_sort_origin": 121,
+   "collision": [
+    187,
+    116,
+    106,
+    6
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "name": "library",
+   "trigger": [
+    72,
+    66,
+    32,
+    16
+   ],
+   "target_scene": "library_room",
+   "spawn_on_return": "from_library"
+  },
+  {
+   "name": "bar",
+   "trigger": [
+    376,
+    66,
+    32,
+    16
+   ],
+   "target_scene": "bar_room",
+   "spawn_on_return": "from_bar"
+  }
+ ],
+ "spawns": {
+  "start": [
+   240,
+   196
+  ],
+  "from_library": [
+   88,
+   96
+  ],
+  "from_bar": [
+   392,
+   96
+  ]
+ },
+ "blocked": [
+  {
+   "name": "staircase",
+   "rect": [
+    190,
+    20,
+    100,
+    104
+   ],
+   "note": "Grand staircase, locked for now. Remove velvet_rope and this block when it unlocks."
+  }
+ ],
+ "walls": [
+  [
+   0,
+   0,
+   480,
+   80
+  ],
+  [
+   0,
+   0,
+   16,
+   320
+  ],
+  [
+   464,
+   0,
+   16,
+   320
+  ],
+  [
+   0,
+   304,
+   480,
+   16
+  ],
+  [
+   128,
+   70,
+   49,
+   14
+  ]
+ ],
+ "notes": "Positions are top-left in room pixels. y_sort_origin is the prop's base line for y-sorting with Inky. Collision rects are [x, y, w, h] footprints at the base of each prop."
+}
