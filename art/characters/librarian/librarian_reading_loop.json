@@ -1,0 +1,30 @@
+{
+ "cell": [
+  136,
+  116
+ ],
+ "ground_y": 112,
+ "loop": "play librarian_page_flip (4 frames), then librarian_reading_idle twice (6 s), repeat",
+ "page_flip_ms": [
+  200,
+  180,
+  150,
+  150
+ ],
+ "reading_idle_ms": [
+  700,
+  400,
+  450,
+  600,
+  400,
+  450
+ ],
+ "breathing_ms": [
+  900,
+  450,
+  500,
+  700,
+  450,
+  500
+ ]
+}

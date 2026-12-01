@@ -1,0 +1,216 @@
+{
+ "screen_pos_of_body_sprite": [
+  34,
+  178
+ ],
+ "body_sprite_size": [
+  48,
+  40
+ ],
+ "draw_order": [
+  "glow_sparkles (at body y + 36)",
+  "cushion",
+  "body",
+  "head_<pose>",
+  "eyes_<pose> (+ eye offset)",
+  "(arms are part of body)"
+ ],
+ "head": {
+  "sprite_size": [
+   24,
+   19
+  ],
+  "topleft_in_body_sprite": {
+   "idle": [
+    22,
+    1
+   ],
+   "right": [
+    22,
+    0
+   ],
+   "up_right": [
+    22,
+    0
+   ],
+   "up": [
+    22,
+    0
+   ],
+   "idle__right": [
+    22,
+    0
+   ],
+   "right__up_right": [
+    22,
+    0
+   ],
+   "up_right__up": [
+    22,
+    0
+   ]
+  },
+  "eye_overlay_built_in_shift": {
+   "idle": [
+    0,
+    1
+   ],
+   "right": [
+    0,
+    0
+   ],
+   "up_right": [
+    0,
+    0
+   ],
+   "up": [
+    0,
+    0
+   ],
+   "idle__right": [
+    0,
+    1
+   ],
+   "right__up_right": [
+    0,
+    -1
+   ],
+   "up_right__up": [
+    0,
+    -1
+   ]
+  },
+  "sources": {
+   "idle_and_right": "title seated rest head (idle_left) mirrored",
+   "up_right": "title PMID head mirrored",
+   "up": "title PTILT rigid tilt mirrored"
+  },
+  "note": "head sprites are the sheet heads with the eye pixels filled; eyes_<pose> restores them exactly (plus the cursor eye offset)"
+ },
+ "eye_offset": {
+  "range_px": [
+   -1,
+   1
+  ],
+  "formula": "ex = clamp(round((cursor.x - head.x)/60), -1, 1), ey likewise; 0 in idle"
+ },
+ "pose_angle_table": {
+  "angle": "a = atan2(head.y - cursor.y, cursor.x - head.x) in degrees (0 right, 90 up); nearest allowed direction wins (see clamp)",
+  "ranges": {
+   "right": "-150..30",
+   "up_right": "30..67.5",
+   "up": "67.5..180 and below -150"
+  },
+  "clamp": "behind/left: level or above -> up, below -> right; never a backward look",
+  "idle": "mouse only: cursor unmoved for 24 frames -> idle (resting pose). Never idle while the selection is changing or after keyboard/gamepad/touch input"
+ },
+ "bob": {
+  "amplitude_px": 1,
+  "period_frames": 120,
+  "formula": "y += round(sin(2*pi*f/120))",
+  "note": "the whole Inky + cushion moves together"
+ },
+ "breath": {
+  "period_frames": 60,
+  "formula": "head y += 1 when (f % 60) >= 33",
+  "note": "the title sprite's own breath: the head settles 1 px"
+ },
+ "legs": {
+  "files": "body_legs_near<n>_far<f>.png",
+  "kicks": "title soft dangle: near leg at frames 24 and 84, far leg 9 frames later; 3 frames per title tick (hang, mid 2, out 2, mid 2)"
+ },
+ "blink": {
+  "frames": [
+   70,
+   71,
+   72,
+   73
+  ],
+  "every": 120,
+  "file": "eyes_<pose>_closed.png"
+ },
+ "tassels": {
+  "files": "cushion_tassel_0..3.png",
+  "note": "sway 1 px on a 60-frame sine; frame k = round(sin(2*pi*f/60)) -> 0 centre, use files 0/1/2/3 sampled every 15 frames"
+ },
+ "glow": {
+  "file": "glow_sparkles_x6_every20f.png",
+  "note": "three tiny sparkles drift down out of a faint 2-step glow; no shadow (no ground)"
+ },
+ "veil": "multiply the game by 0.30 (0.25 in the outer 24 px band) and add (3,2,10); same value as pause_layout.json",
+ "preview": {
+  "cursor": "title_layers/ui_pen_cursor.png, drawn at its top-left",
+  "poses_in_gif": {
+   "idle": 0,
+   "right": 6,
+   "up_right": 81,
+   "up": 18,
+   "idle__right": 0,
+   "right__up_right": 9,
+   "up_right__up": 6
+  }
+ },
+ "build": {
+  "body_sprite_topleft": [
+   34,
+   178
+  ],
+  "body_sprite_size": [
+   48,
+   40
+  ],
+  "cushion": {
+   "screen_x0_x1": [
+    44,
+    71
+   ],
+   "screen_top_bottom": [
+    203,
+    211
+   ],
+   "note": "drawn inside the body-sprite canvas; whole group bobs together"
+  },
+  "glow": {
+   "screen_topleft": [
+    34,
+    213
+   ],
+   "size": [
+    48,
+    10
+   ],
+   "note": "soft dithered ellipse 2 px narrower than the cushion at each end"
+  },
+  "head_pivot_screen": [
+   68,
+   188
+  ],
+  "head_pivot_note": "the atan2 origin: head centre at rest (before bob)",
+  "transitions": {
+   "frames_per_in_between": 3,
+   "rule": "step one neighbour along idle-right-up_right-up per 3 frames; show the in-between for 3 frames"
+  },
+  "gaze_input_rule": "mouse: look at the cursor (pose table). keyboard / gamepad / touch (last input): look at the centre of the selected option (with this pivot: Resume, Save and Settings -> up_right, Main Menu -> right); hold that pose, never idle while the selection changes",
+  "open_pose": "right (not idle)",
+  "nod": {
+   "frames": 2,
+   "rule": "head y += 1 for 2 frames when Save is confirmed"
+  },
+  "pen_cursor": {
+   "file": "title_layers/ui_pen_cursor.png",
+   "hotspot": [
+    0,
+    0
+   ],
+   "note": "the nib is the sprite's top-left pixel"
+  }
+ },
+ "final_sprites": {
+  "body": "sprites/inky_body_near<n>_far<f>_pat<0|1>.png (24x32 cell, drawn at body pos + (22, 1))",
+  "head": "sprites/inky_head_<pose>.png at body pos + (22, 1 + head dy + breath)",
+  "eyes": "sprites/inky_eyes_<pose>_<open|closed>.png at the head position + eye offset",
+  "cushion": "sprites/inky_cushion_sway<-1|+0|+1>.png at body pos, sway = round(sin(2*pi*f/60))",
+  "dent_rim": "sprites/inky_cushion_dent_rim.png at body pos, drawn last",
+  "glow": "sprites/inky_glow_x120_strip_vertical.png: frame f is rows f*10..f*10+9, at body pos + (0, 35)"
+ }
+}

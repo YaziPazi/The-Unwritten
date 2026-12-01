@@ -1,0 +1,660 @@
+{
+ "bartender": {
+  "cell": [
+   56,
+   56
+  ],
+  "pivot": [
+   28,
+   53
+  ],
+  "pivot_note": "bottom-centre on his feet (lowest opaque row)",
+  "figure_height_px": 53,
+  "source": "user's PixelLab-style 8-direction set at native 56x56: shared palette, liquid on the fixed calm-blue ramp",
+  "directions": [
+   "south",
+   "south-east",
+   "east",
+   "north-east",
+   "north",
+   "north-west",
+   "west",
+   "south-west"
+  ],
+  "animations": {
+   "idle_south": {
+    "frames": [
+     "frames/bartender_idle_south_00.png",
+     "frames/bartender_idle_south_01.png",
+     "frames/bartender_idle_south_02.png",
+     "frames/bartender_idle_south_03.png",
+     "frames/bartender_idle_south_04.png",
+     "frames/bartender_idle_south_05.png",
+     "frames/bartender_idle_south_06.png",
+     "frames/bartender_idle_south_07.png"
+    ],
+    "ms": [
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130
+    ],
+    "loop": true,
+    "fps": 7.7
+   },
+   "idle_south-east": {
+    "frames": [
+     "frames/bartender_idle_south-east_00.png",
+     "frames/bartender_idle_south-east_01.png",
+     "frames/bartender_idle_south-east_02.png",
+     "frames/bartender_idle_south-east_03.png",
+     "frames/bartender_idle_south-east_04.png",
+     "frames/bartender_idle_south-east_05.png",
+     "frames/bartender_idle_south-east_06.png",
+     "frames/bartender_idle_south-east_07.png"
+    ],
+    "ms": [
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130
+    ],
+    "loop": true,
+    "fps": 7.7
+   },
+   "idle_east": {
+    "frames": [
+     "frames/bartender_idle_east_00.png",
+     "frames/bartender_idle_east_01.png",
+     "frames/bartender_idle_east_02.png",
+     "frames/bartender_idle_east_03.png",
+     "frames/bartender_idle_east_04.png",
+     "frames/bartender_idle_east_05.png",
+     "frames/bartender_idle_east_06.png",
+     "frames/bartender_idle_east_07.png"
+    ],
+    "ms": [
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130
+    ],
+    "loop": true,
+    "fps": 7.7
+   },
+   "idle_north-east": {
+    "frames": [
+     "frames/bartender_idle_north-east_00.png",
+     "frames/bartender_idle_north-east_01.png",
+     "frames/bartender_idle_north-east_02.png",
+     "frames/bartender_idle_north-east_03.png",
+     "frames/bartender_idle_north-east_04.png",
+     "frames/bartender_idle_north-east_05.png",
+     "frames/bartender_idle_north-east_06.png",
+     "frames/bartender_idle_north-east_07.png"
+    ],
+    "ms": [
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130
+    ],
+    "loop": true,
+    "fps": 7.7
+   },
+   "idle_north": {
+    "frames": [
+     "frames/bartender_idle_north_00.png",
+     "frames/bartender_idle_north_01.png",
+     "frames/bartender_idle_north_02.png",
+     "frames/bartender_idle_north_03.png",
+     "frames/bartender_idle_north_04.png",
+     "frames/bartender_idle_north_05.png",
+     "frames/bartender_idle_north_06.png",
+     "frames/bartender_idle_north_07.png"
+    ],
+    "ms": [
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130
+    ],
+    "loop": true,
+    "fps": 7.7
+   },
+   "idle_north-west": {
+    "frames": [
+     "frames/bartender_idle_north-west_00.png",
+     "frames/bartender_idle_north-west_01.png",
+     "frames/bartender_idle_north-west_02.png",
+     "frames/bartender_idle_north-west_03.png",
+     "frames/bartender_idle_north-west_04.png",
+     "frames/bartender_idle_north-west_05.png",
+     "frames/bartender_idle_north-west_06.png",
+     "frames/bartender_idle_north-west_07.png"
+    ],
+    "ms": [
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130
+    ],
+    "loop": true,
+    "fps": 7.7
+   },
+   "idle_west": {
+    "frames": [
+     "frames/bartender_idle_west_00.png",
+     "frames/bartender_idle_west_01.png",
+     "frames/bartender_idle_west_02.png",
+     "frames/bartender_idle_west_03.png",
+     "frames/bartender_idle_west_04.png",
+     "frames/bartender_idle_west_05.png",
+     "frames/bartender_idle_west_06.png",
+     "frames/bartender_idle_west_07.png"
+    ],
+    "ms": [
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130
+    ],
+    "loop": true,
+    "fps": 7.7
+   },
+   "idle_south-west": {
+    "frames": [
+     "frames/bartender_idle_south-west_00.png",
+     "frames/bartender_idle_south-west_01.png",
+     "frames/bartender_idle_south-west_02.png",
+     "frames/bartender_idle_south-west_03.png",
+     "frames/bartender_idle_south-west_04.png",
+     "frames/bartender_idle_south-west_05.png",
+     "frames/bartender_idle_south-west_06.png",
+     "frames/bartender_idle_south-west_07.png"
+    ],
+    "ms": [
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130
+    ],
+    "loop": true,
+    "fps": 7.7
+   },
+   "shake_south": {
+    "frames": [
+     "frames/bartender_shake_south_00.png",
+     "frames/bartender_shake_south_01.png",
+     "frames/bartender_shake_south_02.png",
+     "frames/bartender_shake_south_03.png",
+     "frames/bartender_shake_south_04.png",
+     "frames/bartender_shake_south_05.png"
+    ],
+    "ms": [
+     90,
+     90,
+     90,
+     90,
+     90,
+     90
+    ],
+    "loop": true,
+    "fps": 11.1
+   },
+   "shake_south-east": {
+    "frames": [
+     "frames/bartender_shake_south-east_00.png",
+     "frames/bartender_shake_south-east_01.png",
+     "frames/bartender_shake_south-east_02.png",
+     "frames/bartender_shake_south-east_03.png",
+     "frames/bartender_shake_south-east_04.png",
+     "frames/bartender_shake_south-east_05.png"
+    ],
+    "ms": [
+     90,
+     90,
+     90,
+     90,
+     90,
+     90
+    ],
+    "loop": true,
+    "fps": 11.1
+   },
+   "shake_east": {
+    "frames": [
+     "frames/bartender_shake_east_00.png",
+     "frames/bartender_shake_east_01.png",
+     "frames/bartender_shake_east_02.png",
+     "frames/bartender_shake_east_03.png",
+     "frames/bartender_shake_east_04.png",
+     "frames/bartender_shake_east_05.png"
+    ],
+    "ms": [
+     90,
+     90,
+     90,
+     90,
+     90,
+     90
+    ],
+    "loop": true,
+    "fps": 11.1
+   },
+   "shake_north-east": {
+    "frames": [
+     "frames/bartender_shake_north-east_00.png",
+     "frames/bartender_shake_north-east_01.png",
+     "frames/bartender_shake_north-east_02.png",
+     "frames/bartender_shake_north-east_03.png",
+     "frames/bartender_shake_north-east_04.png",
+     "frames/bartender_shake_north-east_05.png"
+    ],
+    "ms": [
+     90,
+     90,
+     90,
+     90,
+     90,
+     90
+    ],
+    "loop": true,
+    "fps": 11.1
+   },
+   "shake_north": {
+    "frames": [
+     "frames/bartender_shake_north_00.png",
+     "frames/bartender_shake_north_01.png",
+     "frames/bartender_shake_north_02.png",
+     "frames/bartender_shake_north_03.png",
+     "frames/bartender_shake_north_04.png",
+     "frames/bartender_shake_north_05.png"
+    ],
+    "ms": [
+     90,
+     90,
+     90,
+     90,
+     90,
+     90
+    ],
+    "loop": true,
+    "fps": 11.1
+   },
+   "shake_north-west": {
+    "frames": [
+     "frames/bartender_shake_north-west_00.png",
+     "frames/bartender_shake_north-west_01.png",
+     "frames/bartender_shake_north-west_02.png",
+     "frames/bartender_shake_north-west_03.png",
+     "frames/bartender_shake_north-west_04.png",
+     "frames/bartender_shake_north-west_05.png"
+    ],
+    "ms": [
+     90,
+     90,
+     90,
+     90,
+     90,
+     90
+    ],
+    "loop": true,
+    "fps": 11.1
+   },
+   "shake_west": {
+    "frames": [
+     "frames/bartender_shake_west_00.png",
+     "frames/bartender_shake_west_01.png",
+     "frames/bartender_shake_west_02.png",
+     "frames/bartender_shake_west_03.png",
+     "frames/bartender_shake_west_04.png",
+     "frames/bartender_shake_west_05.png"
+    ],
+    "ms": [
+     90,
+     90,
+     90,
+     90,
+     90,
+     90
+    ],
+    "loop": true,
+    "fps": 11.1
+   },
+   "shake_south-west": {
+    "frames": [
+     "frames/bartender_shake_south-west_00.png",
+     "frames/bartender_shake_south-west_01.png",
+     "frames/bartender_shake_south-west_02.png",
+     "frames/bartender_shake_south-west_03.png",
+     "frames/bartender_shake_south-west_04.png",
+     "frames/bartender_shake_south-west_05.png"
+    ],
+    "ms": [
+     90,
+     90,
+     90,
+     90,
+     90,
+     90
+    ],
+    "loop": true,
+    "fps": 11.1
+   },
+   "idle_cheerful_south": {
+    "frames": [
+     "frames/bartender_idle_cheerful_south_00.png",
+     "frames/bartender_idle_cheerful_south_01.png",
+     "frames/bartender_idle_cheerful_south_02.png",
+     "frames/bartender_idle_cheerful_south_03.png",
+     "frames/bartender_idle_cheerful_south_04.png",
+     "frames/bartender_idle_cheerful_south_05.png",
+     "frames/bartender_idle_cheerful_south_06.png",
+     "frames/bartender_idle_cheerful_south_07.png"
+    ],
+    "ms": [
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130
+    ],
+    "loop": true,
+    "fps": 7.7
+   },
+   "idle_charmed_south": {
+    "frames": [
+     "frames/bartender_idle_charmed_south_00.png",
+     "frames/bartender_idle_charmed_south_01.png",
+     "frames/bartender_idle_charmed_south_02.png",
+     "frames/bartender_idle_charmed_south_03.png",
+     "frames/bartender_idle_charmed_south_04.png",
+     "frames/bartender_idle_charmed_south_05.png",
+     "frames/bartender_idle_charmed_south_06.png",
+     "frames/bartender_idle_charmed_south_07.png"
+    ],
+    "ms": [
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130
+    ],
+    "loop": true,
+    "fps": 7.7
+   },
+   "idle_sour_south": {
+    "frames": [
+     "frames/bartender_idle_sour_south_00.png",
+     "frames/bartender_idle_sour_south_01.png",
+     "frames/bartender_idle_sour_south_02.png",
+     "frames/bartender_idle_sour_south_03.png",
+     "frames/bartender_idle_sour_south_04.png",
+     "frames/bartender_idle_sour_south_05.png",
+     "frames/bartender_idle_sour_south_06.png",
+     "frames/bartender_idle_sour_south_07.png"
+    ],
+    "ms": [
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130
+    ],
+    "loop": true,
+    "fps": 7.7
+   }
+  },
+  "moods": {
+   "calm": {
+    "frame": "frames/bartender_mood_calm_south.png",
+    "liquid_ramp": "LIQ",
+    "idle_loop": "idle_south"
+   },
+   "cheerful": {
+    "frame": "frames/bartender_mood_cheerful_south.png",
+    "liquid_ramp": "AMBER",
+    "idle_loop": "idle_cheerful_south"
+   },
+   "charmed": {
+    "frame": "frames/bartender_mood_charmed_south.png",
+    "liquid_ramp": "ROSE",
+    "idle_loop": "idle_charmed_south"
+   },
+   "sour": {
+    "frame": "frames/bartender_mood_sour_south.png",
+    "liquid_ramp": "SOUR",
+    "idle_loop": "idle_sour_south"
+   }
+  },
+  "liquid_note": "palette index 1-4 = liquid ramp, 5-6 = bubble eyes, 7 = blush: swap these for moods",
+  "skipped": "pour and wipe not rebuilt (the shake covers the bar flair); mood idles only for south",
+  "sheet": {
+   "file": "bartender_sheet.png",
+   "rows": [
+    "idle_south",
+    "idle_south-east",
+    "idle_east",
+    "idle_north-east",
+    "idle_north",
+    "idle_north-west",
+    "idle_west",
+    "idle_south-west",
+    "shake_south",
+    "shake_south-east",
+    "shake_east",
+    "shake_north-east",
+    "shake_north",
+    "shake_north-west",
+    "shake_west",
+    "shake_south-west",
+    "idle_cheerful_south",
+    "idle_charmed_south",
+    "idle_sour_south",
+    "moods"
+   ],
+   "cell": [
+    56,
+    56
+   ]
+  }
+ },
+ "apprentice": {
+  "cell": [
+   54,
+   52
+  ],
+  "pivot": [
+   27,
+   51
+  ],
+  "pivot_note": "bottom-centre; feet outline on the last row (ground line)",
+  "figure_height_px": 40,
+  "animations": {
+   "idle": {
+    "frames": [
+     "frames/apprentice_idle_00.png",
+     "frames/apprentice_idle_01.png",
+     "frames/apprentice_idle_02.png",
+     "frames/apprentice_idle_03.png",
+     "frames/apprentice_idle_04.png",
+     "frames/apprentice_idle_05.png",
+     "frames/apprentice_idle_06.png",
+     "frames/apprentice_idle_07.png"
+    ],
+    "ms": [
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130
+    ],
+    "loop": true,
+    "fps": 7.7
+   },
+   "carry_tray": {
+    "frames": [
+     "frames/apprentice_carry_tray_00.png",
+     "frames/apprentice_carry_tray_01.png",
+     "frames/apprentice_carry_tray_02.png",
+     "frames/apprentice_carry_tray_03.png",
+     "frames/apprentice_carry_tray_04.png",
+     "frames/apprentice_carry_tray_05.png",
+     "frames/apprentice_carry_tray_06.png",
+     "frames/apprentice_carry_tray_07.png"
+    ],
+    "ms": [
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130,
+     130
+    ],
+    "loop": true,
+    "fps": 7.7
+   },
+   "cheer": {
+    "frames": [
+     "frames/apprentice_cheer_00.png",
+     "frames/apprentice_cheer_01.png",
+     "frames/apprentice_cheer_02.png",
+     "frames/apprentice_cheer_03.png",
+     "frames/apprentice_cheer_04.png",
+     "frames/apprentice_cheer_05.png",
+     "frames/apprentice_cheer_06.png",
+     "frames/apprentice_cheer_07.png"
+    ],
+    "ms": [
+     110,
+     100,
+     90,
+     90,
+     140,
+     100,
+     100,
+     270
+    ],
+    "loop": false,
+    "fps": 8.0,
+    "then": "idle",
+    "trigger_note": "Play once (1.0 s total) when Inky comes within ~40 px, then return to idle. 4 s cooldown so she doesn't wave on loop while he stands there."
+   }
+  },
+  "sheet": {
+   "file": "apprentice_sheet.png",
+   "rows": [
+    "idle",
+    "carry_tray",
+    "cheer"
+   ]
+  }
+ },
+ "palette": {
+  "OUT": "120c18",
+  "DARK0": "20192c",
+  "DARK1": "342a44",
+  "DARK2": "4c4060",
+  "DARK3": "6a5c80",
+  "WHITE0": "88788c",
+  "WHITE1": "b8aab6",
+  "WHITE2": "ded4d6",
+  "WHITE3": "f6f0e8",
+  "GOLD0": "603e24",
+  "GOLD1": "986c36",
+  "GOLD2": "d0a454",
+  "GOLD3": "f6da90",
+  "WINE0": "46182a",
+  "WINE1": "6e2438",
+  "WINE2": "943646",
+  "WINE3": "b8565e",
+  "LIQ0": "181a52",
+  "LIQ1": "263692",
+  "LIQ2": "4066c8",
+  "LIQ3": "7eaeee",
+  "GLASS0": "545a7c",
+  "GLASS1": "949cbc",
+  "GLASS2": "d6e0f2",
+  "RED0": "5c1a28",
+  "RED1": "882834",
+  "RED2": "b03c42",
+  "RED3": "ce5c58",
+  "CREAM0": "c6aca0",
+  "CREAM1": "eedecc",
+  "GILL0": "6c5264",
+  "GILL1": "967a86",
+  "GILL2": "bea6aa",
+  "FACE0": "140c1a",
+  "FACE1": "22182a",
+  "GLOW0": "ffd696",
+  "GLOW1": "fff6d6",
+  "EYE0": "96e6ff",
+  "EYE1": "e6fcff",
+  "AMBER0": "5c2e12",
+  "AMBER1": "a05c1e",
+  "AMBER2": "d69234",
+  "AMBER3": "face78",
+  "ROSE0": "581834",
+  "ROSE1": "962c56",
+  "ROSE2": "ce5482",
+  "ROSE3": "f6a0be",
+  "SOUR0": "1c3a1a",
+  "SOUR1": "386824",
+  "SOUR2": "689634",
+  "SOUR3": "aac860",
+  "EYEAMBER0": "ffecaa",
+  "EYEAMBER1": "fffce8",
+  "EYEROSE0": "ffd6e8",
+  "EYEROSE1": "fff8fc",
+  "EYESOUR0": "d6faa0",
+  "EYESOUR1": "f6ffe2"
+ },
+ "scale": "world 320x240; Inky 24x32; bartender figure 76 px, apprentice 40 px; both cells share the bottom row as ground"
+}

@@ -1,0 +1,169 @@
+{
+ "cell": [
+  24,
+  32
+ ],
+ "facing": "right. For left, mirror the WHOLE cell (x -> 23 - x) and place it by the same cell left edge: the art is symmetric about x 11.5, so the anchor stays put and nothing shifts on a turn. Turns are instant (no turn frame).",
+ "sheet": {
+  "file": "inky_hkm_sheet.png",
+  "label_column_px": 96,
+  "rows": [
+   "idle",
+   "walk",
+   "jump_anticipation",
+   "jump_rise",
+   "jump_apex",
+   "jump_fall",
+   "land",
+   "crouch_enter",
+   "crouch_hold",
+   "crouch_exit"
+  ],
+  "note": "row r = state, frame c at x = 96 + c*24, y = r*32"
+ },
+ "frames": {
+  "idle": 4,
+  "walk": 4,
+  "jump_anticipation": 1,
+  "jump_rise": 2,
+  "jump_apex": 1,
+  "jump_fall": 2,
+  "land": 3,
+  "crouch_enter": 1,
+  "crouch_hold": 2,
+  "crouch_exit": 1
+ },
+ "ms_per_frame": {
+  "idle": [
+   350,
+   300,
+   350,
+   120
+  ],
+  "walk": [
+   80,
+   80,
+   80,
+   80
+  ],
+  "jump_anticipation": [
+   50
+  ],
+  "jump_rise": [
+   66,
+   66
+  ],
+  "jump_apex": [
+   100
+  ],
+  "jump_fall": [
+   100,
+   100
+  ],
+  "land": [
+   50,
+   66,
+   100
+  ],
+  "crouch_enter": [
+   50
+  ],
+  "crouch_hold": [
+   500,
+   500
+  ],
+  "crouch_exit": [
+   50
+  ]
+ },
+ "loops": {
+  "idle": true,
+  "walk": true,
+  "jump_fall": true,
+  "crouch_hold": true
+ },
+ "one_shot": [
+  "jump_anticipation",
+  "jump_rise",
+  "jump_apex",
+  "land",
+  "crouch_enter",
+  "crouch_exit"
+ ],
+ "anchor": {
+  "feet_line_row": 30,
+  "feet_centre_x": 11.5,
+  "note": "the cell's (11.5, 30) sits on the ground point; air frames keep the anchor, the game moves y"
+ },
+ "boxes": {
+  "collider_standing": {
+   "x": 7,
+   "y": 5,
+   "w": 10,
+   "h": 26
+  },
+  "hurtbox_standing": {
+   "x": 7,
+   "y": 8,
+   "w": 10,
+   "h": 23
+  },
+  "collider_crouch": {
+   "x": 7,
+   "y": 10,
+   "w": 10,
+   "h": 21
+  },
+  "hurtbox_crouch": {
+   "x": 7,
+   "y": 15,
+   "w": 10,
+   "h": 16
+  },
+  "note": "cell-relative, bottoms on the feet line. The collider covers the spike (top row 5) so the head never sinks into ceilings; the hurtbox is smaller and forgiving"
+ },
+ "physics": {
+  "walk_speed_px_s": 60.0,
+  "walk_anim": "4 frames x 80 ms (stride matches ~60 px/s)",
+  "jump_height_px": 80.0,
+  "gravity_px_s2": 900.0,
+  "jump_velocity_px_s": 379.5,
+  "terminal_fall_px_s": 420.0,
+  "variable_jump": "on jump release while rising, vertical speed *= 0.5",
+  "coyote_ms": 100,
+  "jump_buffer_ms": 100,
+  "frame_thresholds": {
+   "rise_1": "vy < -200 px/s (rising fast)",
+   "rise_2": "-200 <= vy < -60",
+   "apex": "|vy| < 60",
+   "fall": "vy >= 60 (loop)"
+  },
+  "anticipation": "the press jumps at once; jump_anticipation plays only as a pose on the first 50 ms if the game wants it",
+  "land": "3 frames: 50 ms squash (head -4), 66 ms rebound (head +1 above standing), 100 ms settle; walk or jump input may cancel from frame 2"
+ },
+ "jump_sequence": "jump_anticipation (1) -> jump_rise (2) -> jump_apex (1) -> jump_fall (loop) -> land (3) + land_splat effect",
+ "effects": {
+  "file": "inky_hkm_effects.png",
+  "size": [
+   24,
+   10
+  ],
+  "rows": {
+   "land_splat": 0,
+   "run_kick": 1
+  },
+  "frames": {
+   "land_splat": 4,
+   "run_kick": 3
+  },
+  "ms": 66,
+  "palette": "ink: 020206 / 07060f body, b6dcf6 glint",
+  "anchor": "bottom row of the effect on the feet line, x centre 11.5 (run_kick sits behind the back foot)"
+ },
+ "sources": {
+  "idle": "chr_protagonist idle_right (row 6) frames 0-1 + blink",
+  "walk": "chr_protagonist walk_right (row 2) frames 0-3, unchanged",
+  "others": "head = idle_right rows 0-17 pixel for pixel, moved in the cell only; torso/legs/arms in the sheet's own letters and widths"
+ },
+ "note_head": "the head is never redrawn, so the spike cannot lean or flutter on its own; the rise/fall read comes from the arms and legs"
+}

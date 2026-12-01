@@ -1,0 +1,524 @@
+{
+ "source": {
+  "sheet": "39117ae6-image.png",
+  "key_art": "c174f470-image.png"
+ },
+ "characters": {
+  "bartender": {
+   "cell": [
+    48,
+    54
+   ],
+   "pivot": "bottom-centre: (cell_w/2, cell_h-1) is the feet on the ground line",
+   "palette": [
+    "110b1a",
+    "1d1425",
+    "231c30",
+    "2a2135",
+    "312337",
+    "32293e",
+    "272253",
+    "3b2c40",
+    "4a253f",
+    "2d2a61",
+    "5e2b3c",
+    "372f67",
+    "4e3350",
+    "4e3e4f",
+    "443f80",
+    "7f4d4f",
+    "725968",
+    "54549c",
+    "6174bb",
+    "937f91",
+    "b99da1",
+    "d9c4c2",
+    "eadbd5"
+   ],
+   "source_scale_px_per_px": {
+    "frame": 3.24,
+    "turn": 6.08,
+    "head": 3.24
+   },
+   "sheet": {
+    "file": "bartender_sheet.png",
+    "rows": [
+     "idle",
+     "walk_down",
+     "walk_left",
+     "walk_up",
+     "pour",
+     "drink",
+     "gesture",
+     "shake"
+    ],
+    "cell": [
+     48,
+     54
+    ]
+   }
+  },
+  "apprentice": {
+   "cell": [
+    32,
+    32
+   ],
+   "pivot": "bottom-centre: (cell_w/2, cell_h-1) is the feet on the ground line",
+   "palette": [
+    "120b1b",
+    "181122",
+    "1f1022",
+    "20182a",
+    "301b2d",
+    "312336",
+    "4e223b",
+    "3f3043",
+    "542d44",
+    "632b40",
+    "813246",
+    "8d3b4c",
+    "9c4351",
+    "a54855",
+    "7d5c6c",
+    "ae5a5f",
+    "b29096",
+    "e1c5be",
+    "edd8cd"
+   ],
+   "source_scale_px_per_px": {
+    "frame": 3.89,
+    "turn": 6.36,
+    "head": 3.89
+   },
+   "sheet": {
+    "file": "apprentice_sheet.png",
+    "rows": [
+     "idle",
+     "idle_alt",
+     "walk_down",
+     "walk_left",
+     "walk_up",
+     "carry_tray",
+     "cheer",
+     "wave"
+    ],
+    "cell": [
+     32,
+     32
+    ]
+   }
+  }
+ },
+ "animations": {
+  "bartender": {
+   "idle": {
+    "frames": [
+     "idle_1",
+     "idle_2",
+     "idle_3",
+     "idle_2"
+    ],
+    "mirror": false,
+    "ms_per_frame": 220,
+    "loop": true
+   },
+   "walk_down": {
+    "frames": [
+     "walk_down_1",
+     "walk_down_2",
+     "walk_down_3",
+     "walk_down_2"
+    ],
+    "mirror": false,
+    "ms_per_frame": 150,
+    "loop": true
+   },
+   "walk_left": {
+    "frames": [
+     "walk_left_1",
+     "walk_left_2"
+    ],
+    "mirror": false,
+    "ms_per_frame": 180,
+    "loop": true
+   },
+   "walk_right": {
+    "frames": [
+     "walk_left_1",
+     "walk_left_2"
+    ],
+    "mirror": true,
+    "ms_per_frame": 180,
+    "loop": true
+   },
+   "walk_up": {
+    "frames": [
+     "walk_up_1",
+     "walk_up_2"
+    ],
+    "mirror": false,
+    "ms_per_frame": 180,
+    "loop": true
+   },
+   "pour": {
+    "frames": [
+     "pour_1",
+     "pour_2",
+     "pour_2",
+     "pour_1"
+    ],
+    "mirror": false,
+    "ms_per_frame": 200,
+    "loop": true
+   },
+   "drink": {
+    "frames": [
+     "drink_1",
+     "drink_2"
+    ],
+    "mirror": false,
+    "ms_per_frame": 300,
+    "loop": false
+   },
+   "gesture": {
+    "frames": [
+     "gesture_1",
+     "gesture_2"
+    ],
+    "mirror": false,
+    "ms_per_frame": 260,
+    "loop": false
+   },
+   "shake": {
+    "frames": [
+     "shake_1",
+     "shake_1b"
+    ],
+    "mirror": false,
+    "ms_per_frame": 110,
+    "loop": true
+   }
+  },
+  "apprentice": {
+   "idle": {
+    "frames": [
+     "idle_1",
+     "idle_1",
+     "idle_1b",
+     "idle_1b"
+    ],
+    "mirror": false,
+    "ms_per_frame": 260,
+    "loop": true
+   },
+   "idle_alt": {
+    "frames": [
+     "idle_2"
+    ],
+    "mirror": false,
+    "ms_per_frame": 1000,
+    "loop": true
+   },
+   "walk_down": {
+    "frames": [
+     "walk_down_1",
+     "idle_1",
+     "walk_down_2",
+     "idle_1"
+    ],
+    "mirror": false,
+    "ms_per_frame": 150,
+    "loop": true
+   },
+   "walk_left": {
+    "frames": [
+     "walk_left_1",
+     "walk_left_2"
+    ],
+    "mirror": false,
+    "ms_per_frame": 170,
+    "loop": true
+   },
+   "walk_right": {
+    "frames": [
+     "walk_left_1",
+     "walk_left_2"
+    ],
+    "mirror": true,
+    "ms_per_frame": 170,
+    "loop": true
+   },
+   "walk_up": {
+    "frames": [
+     "walk_up_1",
+     "walk_up_2"
+    ],
+    "mirror": false,
+    "ms_per_frame": 170,
+    "loop": true
+   },
+   "carry_tray": {
+    "frames": [
+     "tray_1",
+     "tray_2"
+    ],
+    "mirror": false,
+    "ms_per_frame": 220,
+    "loop": true
+   },
+   "cheer": {
+    "frames": [
+     "cheer_1",
+     "cheer_2",
+     "cheer_3",
+     "cheer_2"
+    ],
+    "mirror": false,
+    "ms_per_frame": 140,
+    "loop": true
+   },
+   "wave": {
+    "frames": [
+     "wave_1",
+     "wave_2",
+     "wave_3",
+     "wave_2"
+    ],
+    "mirror": false,
+    "ms_per_frame": 160,
+    "loop": true
+   }
+  }
+ },
+ "directions": {
+  "down": "walk_down",
+  "left": "walk_left",
+  "right": "walk_right = walk_left mirrored",
+  "up": "walk_up = the back turnaround and its mirror (2-frame stride; no back walk frames on the sheet)",
+  "still_facings": "turn_down / turn_left34 / turn_up / turn_left frames (right = mirror)"
+ },
+ "emotes": {
+  "apprentice": {
+   "head_scale_src_px": 6.05,
+   "heads": {
+    "question": {
+     "head": "apprentice_head_question.png",
+     "head_size": [
+      22,
+      17
+     ],
+     "symbol": "apprentice_symbol_question.png",
+     "symbol_offset": [
+      21,
+      -5
+     ]
+    },
+    "alarm": {
+     "head": "apprentice_head_alarm.png",
+     "head_size": [
+      21,
+      16
+     ],
+     "symbol": "apprentice_symbol_alarm.png",
+     "symbol_offset": [
+      24,
+      -4
+     ]
+    },
+    "angry": {
+     "head": "apprentice_head_angry.png",
+     "head_size": [
+      21,
+      16
+     ],
+     "symbol": "apprentice_symbol_angry.png",
+     "symbol_offset": [
+      18,
+      -3
+     ]
+    },
+    "angry_2": {
+     "head": "apprentice_head_angry_2.png",
+     "head_size": [
+      20,
+      17
+     ],
+     "symbol": "apprentice_symbol_angry_2.png",
+     "symbol_offset": [
+      18,
+      -3
+     ]
+    },
+    "sleep": {
+     "head": "apprentice_head_sleep.png",
+     "head_size": [
+      16,
+      14
+     ],
+     "symbol": "apprentice_symbol_sleep.png",
+     "symbol_offset": [
+      13,
+      -4
+     ]
+    },
+    "sparkle": {
+     "head": "apprentice_head_sparkle.png",
+     "head_size": [
+      18,
+      15
+     ],
+     "symbol": "apprentice_symbol_sparkle.png",
+     "symbol_offset": [
+      13,
+      -4
+     ]
+    }
+   },
+   "note": "head_* replaces the head+cap of the body frame (same width as the in-body cap); symbol_* is an overlay drawn at offset (dx,dy) from the head's top-left; emote_* is head+symbol combined"
+  },
+  "bartender": {
+   "head_scale_src_px": 5.67,
+   "moods": {
+    "mood_1": {
+     "file": "bartender_mood_1.png",
+     "size": [
+      15,
+      20
+     ]
+    },
+    "mood_2": {
+     "file": "bartender_mood_2.png",
+     "size": [
+      14,
+      21
+     ]
+    },
+    "mood_3": {
+     "file": "bartender_mood_3.png",
+     "size": [
+      15,
+      21
+     ]
+    },
+    "mood_4": {
+     "file": "bartender_mood_4.png",
+     "size": [
+      14,
+      21
+     ]
+    },
+    "mood_5": {
+     "file": "bartender_mood_5.png",
+     "size": [
+      14,
+      21
+     ]
+    }
+   },
+   "note": "mood_* replaces the decanter (head) of the body frame; liquid level/colour variants as drawn on the sheet; meaning of each mood not labelled on the sheet"
+  }
+ },
+ "report": {
+  "bartender": {
+   "scale": {
+    "frame": 3.24,
+    "turn": 6.08,
+    "head": 3.24
+   },
+   "clipped": {
+    "turn_down": 0,
+    "turn_left34": 0,
+    "turn_up": 0,
+    "turn_left": 0,
+    "idle_1": 0,
+    "idle_2": 0,
+    "idle_3": 0,
+    "walk_down_1": 0,
+    "walk_down_2": 0,
+    "walk_down_3": 0,
+    "walk_left_1": 0,
+    "walk_left_2": 0,
+    "drink_1": 0,
+    "drink_2": 0,
+    "gesture_1": 0,
+    "gesture_2": 0,
+    "pour_2": 0,
+    "shake_1": 0,
+    "pour_1": 0
+   },
+   "palette": [
+    "110b1a",
+    "1d1425",
+    "231c30",
+    "2a2135",
+    "312337",
+    "32293e",
+    "272253",
+    "3b2c40",
+    "4a253f",
+    "2d2a61",
+    "5e2b3c",
+    "372f67",
+    "4e3350",
+    "4e3e4f",
+    "443f80",
+    "7f4d4f",
+    "725968",
+    "54549c",
+    "6174bb",
+    "937f91",
+    "b99da1",
+    "d9c4c2",
+    "eadbd5"
+   ]
+  },
+  "apprentice": {
+   "scale": {
+    "frame": 3.892857142857143,
+    "turn": 6.357142857142857,
+    "head": 3.892857142857143
+   },
+   "clipped": {
+    "turn_down": 0,
+    "turn_left34": 0,
+    "turn_up": 0,
+    "turn_left": 0,
+    "cheer_1": 0,
+    "idle_1": 0,
+    "wave_1": 0,
+    "walk_down_1": 0,
+    "walk_left_1": 0,
+    "walk_left_2": 0,
+    "walk_down_2": 0,
+    "idle_2": 0,
+    "wave_2": 0,
+    "cheer_2": 0,
+    "wave_3": 0,
+    "tray_1": 0,
+    "tray_2": 0,
+    "cheer_3": 0
+   },
+   "palette": [
+    "120b1b",
+    "181122",
+    "1f1022",
+    "20182a",
+    "301b2d",
+    "312336",
+    "4e223b",
+    "3f3043",
+    "542d44",
+    "632b40",
+    "813246",
+    "8d3b4c",
+    "9c4351",
+    "a54855",
+    "7d5c6c",
+    "ae5a5f",
+    "b29096",
+    "e1c5be",
+    "edd8cd"
+   ]
+  }
+ }
+}
