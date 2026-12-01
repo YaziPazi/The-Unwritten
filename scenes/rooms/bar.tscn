@@ -1,357 +1,165 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/room.gd" id="1_r"]
 [ext_resource type="Script" path="res://scripts/spawn.gd" id="2_r"]
 [ext_resource type="Script" path="res://scripts/door.gd" id="3_r"]
 [ext_resource type="PackedScene" path="res://scenes/actors/inky_hkm.tscn" id="4_r"]
-[ext_resource type="Script" path="res://scripts/bartender_npc.gd" id="5_r"]
-[ext_resource type="Script" path="res://scripts/apprentice_npc.gd" id="6_r"]
-[ext_resource type="Script" path="res://scripts/talk_zone.gd" id="7_r"]
+[ext_resource type="Texture2D" path="res://art/rooms/bar/bar_floor.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://art/rooms/bar/bar_bg.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://art/rooms/bar/bar_counter.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://art/rooms/bar/bar_stools.png" id="8_r"]
+[ext_resource type="Texture2D" path="res://art/rooms/bar/bar_lamps.png" id="9_r"]
+[ext_resource type="Script" path="res://scripts/bartender_npc.gd" id="10_r"]
+[ext_resource type="Script" path="res://scripts/apprentice_npc.gd" id="11_r"]
+[ext_resource type="Script" path="res://scripts/talk_zone.gd" id="12_r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
-size = Vector2(384, 32)
+size = Vector2(320, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
-size = Vector2(384, 16)
+size = Vector2(16, 208)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
 size = Vector2(16, 208)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
-size = Vector2(16, 208)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
 size = Vector2(16, 40)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
 size = Vector2(40, 32)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7"]
-size = Vector2(32, 32)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
+size = Vector2(28, 32)
 
 [node name="Bar" type="Node2D"]
 script = ExtResource("1_r")
-room_size = Vector2i(384, 240)
-
-[node name="Background" type="Node2D" parent="."]
-
-[node name="BackWall" type="ColorRect" parent="Background"]
-offset_left = 0
-offset_top = 0
-offset_right = 384
-offset_bottom = 208
-mouse_filter = 2
-color = Color(0.1725, 0.1098, 0.1725, 1.0)
-
-[node name="Props" type="Node2D" parent="."]
-
-[node name="Shelf" type="ColorRect" parent="Props"]
-offset_left = 224
-offset_top = 88
-offset_right = 352
-offset_bottom = 94
-mouse_filter = 2
-color = Color(0.3765, 0.2431, 0.1412, 1.0)
-
-[node name="Shelf2" type="ColorRect" parent="Props"]
-offset_left = 224
-offset_top = 122
-offset_right = 352
-offset_bottom = 128
-mouse_filter = 2
-color = Color(0.3765, 0.2431, 0.1412, 1.0)
-
-[node name="Bottle0" type="ColorRect" parent="Props"]
-offset_left = 232
-offset_top = 76
-offset_right = 238
-offset_bottom = 88
-mouse_filter = 2
-color = Color(0.1647, 0.4157, 0.3529, 1.0)
-
-[node name="Bottle1" type="ColorRect" parent="Props"]
-offset_left = 248
-offset_top = 72
-offset_right = 254
-offset_bottom = 88
-mouse_filter = 2
-color = Color(0.5804, 0.1882, 0.2902, 1.0)
-
-[node name="Bottle2" type="ColorRect" parent="Props"]
-offset_left = 264
-offset_top = 76
-offset_right = 270
-offset_bottom = 88
-mouse_filter = 2
-color = Color(0.8157, 0.6431, 0.3294, 1.0)
-
-[node name="Bottle3" type="ColorRect" parent="Props"]
-offset_left = 280
-offset_top = 72
-offset_right = 286
-offset_bottom = 88
-mouse_filter = 2
-color = Color(0.2980, 0.4157, 0.6275, 1.0)
-
-[node name="Bottle4" type="ColorRect" parent="Props"]
-offset_left = 296
-offset_top = 76
-offset_right = 302
-offset_bottom = 88
-mouse_filter = 2
-color = Color(0.1647, 0.4157, 0.3529, 1.0)
-
-[node name="Bottle5" type="ColorRect" parent="Props"]
-offset_left = 312
-offset_top = 72
-offset_right = 318
-offset_bottom = 88
-mouse_filter = 2
-color = Color(0.5804, 0.1882, 0.2902, 1.0)
-
-[node name="Bottle6" type="ColorRect" parent="Props"]
-offset_left = 328
-offset_top = 76
-offset_right = 334
-offset_bottom = 88
-mouse_filter = 2
-color = Color(0.8157, 0.6431, 0.3294, 1.0)
-
-[node name="Bottle7" type="ColorRect" parent="Props"]
-offset_left = 344
-offset_top = 72
-offset_right = 350
-offset_bottom = 88
-mouse_filter = 2
-color = Color(0.2980, 0.4157, 0.6275, 1.0)
-
-[node name="Glass0" type="ColorRect" parent="Props"]
-offset_left = 236
-offset_top = 112
-offset_right = 242
-offset_bottom = 122
-mouse_filter = 2
-color = Color(0.7216, 0.6667, 0.7137, 1.0)
-
-[node name="Glass1" type="ColorRect" parent="Props"]
-offset_left = 256
-offset_top = 112
-offset_right = 262
-offset_bottom = 122
-mouse_filter = 2
-color = Color(0.7216, 0.6667, 0.7137, 1.0)
-
-[node name="Glass2" type="ColorRect" parent="Props"]
-offset_left = 276
-offset_top = 112
-offset_right = 282
-offset_bottom = 122
-mouse_filter = 2
-color = Color(0.7216, 0.6667, 0.7137, 1.0)
-
-[node name="Glass3" type="ColorRect" parent="Props"]
-offset_left = 296
-offset_top = 112
-offset_right = 302
-offset_bottom = 122
-mouse_filter = 2
-color = Color(0.7216, 0.6667, 0.7137, 1.0)
-
-[node name="Glass4" type="ColorRect" parent="Props"]
-offset_left = 316
-offset_top = 112
-offset_right = 322
-offset_bottom = 122
-mouse_filter = 2
-color = Color(0.7216, 0.6667, 0.7137, 1.0)
-
-[node name="Glass5" type="ColorRect" parent="Props"]
-offset_left = 336
-offset_top = 112
-offset_right = 342
-offset_bottom = 122
-mouse_filter = 2
-color = Color(0.7216, 0.6667, 0.7137, 1.0)
+room_size = Vector2i(320, 240)
 
 [node name="Floor" type="Node2D" parent="."]
 
-[node name="FloorBlock" type="ColorRect" parent="Floor"]
-offset_left = 0
-offset_top = 208
-offset_right = 384
-offset_bottom = 240
-mouse_filter = 2
-color = Color(0.2039, 0.1647, 0.2667, 1.0)
+[node name="BarFloor" type="Sprite2D" parent="Floor"]
+texture = ExtResource("5_r")
+centered = false
 
-[node name="FloorEdge" type="ColorRect" parent="Floor"]
-offset_left = 0
-offset_top = 208
-offset_right = 384
-offset_bottom = 210
-mouse_filter = 2
-color = Color(0.8157, 0.6431, 0.3294, 1.0)
+[node name="Background" type="Node2D" parent="."]
 
-[node name="Walls" type="Node2D" parent="."]
+[node name="BarBg" type="Sprite2D" parent="Background"]
+texture = ExtResource("6_r")
+centered = false
 
-[node name="Ceiling" type="ColorRect" parent="Walls"]
-offset_left = 0
-offset_top = 0
-offset_right = 384
-offset_bottom = 16
-mouse_filter = 2
-color = Color(0.1255, 0.0980, 0.1725, 1.0)
+[node name="Placeholder" type="Node2D" parent="."]
 
-[node name="LeftWall" type="ColorRect" parent="Walls"]
+[node name="DoorFrame" type="ColorRect" parent="Placeholder"]
 offset_left = 0
-offset_top = 0
+offset_top = 158
 offset_right = 16
-offset_bottom = 208
-mouse_filter = 2
-color = Color(0.1255, 0.0980, 0.1725, 1.0)
-
-[node name="RightWall" type="ColorRect" parent="Walls"]
-offset_left = 368
-offset_top = 0
-offset_right = 384
-offset_bottom = 208
-mouse_filter = 2
-color = Color(0.1255, 0.0980, 0.1725, 1.0)
-
-[node name="DoorFrame" type="ColorRect" parent="Walls"]
-offset_left = 0
-offset_top = 156
-offset_right = 24
 offset_bottom = 208
 mouse_filter = 2
 color = Color(0.5961, 0.4235, 0.2118, 1.0)
 
-[node name="Door" type="ColorRect" parent="Walls"]
+[node name="Door" type="ColorRect" parent="Placeholder"]
 offset_left = 0
-offset_top = 160
-offset_right = 20
+offset_top = 161
+offset_right = 13
 offset_bottom = 208
 mouse_filter = 2
-color = Color(0.2745, 0.0941, 0.1647, 1.0)
-
-[node name="DoorSign" type="Label" parent="Walls"]
-offset_left = 2
-offset_top = 146
-offset_right = 62
-offset_bottom = 158
-theme_override_colors/font_color = Color(0.9647, 0.8549, 0.5647, 1.0)
-theme_override_font_sizes/font_size = 8
-text = "LOBBY"
+color = Color(0.1020, 0.0627, 0.0941, 1.0)
 
 [node name="Collision" type="StaticBody2D" parent="."]
 collision_layer = 1
 collision_mask = 0
 
 [node name="Floor" type="CollisionShape2D" parent="Collision"]
-position = Vector2(192.0, 224.0)
+position = Vector2(160.0, 224.0)
 shape = SubResource("RectangleShape2D_1")
 
-[node name="Ceiling" type="CollisionShape2D" parent="Collision"]
-position = Vector2(192.0, 8.0)
+[node name="Left" type="CollisionShape2D" parent="Collision"]
+position = Vector2(-8.0, 104.0)
 shape = SubResource("RectangleShape2D_2")
 
-[node name="Left" type="CollisionShape2D" parent="Collision"]
-position = Vector2(8.0, 104.0)
-shape = SubResource("RectangleShape2D_3")
-
 [node name="Right" type="CollisionShape2D" parent="Collision"]
-position = Vector2(376.0, 104.0)
-shape = SubResource("RectangleShape2D_4")
+position = Vector2(328.0, 104.0)
+shape = SubResource("RectangleShape2D_3")
 
 [node name="Doors" type="Node2D" parent="."]
 
 [node name="LobbyDoor" type="Area2D" parent="Doors"]
-position = Vector2(18, 188)
+position = Vector2(8, 188)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("3_r")
 target_scene = "res://scenes/rooms/lobby.tscn"
 target_spawn = "from_bar"
 label = "Lobby"
-prompt_offset = Vector2(10, -40)
+prompt_offset = Vector2(0, -34)
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/LobbyDoor"]
-shape = SubResource("RectangleShape2D_5")
+shape = SubResource("RectangleShape2D_4")
 
 [node name="NPCs" type="Node2D" parent="."]
 
 [node name="Bartender" type="Node2D" parent="NPCs"]
-position = Vector2(288, 208)
-script = ExtResource("5_r")
+position = Vector2(160, 205)
+script = ExtResource("10_r")
 inky_path = NodePath("../../Inky")
+shake_radius = 48.0
 
 [node name="Apprentice" type="Node2D" parent="NPCs"]
-position = Vector2(196, 208)
-script = ExtResource("6_r")
+position = Vector2(250, 208)
+script = ExtResource("11_r")
 inky_path = NodePath("../../Inky")
 
 [node name="BartenderTalk" type="Area2D" parent="NPCs"]
-position = Vector2(288, 208)
+position = Vector2(160, 208)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("7_r")
-speaker = "Bartender"
-lines = PackedStringArray("Evening, little drop. What can I shake up for you?")
-prompt_offset = Vector2(0, -62)
+script = ExtResource("12_r")
+conversation = "bar_juice"
+prompt_offset = Vector2(0, -60)
 
 [node name="Shape" type="CollisionShape2D" parent="NPCs/BartenderTalk"]
 position = Vector2(0, -16)
-shape = SubResource("RectangleShape2D_6")
+shape = SubResource("RectangleShape2D_5")
 
 [node name="ApprenticeTalk" type="Area2D" parent="NPCs"]
-position = Vector2(196, 208)
+position = Vector2(250, 208)
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("7_r")
-speaker = "Apprentice"
-lines = PackedStringArray("Hi hi HI! Welcome in! Grab a seat, I'll bring a tray!")
-prompt_offset = Vector2(0, -50)
+script = ExtResource("12_r")
+conversation = "apprentice_hello"
+prompt_offset = Vector2(0, -44)
 
 [node name="Shape" type="CollisionShape2D" parent="NPCs/ApprenticeTalk"]
 position = Vector2(0, -16)
-shape = SubResource("RectangleShape2D_7")
+shape = SubResource("RectangleShape2D_6")
 
 [node name="PropsFront" type="Node2D" parent="."]
 
-[node name="Counter" type="ColorRect" parent="PropsFront"]
-offset_left = 232
-offset_top = 194
-offset_right = 344
-offset_bottom = 208
-mouse_filter = 2
-color = Color(0.4314, 0.1412, 0.2196, 1.0)
+[node name="BarCounter" type="Sprite2D" parent="PropsFront"]
+texture = ExtResource("7_r")
+centered = false
 
-[node name="CounterTop" type="ColorRect" parent="PropsFront"]
-offset_left = 228
-offset_top = 192
-offset_right = 348
-offset_bottom = 196
-mouse_filter = 2
-color = Color(0.8157, 0.6431, 0.3294, 1.0)
-
-[node name="CounterPanel" type="ColorRect" parent="PropsFront"]
-offset_left = 240
-offset_top = 199
-offset_right = 336
-offset_bottom = 205
-mouse_filter = 2
-color = Color(0.2745, 0.0941, 0.1647, 1.0)
+[node name="BarStools" type="Sprite2D" parent="PropsFront"]
+texture = ExtResource("8_r")
+centered = false
 
 [node name="Inky" parent="." instance=ExtResource("4_r")]
-position = Vector2(44, 208)
+position = Vector2(28, 208)
+
+[node name="Foreground" type="Node2D" parent="."]
+
+[node name="BarLamps" type="Sprite2D" parent="Foreground"]
+texture = ExtResource("9_r")
+centered = false
 
 [node name="Spawns" type="Node2D" parent="."]
 
 [node name="start" type="Marker2D" parent="Spawns"]
-position = Vector2(44, 208)
+position = Vector2(28, 208)
 script = ExtResource("2_r")
 facing = "right"
 
 [node name="from_lobby" type="Marker2D" parent="Spawns"]
-position = Vector2(44, 208)
+position = Vector2(28, 208)
 script = ExtResource("2_r")
 facing = "right"

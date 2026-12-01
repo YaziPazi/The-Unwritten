@@ -3,15 +3,18 @@ extends Node2D
 ## follows him but never shows outside the room.
 ##
 ## Room scene layout (keep this order so final art can replace placeholders without code changes):
-##   Background   - back wall / sky colour (placeholder ColorRects)
+##   Background   - back wall / sky colour (placeholder ColorRects; the Bar uses bar_bg.png)
 ##   Props        - background decoration (shelves, bottles), behind the walls and platforms
-##   Floor        - floor art (the lobby uses the 96x96 wood tile)
+##   Floor        - floor art (the lobby uses the 96x96 wood tile; in the Bar this is bar_floor.png,
+##                  which sits under everything)
 ##   Walls        - wall and platform art (placeholder ColorRects for now)
+##   Placeholder  - stand-in art still waiting for real art (e.g. the Bar's exit door)
 ##   Collision    - StaticBody2D with the solid shapes; invisible, independent of the art
 ##   Doors        - Door areas (scripts/door.gd)
 ##   NPCs         - characters and their talk zones
 ##   PropsFront   - furniture drawn in front of NPCs but behind Inky (the bar counter)
 ##   Inky         - the player scene for this room's mode (UDLR or HKM)
+##   Foreground   - art drawn over Inky (the Bar's pendant lamps)
 ##   Spawns       - Spawn markers, one per door, plus "start"
 
 @export var room_size := Vector2i(320, 240)

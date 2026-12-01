@@ -1,39 +1,36 @@
 extends Node2D
-## Small placeholder prompt (dark box, 1 px border, default font) shown above doors and NPCs.
-## Centred on this node's position. Swap for real UI art later; only this script draws it.
+## Small "F" prompt shown above doors and NPCs. Built from the dialogue box art (9-slice) with the
+## key letter in the game's bitmap font. Its bottom-centre sits on this node's position.
+## PLACEHOLDER look: swap for a dedicated interact-tag sprite when one exists (only this script draws it).
 
-@export var text := "":
-	set(value):
-		text = value
-		if _label:
-			_layout()
+@export var text := "F"
 
-var _panel: Panel
-var _label: Label
+const BOX_TEX := preload("res://art/ui/dialogue/dialogue_box_9slice_48.png")
+const INK := Color("2a1c2a")
+const MARGIN := 4
+
+var _box: NinePatchRect
+var _label: Control
 
 
 func _ready() -> void:
 	z_index = 20
 	visible = false
-	_panel = Panel.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color8(12, 10, 24, 230)
-	style.border_color = Color8(246, 218, 144)
-	style.set_border_width_all(1)
-	style.anti_aliasing = false
-	_panel.add_theme_stylebox_override("panel", style)
-	add_child(_panel)
-	_label = Label.new()
-	_label.add_theme_font_size_override("font_size", 8)
-	_label.add_theme_color_override("font_color", Color8(246, 240, 232))
-	_panel.add_child(_label)
-	_layout()
-
-
-func _layout() -> void:
+	var w := PixelFont.text_width(text) + 8
+	var h := 15
+	_box = NinePatchRect.new()
+	_box.texture = BOX_TEX
+	_box.patch_margin_left = MARGIN
+	_box.patch_margin_top = MARGIN
+	_box.patch_margin_right = MARGIN
+	_box.patch_margin_bottom = MARGIN
+	_box.size = Vector2(w, h)
+	_box.position = Vector2(-floori(w / 2.0), -h)
+	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_box)
+	_label = preload("res://scripts/ui/pixel_text.gd").new()
+	_label.color = INK
+	_label.wrap_width = 200
 	_label.text = text
-	_label.reset_size()
-	var size := (_label.get_minimum_size() + Vector2(6, 0)).ceil()
-	_panel.size = size
-	_panel.position = (-size / 2).floor()
-	_label.position = Vector2(3, 0)
+	_label.position = _box.position + Vector2(4, 4)
+	add_child(_label)

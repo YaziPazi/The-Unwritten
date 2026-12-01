@@ -7,19 +7,40 @@ project; no ripped or paid assets.
 
 ## Run it
 
-Open this folder in Godot 4.7 and press Play (F5). The game starts in the **lobby** (UDLR), which has two
-doors: **Library** (back wall) and **Bar** (right wall). Both lead to HKM side-view rooms with a door on
-their left edge back to the lobby.
+Open this folder in Godot 4.7 and press Play (F5). The **title screen** comes up (New Game works;
+Continue, Settings and Credits blink but have nothing behind them yet). New Game fades to the **lobby**
+(UDLR), which has two doors: **Library** (back wall) and **Bar** (right wall). Both are HKM side-view
+rooms with a door on their left edge back to the lobby.
 
 Controls: move with WASD, the arrow keys or the D-pad; jump with Space or pad A (HKM); crouch with S or
-Down (HKM); interact with E or Enter (doors, NPC dialogue; also closes the dialogue box).
+Down (HKM); interact/talk with F, Enter or pad X. Doors and NPCs show a small "F" prompt when Inky is
+close; F goes through the door / starts the conversation, and advances the text.
 
-Automated play-test (walks through every door both ways, jumps, crouches, wave, both dialogues; 94 checks):
+On a touchscreen (iPad Safari) on-screen buttons appear in rooms: D-pad bottom-left, Jump and Talk (F)
+bottom-right. During a conversation only Talk stays; tapping the text box also advances.
 
-    godot --path . -- --autotest                 # prints PASS/FAIL, exit code 0 if all pass
+### Tests
+
+    godot --path . -- --autotest                 # ~180 PASS/FAIL checks, exit code 0 if all pass
     godot --path . -- --autotest --shots=/tmp/s  # also saves 320x240 screenshots
+    # Web build in a headless browser (needs Playwright; pngjs optional):
+    python3 -m http.server 8060 --directory builds/web &
+    node tests/web_smoke.js http://localhost:8060/index.html /tmp/shots
 
-`tests/autotest.gd` is an autoload that removes itself unless `--autotest` is passed.
+`tests/autotest.gd` is an autoload that removes itself unless `--autotest` is passed. It drives the game
+with real key, joypad and touch events: title, every door both ways, HKM jump/crouch/land/coyote/buffer,
+the wave and shake, all three conversations (typing, skipping, portrait swaps), bar layer order.
+
+### Web build (iPad Safari)
+
+- Preset "Web" in `export_presets.cfg`, **thread support off** (no special server headers needed).
+  Export: `godot --headless --export-release "Web" builds/web/index.html`, then zip `builds/web/` as
+  `builds/the_unwritten_web.zip`. Needs the 4.7 web export templates (`web_nothreads_release.zip`).
+- The project uses the Compatibility renderer (required for the web).
+- The page shows a "rotate your iPad" note in portrait (CSS in the preset's `html/head_include`).
+  The canvas fills the window; Godot's integer stretch centres the 320x240 game with black bars.
+- On web builds `SceneManager` publishes `window.unwritten = {scene, busy, inky, touch, dialogue}` for the
+  browser test.
 
 ## Code layout (first playable slice)
 
@@ -28,21 +49,33 @@ Automated play-test (walks through every door both ways, jumps, crouches, wave, 
   spawn is named after where Inky comes from (`from_lobby`, `from_library`, `from_bar`); `start` is used
   when a room is opened directly. Add a room = new scene + door with `target_scene`/`target_spawn` + a
   matching spawn marker.
-- `scripts/door.gd`: Area2D door. Touching shows a small prompt, then the fade starts after 0.35 s;
-  interact goes at once. A door ignores Inky until he has stepped off it (no bounce on spawning).
-- `scripts/dialogue.gd` (autoload `Dialogue`): placeholder text box. `scripts/talk_zone.gd`: NPC talk area.
-- `scripts/inky_udlr.gd` + `scenes/actors/inky_udlr.tscn`: top-down Inky (now a CharacterBody2D with a
-  10x6 feet collider and a Camera2D clamped to the room by `scripts/room.gd`).
+- `scripts/door.gd`: Area2D door; shows the F prompt while touched; interact goes through.
+- `scripts/dialogue.gd` (autoload `Dialogue`): visual-novel talk scenes. Conversations are data in
+  `data/conversations.json` (lists of `{speaker, portrait, text}`), portraits in `data/portraits.json`
+  (texture or animated sheet, integer scale, x position measured from the mock-ups, bottom-anchored).
+  Dim = #0b0810 at 47 % (measured from the mock-ups), portrait slides 0.25 s ease-out in whole pixels,
+  one portrait node only (swaps slide the old one out first), 9-slice box at (6,180) 190x54, tail at
+  (195,194), text at (15,190) wrapped to 172 px, 40 chars/s, continue arrow at (181,224).
+- `scripts/ui/pixel_font.gd` + `pixel_text.gd`: the "Marginalia" bitmap font (`art/title/ui_font.png`),
+  glyph table copied from `ui_font_data.md` into `data/ui_font.json`, with the smart-quote rule.
+- `scripts/talk_zone.gd`: NPC talk area (conversation id). `scripts/prompt_bubble.gd`: the "F" prompt
+  (PLACEHOLDER look: dialogue 9-slice + font; replace with an interact-tag sprite later).
+- `scripts/ui/touch_controls.gd` (autoload `TouchControls`): on-screen buttons, sends InputEventActions.
+- `scripts/title_screen.gd` + `scenes/title.tscn`: title from `art/title/` layers and `title_layout.json`
+  (flame + glow, steam, page corner, seated Inky state table, motes, menu with pen cursor, 0.8 s blink,
+  menu sounds). Not ported yet: star sparkles, glint, watcher eyes, menu ink drips, custom mouse cursor.
+- `scripts/inky_udlr.gd` + `scenes/actors/inky_udlr.tscn`: top-down Inky (CharacterBody2D, 10x6 feet
+  collider, Camera2D clamped to the room by `scripts/room.gd`).
 - `scripts/inky_hkm.gd` + `scenes/actors/inky_hkm.tscn`: side-view Inky. Reads every number, frame timing
   and collider from `inky_hkm.json`. Midpoint gravity integration so the held jump peaks at 80 px.
   Crouching stops walking; he only stands up if there is head room. Land splat effect included;
   `run_kick` is not used yet.
-- `scripts/bartender_npc.gd`: idle; shake loop while Inky is within 56 px (finishes the loop when he
+- `scripts/bartender_npc.gd`: idle; shake loop while Inky is within 48 px (finishes the loop when he
   leaves). `scripts/apprentice_npc.gd` is unchanged and works as specified (wave 1.0 s, 4 s cooldown).
-- Rooms (`scenes/rooms/`): layers in order Background, Props, Floor, Walls, Collision, Doors, NPCs,
-  PropsFront, Inky, Spawns (documented in `scripts/room.gd`). Art layers hold placeholder ColorRects;
-  collision is separate StaticBody2D shapes, so final art can replace the placeholders without touching
-  code. The lobby floor is the real `lobby_wood_floor_96.png` tile (repeat, nearest).
+  `scripts/librarian_npc.gd`: breathing loop with the JSON's `breathing_ms`.
+- Rooms (`scenes/rooms/`): layer order documented in `scripts/room.gd`. Lobby and Library walls,
+  platforms and shelves are placeholder ColorRects; collision is separate StaticBody2D shapes. The Bar
+  uses the finished `art/rooms/bar/` layers per `FRAME.md`; its exit door is a placeholder rectangle.
 
 ## Display rules
 
@@ -109,8 +142,9 @@ Automated play-test (walks through every door both ways, jumps, crouches, wave, 
 
 ## Next steps (suggested order)
 
-1. Done: lobby + Library + Bar slice with SceneManager (see above). Old `test_room` removed.
-2. Port the title screen, then the pause menu, from the layout JSONs.
+1. Done: lobby + Library + Bar slice, SceneManager, talk system, touch controls, web build.
+2. Title screen: finish the remaining animations (stars, glint, watcher eyes, drips, pen cursor). Then
+   port the pause menu from its layout JSON.
 3. Save system (local `user://` saves; later Steam Cloud). Continue on the title screen.
 4. Put the Librarian in the lobby; replace placeholder walls/doors/signs/text box with real art and a
    pixel font (the default engine font is a stand-in).

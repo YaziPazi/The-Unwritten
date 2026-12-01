@@ -1,0 +1,13 @@
+{
+ "_note": "Conversations by id. Each line: speaker (name, for later name plates), portrait (a key in portraits.json), text. Straight quotes become curly ones automatically.",
+ "librarian_hello": [
+  {"speaker": "Librarian", "portrait": "librarian", "text": "Oh hello little Inky, here for a story?"}
+ ],
+ "bar_juice": [
+  {"speaker": "Bartender", "portrait": "bartender_blue", "text": "Sorry mate, you're a little small for a drink! I do however have some refreshing juices if you'd like."},
+  {"speaker": "Apprentice", "portrait": "apprentice", "text": "Take the Powder Pear juice! It's delicious!!!"}
+ ],
+ "apprentice_hello": [
+  {"speaker": "Apprentice", "portrait": "apprentice", "text": "Take the Powder Pear juice! It's delicious!!!"}
+ ]
+}

@@ -53,6 +53,23 @@ func change_room(scene_path: String, spawn_name: String) -> void:
 	busy = false
 
 
+## Web builds only: publish a little state to the page (window.unwritten) so a browser test can
+## see which screen is up. Does nothing on other platforms.
+func _process(_delta: float) -> void:
+	if not OS.has_feature("web"):
+		return
+	var room := get_tree().current_scene
+	var p := get_player()
+	var state := {
+		"scene": room.name if room else "",
+		"busy": busy,
+		"inky": [p.global_position.x, p.global_position.y] if p else [],
+		"touch": TouchControls.active and TouchControls._root.visible,
+		"dialogue": Dialogue.is_open,
+	}
+	JavaScriptBridge.eval("window.unwritten = %s;" % JSON.stringify(state), true)
+
+
 func get_player() -> Node2D:
 	return get_tree().get_first_node_in_group("player") as Node2D
 

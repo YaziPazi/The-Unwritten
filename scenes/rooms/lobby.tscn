@@ -167,7 +167,7 @@ script = ExtResource("3_r")
 target_scene = "res://scenes/rooms/library.tscn"
 target_spawn = "from_lobby"
 label = "Library"
-prompt_offset = Vector2(0, -36)
+prompt_offset = Vector2(0, -30)
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/LibraryDoor"]
 shape = SubResource("RectangleShape2D_5")
@@ -180,7 +180,7 @@ script = ExtResource("3_r")
 target_scene = "res://scenes/rooms/bar.tscn"
 target_spawn = "from_lobby"
 label = "Bar"
-prompt_offset = Vector2(-26, -30)
+prompt_offset = Vector2(-20, -24)
 
 [node name="Shape" type="CollisionShape2D" parent="Doors/BarDoor"]
 shape = SubResource("RectangleShape2D_6")

@@ -1,0 +1,18 @@
+{
+ "_note": "Talk-scene portraits. 'x' is the left edge on the 320x240 screen (measured from the mock-ups); every portrait is bottom-anchored (its bottom row sits on y 240, minus 'bottom_pad' empty rows). Animated portraits give a sheet, frame size, frame count, per-frame ms and an integer scale.",
+ "bartender": {"texture": "res://art/characters/bar_duo/portraits/bartender_portrait_blue.png", "x": 127},
+ "bartender_blue": {"texture": "res://art/characters/bar_duo/portraits/bartender_portrait_blue.png", "x": 127},
+ "bartender_pink": {"texture": "res://art/characters/bar_duo/portraits/bartender_portrait_pink.png", "x": 127},
+ "bartender_red": {"texture": "res://art/characters/bar_duo/portraits/bartender_portrait_red.png", "x": 127},
+ "bartender_yellow": {"texture": "res://art/characters/bar_duo/portraits/bartender_portrait_yellow.png", "x": 127},
+ "apprentice": {"texture": "res://art/characters/bar_duo/portraits/apprentice_portrait.png", "x": 187},
+ "librarian": {
+  "texture": "res://art/characters/librarian/librarian_breathing.png",
+  "frame_size": [136, 116],
+  "frames": 6,
+  "ms": [900, 450, 500, 700, 450, 500],
+  "scale": 2,
+  "bottom_pad": 3,
+  "x": 56
+ }
+}
