@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_pause"]
+[ext_resource type="Shader" path="res://shaders/pause_veil.gdshader" id="2_veil"]
+[ext_resource type="AudioStream" path="res://audio/menu_select.ogg" id="3_select"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_veil"]
+shader = ExtResource("2_veil")
+shader_parameter/amount = 1.0
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 50
+script = ExtResource("1_pause")
+
+[node name="Veil" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_veil")
+offset_right = 640.0
+offset_bottom = 480.0
+mouse_filter = 2
+
+[node name="Art" type="Node2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="SelectSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_select")

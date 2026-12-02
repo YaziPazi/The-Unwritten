@@ -1,0 +1,358 @@
+extends CanvasLayer
+## Talk scenes (autoload "Talk"), drawn in the 320x240 UI space and shown at 2x.
+## The room dims, the speaker's big portrait slides in from the right (0.25 s, ease-out, whole
+## pixels) and the 9-slice text box sits in front of it. Only one portrait is ever on screen: when
+## the speaker changes, the old portrait slides out before the new one slides in.
+## The text types out at 40 letters/s; F (interact) finishes the line, then goes to the next one.
+## While a line types, the speaker's talk blip plays (HANDOFF.md, "Talk blips").
+## Layout measured from references/previews/rooms/talk_mockup_*_3x.png.
+
+signal finished
+
+const SCREEN := Vector2i(320, 240)
+const BOX_RECT := Rect2i(6, 180, 190, 54)
+const BOX_MARGIN := 8
+const TAIL_POS := Vector2i(195, 194)
+const TEXT_POS := Vector2i(15, 190)
+const TEXT_WRAP := 172
+const ARROW_POS := Vector2i(181, 224)
+const INK := Color("2a1c2a")
+const DIM_COLOR := Color("0b0810")
+const DIM_ALPHA := 0.47
+const DIM_STEPS := 6
+const SLIDE_TIME := 0.25
+const CHARS_PER_SECOND := 40.0
+const ARROW_FRAME_TIME := 0.25
+const BLIP_VOLUME := 0.5
+const BLIP_INTERVAL := 0.1  # bartender and Shroomy: one blip every 0.1 s, overlapping
+const LIBRARIAN_EVERY := 3  # the Librarian: every 3rd letter, random file, pitch +-8 %
+const LIBRARIAN_PITCH := 0.08
+const BLIPS := "res://audio/_placeholders_noncommercial/"
+
+const BOX: Texture2D = preload("res://art/ui/dialogue/dialogue_box_9slice_48.png")
+const TAIL: Texture2D = preload("res://art/ui/dialogue/dialogue_tail.png")
+const ARROWS := [preload("res://art/ui/dialogue/continue_arrow_0.png"), preload("res://art/ui/dialogue/continue_arrow_1.png")]
+const FONT_TEX: Texture2D = preload("res://art/title/ui_font.png")
+const FONT: JSON = preload("res://data/ui_font.json")
+const LIBRARIAN_LOOP: JSON = preload("res://art/characters/librarian/librarian_reading_loop.json")
+
+# Portraits: x is the left edge on the 320x240 screen; all are bottom-anchored on y 240.
+# The Librarian has no portrait art yet, so his breathing sheet stands in at 2x (as the earlier build did).
+const PORTRAITS := {
+	"bartender": {"texture": preload("res://art/characters/bar_duo/portraits/bartender_portrait.png"), "x": 127},
+	"shroomy": {"texture": preload("res://art/characters/bar_duo/portraits/apprentice_portrait.png"), "x": 187},
+	"librarian": {"texture": preload("res://art/characters/librarian/librarian_breathing.png"),
+			"frame": Vector2i(136, 116), "frames": 6, "scale": 2, "bottom_pad": 3, "x": 56},
+}
+
+enum State { IDLE, SLIDE_IN, TYPING, WAITING, SLIDE_OUT, CLOSING }
+
+var active := false  # true from start() until the closing fade has finished
+
+var _state := State.IDLE
+var _lines: Array = []
+var _line := 0
+var _speaker := ""  # speaker whose portrait is on screen ("" = none)
+var _portrait_x := float(SCREEN.x)
+var _slide_from := 0.0
+var _slide_to := 0.0
+var _t := 0.0
+var _dim_step := 0
+var _chars := 0.0
+var _shown := 0  # letters shown so far in the current line
+var _arrow_t := 0.0
+var _start_frame := -1
+var _layout: Array = []  # [char, x, y] per character of the current line
+var _blip_t := 0.0
+var _letters := 0  # letters typed in the current line (for the Librarian's every-3rd rule)
+var _blips: Array[AudioStreamPlayer] = []
+var _breath_frame := 0
+var _breath_t := 0.0
+var _rng := RandomNumberGenerator.new()
+var _streams := {}
+
+@onready var _ui: Node2D = $Ui
+
+
+func _ready() -> void:
+	_ui.draw.connect(_draw_ui)
+	_streams["bartender"] = _load_blips(["bartender_blip.ogg"])
+	_streams["shroomy"] = _load_blips(["shroomy_blip.ogg"])
+	_streams["librarian"] = _load_blips(range(1, 7).map(func(i): return "librarian_blip_%02d.ogg" % i))
+
+
+## The blips are non-commercial placeholders that export builds leave out: talk stays silent then.
+func _load_blips(files: Array) -> Array:
+	var out := []
+	for f in files:
+		if ResourceLoader.exists(BLIPS + f):
+			out.append(load(BLIPS + f))
+	return out
+
+
+## Plays a conversation: an Array of {"speaker": "librarian" | "bartender" | "shroomy" | "", "text": ...}.
+## A speaker of "" shows the box with no portrait and no blips (room messages).
+func start(lines: Array) -> void:
+	if active or lines.is_empty():
+		return
+	active = true
+	_lines = lines
+	_line = 0
+	_speaker = ""
+	_dim_step = 0
+	_start_frame = Engine.get_process_frames()
+	_begin_line()
+
+
+func _begin_line() -> void:
+	var who: String = _lines[_line].get("speaker", "")
+	_layout = _layout_text(_smart_quotes(_lines[_line]["text"]))
+	_chars = 0.0
+	_shown = 0
+	_letters = 0
+	_blip_t = 0.0
+	if who != _speaker and _speaker != "":
+		_slide(State.SLIDE_OUT, _portrait_x, SCREEN.x)
+	elif who != _speaker:
+		_speaker = who
+		_enter_portrait()
+	else:
+		_state = State.TYPING
+
+
+func _enter_portrait() -> void:
+	if _speaker == "" or not PORTRAITS.has(_speaker):
+		_state = State.TYPING
+		return
+	_slide(State.SLIDE_IN, SCREEN.x, PORTRAITS[_speaker]["x"])
+
+
+func _slide(state: State, from: float, to: float) -> void:
+	_state = state
+	_slide_from = from
+	_slide_to = to
+	_portrait_x = from
+	_t = 0.0
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not active or not event.is_action_pressed("interact"):
+		return
+	get_viewport().set_input_as_handled()
+	if Engine.get_process_frames() == _start_frame:
+		return  # the press that opened the talk
+	match _state:
+		State.TYPING:
+			_chars = _layout.size()
+			_finish_typing()
+		State.WAITING:
+			_next()
+
+
+func _next() -> void:
+	_line += 1
+	if _line < _lines.size():
+		_begin_line()
+		return
+	_layout = []
+	if _speaker != "" and PORTRAITS.has(_speaker):
+		_slide(State.CLOSING, _portrait_x, SCREEN.x)
+	else:
+		_state = State.CLOSING
+		_t = SLIDE_TIME
+
+
+func _finish_typing() -> void:
+	_shown = _layout.size()
+	_state = State.WAITING
+	_arrow_t = 0.0
+	_stop_blips()
+
+
+func _process(delta: float) -> void:
+	if not active:
+		return
+	_step_breath(delta)
+	match _state:
+		State.SLIDE_IN, State.SLIDE_OUT, State.CLOSING:
+			_t += delta
+			var k := minf(_t / SLIDE_TIME, 1.0)
+			var e := 1.0 - pow(1.0 - k, 3.0)  # ease-out
+			_portrait_x = roundf(lerpf(_slide_from, _slide_to, e))
+			if _state != State.CLOSING:
+				_dim_step = mini(_dim_step + 1, DIM_STEPS)
+			else:
+				_dim_step = int(roundf(DIM_STEPS * (1.0 - k)))
+			if k >= 1.0:
+				_end_slide()
+		State.TYPING:
+			_dim_step = mini(_dim_step + 1, DIM_STEPS)
+			_type(delta)
+		State.WAITING:
+			_arrow_t += delta
+	_ui.queue_redraw()
+
+
+func _end_slide() -> void:
+	match _state:
+		State.SLIDE_IN:
+			_state = State.TYPING
+		State.SLIDE_OUT:
+			_speaker = _lines[_line].get("speaker", "")
+			_enter_portrait()
+		State.CLOSING:
+			_state = State.IDLE
+			_speaker = ""
+			active = false
+			_ui.queue_redraw()
+			finished.emit()
+
+
+func _type(delta: float) -> void:
+	var before := _shown
+	_chars = minf(_chars + delta * CHARS_PER_SECOND, _layout.size())
+	_shown = int(_chars)
+	if _speaker == "librarian":
+		for i in range(before, _shown):
+			var c: String = _layout[i][0]
+			if _is_letter(c):
+				_letters += 1
+				if _letters % LIBRARIAN_EVERY == 1:  # the first letter, then every 3rd
+					_blip("librarian", 1.0 + _rng.randf_range(-LIBRARIAN_PITCH, LIBRARIAN_PITCH))
+	elif _speaker in ["bartender", "shroomy"]:
+		_blip_t -= delta
+		if _blip_t <= 0.0:
+			_blip(_speaker, 1.0)
+			_blip_t += BLIP_INTERVAL
+	if _shown >= _layout.size():
+		_finish_typing()
+
+
+func _blip(who: String, pitch: float) -> void:
+	var pool: Array = _streams[who]
+	if pool.is_empty():
+		return
+	var p := AudioStreamPlayer.new()
+	p.stream = pool[_rng.randi() % pool.size()]
+	p.pitch_scale = pitch
+	p.volume_db = linear_to_db(BLIP_VOLUME)
+	add_child(p)
+	_blips.append(p)
+	p.finished.connect(func():
+		_blips.erase(p)
+		p.queue_free())
+	p.play()
+
+
+func _stop_blips() -> void:
+	for p in _blips:
+		p.stop()
+		p.queue_free()
+	_blips.clear()
+
+
+func _is_letter(c: String) -> bool:
+	return c.to_lower() != c.to_upper() or (c >= "0" and c <= "9")
+
+
+func _step_breath(delta: float) -> void:
+	var ms: Array = LIBRARIAN_LOOP.data["breathing_ms"]
+	_breath_t += delta * 1000.0
+	while _breath_t >= float(ms[_breath_frame]):
+		_breath_t -= float(ms[_breath_frame])
+		_breath_frame = (_breath_frame + 1) % ms.size()
+
+
+# --- Text --------------------------------------------------------------------------------------
+
+## Straight quotes become the font's curly ones (ui_font_data.md: opening after a line start, space,
+## "(", "[", "-" or an em dash; closing otherwise). An apostrophe is the closing single quote.
+func _smart_quotes(text: String) -> String:
+	var out := ""
+	for i in text.length():
+		var c := text[i]
+		if c == "'" or c == "\"":
+			var prev := text[i - 1] if i > 0 else " "
+			var opening := prev in [" ", "(", "[", "-", "—", "\n"]
+			if c == "'":
+				c = "‘" if opening else "’"
+			else:
+				c = "“" if opening else "”"
+		out += c
+	return out
+
+
+func _glyph(c: String) -> Array:
+	var g: Dictionary = FONT.data["glyphs"]
+	return g.get(c, g[FONT.data["fallback"]])
+
+
+## Lays the line out word by word, wrapping at TEXT_WRAP px. Returns [char, x, y] per character.
+func _layout_text(text: String) -> Array:
+	var out := []
+	var x := 0
+	var y := 0
+	var advance := int(FONT.data["lineAdvance"])
+	for word in text.split(" "):
+		var w := 0
+		for c in word:
+			w += int(_glyph(c)[2]) + 1
+		if x > 0 and x + w - 1 > TEXT_WRAP:
+			x = 0
+			y += advance
+		elif x > 0:
+			out.append([" ", x, y])
+			x += int(_glyph(" ")[2]) + 1
+		for c in word:
+			out.append([c, x, y])
+			x += int(_glyph(c)[2]) + 1
+	return out
+
+
+# --- Drawing (320x240 space; the Ui node is scaled 2x) ------------------------------------------
+
+func _draw_ui() -> void:
+	if not active:
+		return
+	_ui.draw_rect(Rect2(Vector2.ZERO, SCREEN), Color(DIM_COLOR, DIM_ALPHA * _dim_step / DIM_STEPS))
+	if _speaker != "" and PORTRAITS.has(_speaker):
+		_draw_portrait(PORTRAITS[_speaker])
+	if _state == State.CLOSING:
+		return
+	_draw_box(BOX_RECT)
+	if _speaker != "":
+		_ui.draw_texture(TAIL, Vector2(TAIL_POS))
+	for i in mini(_shown, _layout.size()):
+		var ch: Array = _layout[i]
+		if ch[0] == " ":
+			continue
+		var g := _glyph(ch[0])
+		_ui.draw_texture_rect_region(FONT_TEX, Rect2(TEXT_POS.x + ch[1], TEXT_POS.y + ch[2] - 2, g[2], 10),
+				Rect2(g[0], g[1], g[2], 10), INK)
+	if _state == State.WAITING:
+		_ui.draw_texture(ARROWS[int(_arrow_t / ARROW_FRAME_TIME) % 2], Vector2(ARROW_POS))
+
+
+func _draw_portrait(p: Dictionary) -> void:
+	var tex: Texture2D = p["texture"]
+	var zoom := int(p.get("scale", 1))
+	var region := Rect2(Vector2.ZERO, tex.get_size())
+	if p.has("frame"):
+		var f: Vector2i = p["frame"]
+		region = Rect2(_breath_frame % int(p["frames"]) * f.x, 0, f.x, f.y)
+	var size := region.size * zoom
+	var y := SCREEN.y - size.y + int(p.get("bottom_pad", 0)) * zoom
+	_ui.draw_texture_rect_region(tex, Rect2(Vector2(_portrait_x, y), size), region)
+
+
+func _draw_box(r: Rect2i) -> void:
+	var m := BOX_MARGIN
+	var src: Vector2 = BOX.get_size()
+	var xs := [0, m, src.x - m, src.x]
+	var ys := [0, m, src.y - m, src.y]
+	var dx := [r.position.x, r.position.x + m, r.end.x - m, r.end.x]
+	var dy := [r.position.y, r.position.y + m, r.end.y - m, r.end.y]
+	for j in 3:
+		for i in 3:
+			_ui.draw_texture_rect_region(BOX, Rect2(dx[i], dy[j], dx[i + 1] - dx[i], dy[j + 1] - dy[j]),
+					Rect2(xs[i], ys[j], xs[i + 1] - xs[i], ys[j + 1] - ys[j]))

@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/scene_manager.gd" id="1_sm"]
+
+[node name="SceneManager" type="CanvasLayer"]
+layer = 100
+script = ExtResource("1_sm")
+
+[node name="Black" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 480.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

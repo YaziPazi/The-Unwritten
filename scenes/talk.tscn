@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/talk.gd" id="1_talk"]
+
+[node name="Talk" type="CanvasLayer"]
+layer = 40
+script = ExtResource("1_talk")
+
+[node name="Ui" type="Node2D" parent="."]
+scale = Vector2(2, 2)
