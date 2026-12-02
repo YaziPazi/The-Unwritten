@@ -24,6 +24,8 @@ Code map:
 - `scripts/inky_udlr.gd` (lobby, collides with the layout rectangles), `scripts/inky_hkm.gd` (side view, every
   number from `inky_hkm.json`; also the ladder climb).
 - `scripts/bartender_npc.gd`, `scripts/apprentice_npc.gd` (Shroomy), `scripts/librarian_npc.gd`.
+- `scripts/floating_books.gd`: the library and loft books hover (sprites cut out of the backgrounds; see
+  `art/rooms/library_v2/FRAME.md`).
 - Lighting: `scripts/lit_sprite.gd` + `shaders/character_light.gdshader` (warm tint, 1 px lamp-side rim),
   `scripts/contact_shadow.gd` (2 rows). The bar uses its JSON lamps; the lobby, library and loft lamps are
   estimated from the art (listed in each room script).

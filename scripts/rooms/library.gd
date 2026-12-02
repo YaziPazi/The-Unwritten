@@ -3,6 +3,7 @@ extends HkmRoom
 ## front: library_bg.png, the Librarian, library_front.png (the desk), Inky.
 ## The square door on the left leads to the lobby (Up or F). At the ladder's bottom zone, Up makes Inky
 ## climb along climb_path_native; at the top the screen fades and the loft loads.
+## The floating books are separate sprites that hover (scripts/floating_books.gd).
 
 const LAYOUT: JSON = preload("res://art/rooms/library_v2/library_layout.json")
 const DIR := "res://art/rooms/library_v2/"
@@ -19,6 +20,7 @@ func _build() -> void:
 	size_native = Vector2(layout["room_native_size"][0], layout["room_native_size"][1])
 	lamps.assign(LAMPS)
 	add_layer(load(DIR + "library_bg.png"))
+	add_child(FloatingBooks.new("library"))
 	var librarian := LibrarianNpc.new()
 	librarian.room = self
 	librarian.setup(Vector2(layout["librarian"]["feet"][0], layout["librarian"]["feet"][1]))

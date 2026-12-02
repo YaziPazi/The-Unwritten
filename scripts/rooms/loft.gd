@@ -16,6 +16,7 @@ func _build() -> void:
 	size_native = Vector2(layout["room_native_size"][0], layout["room_native_size"][1])
 	lamps.assign(LAMPS)
 	add_layer(load(DIR + "loft_bg.png"))
+	add_child(FloatingBooks.new("loft"))
 	add_inky(layout["floor_y"], layout["walk_x"])
 
 
