@@ -84,6 +84,12 @@ an error on first open, fix it first.
   - Inky on the floating cushion: his head looks at the cursor, clamped to a quarter turn; with keyboard or
     gamepad he looks at the selected option.
   - The ink moves on a 10 Hz stepped clock.
+- **Talk blips** (text sounds, like Undertale / Animal Crossing): while a talk box types out, play the speaker's
+  blip about every 2nd letter (the Librarian: every 3rd), choosing a random file from the speaker's set, pitch
+  randomised by ±8 %, volume 0.5, no blip on spaces and punctuation. Sets so far:
+  - Librarian: `audio/_placeholders_noncommercial/librarian_blip_01-06.ogg`. **Placeholder only (CC BY-NC):
+    never ship it.** See that folder's README.
+  - Bartender, Shroomy and Inky: not made yet (the user will record or make his own).
 - **Moon**: the broken moon is core lore. Its crack map must always match the title screen's moon
   (`title_screen.py` geometry is reflected in the art). Use the same crack everywhere.
 
