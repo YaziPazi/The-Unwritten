@@ -129,7 +129,9 @@ Code map:
 1. ~~Confirm the test room runs.~~ ~~Port the title screen and pause menu.~~ Done.
 2. ~~Playable slice: lobby, bar, library, loft, talk scenes.~~ Done (Dec 2026). Open points: Shroomy v3 needs idle
    and wave frames (the wave is a 1 px hop placeholder); the Librarian needs a portrait (his breathing sheet
-   stands in at 2x); Inky needs a climb animation (he uses his idle frame on the ladder).
+   stands in at 2x); Inky climbs using his back-view walk frames from `inky_udlr_sheet.png` (no ground shadow), one rung per foot
+   step; a critic pass scored it 3/10 because his hands never grab a rung: proper climb frames with a raised
+   arm (head pasted unchanged, short arms) would fix that.
 3. Save system (local `user://` saves; later Steam Cloud). Continue on the title screen.
 4. The Library lobby (UDLR) with the Librarian and the bar duo; a door into one HKM test room.
 5. HKM movement with the JSON physics; tune the feel with the user.

@@ -11,7 +11,13 @@ const DATA: JSON = preload("res://art/characters/inky/hkm/inky_hkm.json")
 const SHEET := preload("res://art/characters/inky/hkm/inky_hkm_sheet.png")
 const EFFECTS := preload("res://art/characters/inky/hkm/inky_hkm_effects.png")
 const ANCHOR := Vector2(12, 31)  # cell point on the feet
-const CLIMB_SPEED := 30.0  # native px/s up the ladder
+# Climbing: his back view from the top-down sheet (walk-up row, 4 frames), arms and legs alternating.
+# Row 31 (the baked ground shadow) is left off. He steps up one rung on the frames where a foot steps
+# (0 and 2) and holds on the others, so his feet land on the rungs instead of sliding past them.
+const CLIMB_SHEET := preload("res://art/characters/inky/inky_udlr_sheet.png")
+const CLIMB_ROW_Y := 96
+const CLIMB_FRAMES := 4
+const CLIMB_FRAME_TIME := 0.125  # 8 frames/s
 
 var feet := Vector2.ZERO
 var floor_y := 0.0
@@ -48,6 +54,8 @@ var _coyote_time := 0.1
 var _buffer_time := 0.1
 
 var _sprite: LitSprite
+var _shadow: ContactShadow
+var _climb_frame := 0
 
 
 func _ready() -> void:
@@ -66,7 +74,8 @@ func _ready() -> void:
 	_terminal = p["terminal_fall_px_s"]
 	_coyote_time = p["coyote_ms"] / 1000.0
 	_buffer_time = p["jump_buffer_ms"] / 1000.0
-	add_child(ContactShadow.new(12))
+	_shadow = ContactShadow.new(12)
+	add_child(_shadow)
 	_sprite = LitSprite.new()
 	_sprite.offset = -ANCHOR
 	add_child(_sprite)
@@ -82,10 +91,7 @@ func place(p: Vector2) -> void:
 
 func _physics_process(delta: float) -> void:
 	if climbing:
-		_play("idle")  # no climb animation yet
-		_advance(delta)
-		_sync()
-		return
+		return  # climb() drives him
 	var locked := room.input_blocked()
 	var move := 0.0
 	var want_crouch := false
@@ -206,9 +212,14 @@ func _sync() -> void:
 	position = feet.round() * Room.S
 	if _sprite == null:
 		return
-	_sprite.flip_h = facing == "left"
-	var row: int = _rows[_anim]
-	_sprite.show_frame(SHEET, Rect2(_label_px + _frame * _cell.x, row * _cell.y, _cell.x, _cell.y))
+	_shadow.visible = not climbing
+	if climbing:
+		_sprite.flip_h = false
+		_sprite.show_frame(CLIMB_SHEET, Rect2(_climb_frame * _cell.x, CLIMB_ROW_Y, _cell.x, _cell.y - 1))
+	else:
+		_sprite.flip_h = facing == "left"
+		var row: int = _rows[_anim]
+		_sprite.show_frame(SHEET, Rect2(_label_px + _frame * _cell.x, row * _cell.y, _cell.x, _cell.y))
 	if room:
 		room.light_sprite(_sprite, feet)
 
@@ -233,17 +244,20 @@ func _spawn_land_splat() -> void:
 	fx.play()
 
 
-## Moves him along a native polyline at CLIMB_SPEED; returns when he reaches the end.
-func climb(path: Array[Vector2]) -> void:
+## Climbs him up a list of footholds (native px, one per rung, bottom to top): a step to the next rung
+## on each foot-step frame, a hold on the frames between. Returns when he stands on the last one.
+func climb(rungs: Array[Vector2]) -> void:
 	climbing = true
 	crouching = false
 	_on_floor = true
 	_vy = 0.0
-	for i in range(1, path.size()):
-		var target := path[i]
-		while feet.distance_to(target) > 0.5:
-			var dt := get_physics_process_delta_time()
-			feet = feet.move_toward(target, CLIMB_SPEED * dt)
-			await get_tree().physics_frame
-	feet = path[path.size() - 1]
+	_climb_frame = 0
 	_sync()
+	var next := 0
+	while next < rungs.size():
+		await get_tree().create_timer(CLIMB_FRAME_TIME, false, true).timeout
+		_climb_frame = (_climb_frame + 1) % CLIMB_FRAMES
+		if _climb_frame % 2 == 0:
+			feet = rungs[next]
+			next += 1
+		_sync()

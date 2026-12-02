@@ -8,6 +8,9 @@ extends HkmRoom
 const LAYOUT: JSON = preload("res://art/rooms/library_v2/library_layout.json")
 const DIR := "res://art/rooms/library_v2/"
 const LIBRARIAN_LINE := "Oh hello little Inky, here for a story?"
+# The ladder's rungs, measured from library_bg: top edges at y 192, 185, ... 17 (every 7 native px).
+const FIRST_RUNG_Y := 192.0
+const RUNG_PITCH := 7.0
 # Lamps for the character rim, estimated from the art (the layout has none): the chandelier, the
 # balcony sconces, the two lamps by the door, the lamp between the shelves and the desk lamp.
 const LAMPS := [Vector2(275, 40), Vector2(30, 60), Vector2(48, 62), Vector2(15, 158), Vector2(48, 158),
@@ -52,10 +55,20 @@ func _climb() -> void:
 	if inky.climbing:
 		return
 	var ladder: Dictionary = layout["ladder"]
-	var path: Array[Vector2] = [inky.feet]
-	for p in ladder["climb_path_native"]:
-		path.append(Vector2(p[0], p[1]))
-	await inky.climb(path)
+	var path: Array = ladder["climb_path_native"]
+	var bottom := Vector2(path[0][0], path[0][1])
+	var top := Vector2(path[path.size() - 1][0], path[path.size() - 1][1])
+	# One foothold per rung, on the ladder's centreline (the climb path), x snapped per rung so the
+	# lean never makes him jitter sideways.
+	var rungs: Array[Vector2] = []
+	var y := FIRST_RUNG_Y
+	while y > top.y:
+		var x := bottom.x + (y - bottom.y) * (top.x - bottom.x) / (top.y - bottom.y)
+		rungs.append(Vector2(roundf(x), y))
+		y -= RUNG_PITCH
+	rungs.append(top)
+	inky.place(bottom)
+	await inky.climb(rungs)
 	SceneManager.goto(ladder["target"], ladder["spawn"])
 
 
