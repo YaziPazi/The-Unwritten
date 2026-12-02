@@ -17,6 +17,7 @@ You get the title screen; New Game starts in the lobby (spawn `start`).
   crouch. F talks (bartender, Shroomy, Librarian) and advances/skips the text. Library: Up or F at the door
   goes back; Up at the ladder climbs to the loft. Loft: Down at the hatch goes back down, F at the bed rests.
 - P, Esc or Start: pause menu (only in rooms, not during a talk or a fade).
+- Settings: from the title screen or the pause menu (see Screens, Settings).
 
 Code map:
 - `scripts/room.gd` (base: native px, 3x drawing, camera snapped to 3 px and clamped, spawns, lamps, saving),
@@ -31,15 +32,27 @@ Code map:
   `art/rooms/library_v2/FRAME.md`).
 - Lighting: `scripts/lit_sprite.gd` + `shaders/character_light.gdshader` (warm tint, 1 px lamp-side rim),
   `scripts/contact_shadow.gd` (2 rows).
-- Autoloads: `SceneManager` (stepped fade, room loading, spawns), `Talk` (talk scenes + blips), `PauseMenu`,
-  `SaveGame` (placeholder: room, mode and position in `user://save.json`; Continue loads it).
+- Autoloads: `Settings` (first: loads `user://settings.cfg` and applies it at boot), `SaveGame` (placeholder:
+  room, mode and position in `user://save.json`; Continue loads it), `SceneManager` (stepped fade, room loading,
+  spawns), `Talk` (talk scenes + blips), `PauseMenu`, `SettingsMenu` (the Settings screen).
+- Renderer: **Compatibility (OpenGL 3)**, `rendering_method="gl_compatibility"` (producer-approved, Dec 2026).
+  Checked: the title screen is pixel-identical before and after; room, talk and pause screenshots differ only
+  by animation timing (same amount as two runs of one build). Note: this machine has no Vulkan, so the old
+  Forward+ setting was already falling back to OpenGL here; it has not been compared on a Vulkan GPU.
+- Audio buses (`default_bus_layout.tres`): Master, with Music, SFX and Voice sending to it. Every player sets its
+  bus: menu music -> Music; menu select (title, pause, settings) -> SFX; talk blips -> Voice. New players must
+  set one too, or the Settings volumes won't reach them.
 - `export_presets.cfg`: Windows preset; `audio/_placeholders_noncommercial/*`, `tests/*` and `references/*` are
   excluded (talk is silent in an export; checked by exporting a .pck and listing it).
 - `tests/playtest.tscn`: scripted playtest of the whole slice (title, every door, ladder, hatch, talks and
-  blips, pause Save / Main Menu, Continue). Run `godot --headless --path . res://tests/playtest.tscn`; it
+  blips, pause Save / Main Menu, Continue, and Settings: open/close from both menus, every page, buses, window
+  size, text speed in a real talk, rebinding with swap and Esc cancel, settings.cfg written and re-applied,
+  broken file fallback, Reset keys, mouse clicks). It backs up and restores the player's own settings.cfg. Run `godot --headless --path . res://tests/playtest.tscn`; it
   prints PASS/FAIL and exits with the number of failures. Without `--headless` it also saves screenshots to
   `user://playtest_shots/`.
 - Talk lines longer than 3 rows are split into pages (after the last full sentence that fits); F goes on.
+- The talk box types at the Settings text speed: Slow 20, Normal 40, Fast 80 letters/s, Instant = the whole
+  line at once (`Settings.text_chars_per_second()`, 0 for Instant).
 - Godot 4.7 gotchas: a texture first loaded inside `_draw()` renders as a white box (load it in `_ready()`);
   canvas shaders cannot read `TEXTURE` inside helper functions (pass it in).
 
@@ -129,6 +142,30 @@ Code map:
     Shroomy at the bar), stop the moment that line has finished typing or is skipped, and restart for the next
     line. Only the current speaker's blip plays.
   - Inky: not made yet.
+- **Settings** (`scenes/settings_menu.tscn`, `scripts/settings_menu.gd`, values in `scripts/settings.gd`):
+  opened by the title's Settings and the pause menu's Settings; Back (Backspace/B, or Esc/P/Start) returns to
+  whichever opened it (the title keeps Settings selected; the pause menu comes back with Settings selected and
+  the game still paused). It runs while paused (process mode Always) and takes all input while open (`_input`).
+  - Pages (tabs; Left/Right on the tab row, LB/RB anywhere, or click): **Audio** (Master, Music, Sound effects,
+    Voice blips: 0-100 % in steps of 10, bus volume = linear_to_db, 0 % mutes; changing SFX plays the select
+    sound, Voice plays a blip), **Display** (Fullscreen, Window size 1x/2x/3x of 640x480 up to what fits the
+    screen, disabled while fullscreen; VSync), **Text** (text speed with a live typing preview in the talk box),
+    **Controls** (two keyboard keys per action plus the pad button; Confirm on a key, then press the new key;
+    Esc cancels; Reset keys restores the project defaults; "+2" means the action has more keys than the two shown,
+    e.g. Confirm also has Space and Z).
+  - Rebinding rules: Jump and Confirm may share keys (rooms vs menus). Actions used in the same place may not:
+    binding a key that another such action uses gives that action this slot's old key (a swap). Gamepad buttons
+    are shown, not rebindable yet.
+  - Saved to `user://settings.cfg` on every change ([audio], [display], [text], [keys] = physical keycodes) and
+    applied at boot; a broken or missing value falls back to the default.
+  - Look: the pause menu's palette, font, plaque construction (`art/settings/make_settings_art.py` rebuilds the
+    pause plaque recipe; checked against `plaque_save_normal.png`: only the clouds and text differ), its heading
+    ornaments, moon phases, constellations and its animated ink sheet (two pools drawn unchanged on the panel's top
+    edge, 10 Hz). New hand-placed art in `art/settings/`: tabs, panel, buttons, selected-row band, crescent cursor,
+    moon-knob sliders filled with ink, new-moon/full-moon toggles, gold arrows, silver keycaps; normal, selected
+    (4-step glow like the pause), pressed and disabled states. Opened from the title, the screen adds a deeper
+    wash (0.55 of the veil tone) over the pause veil, and the title hides its menu words underneath.
+  - Not done: gamepad rebinding; left-stick menu navigation (the menus use the D-pad actions, as before).
 - **Moon**: the broken moon is core lore. Its crack map must always match the title screen's moon
   (`title_screen.py` geometry is reflected in the art). Use the same crack everywhere.
 

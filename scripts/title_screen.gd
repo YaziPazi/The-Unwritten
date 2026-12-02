@@ -71,10 +71,12 @@ func _ready() -> void:
 	_select_sfx = AudioStreamPlayer.new()
 	_select_sfx.stream = preload("res://audio/menu_select.ogg")
 	_select_sfx.volume_db = linear_to_db(SELECT_VOLUME)
+	_select_sfx.bus = &"SFX"
 	add_child(_select_sfx)
 	_music = AudioStreamPlayer.new()
 	_music.stream = preload("res://audio/menu_music.ogg")  # looping is set in its import settings
 	_music.volume_db = linear_to_db(MUSIC_VOLUME)
+	_music.bus = &"Music"
 	add_child(_music)
 	_music.play()
 
@@ -110,6 +112,8 @@ func _advance_tick() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if SettingsMenu.is_open:
+		return  # the Settings screen takes the input while it is open
 	if event is InputEventMouseMotion:
 		using_mouse = true
 		_mouse_pos = _local_mouse(event)
@@ -152,8 +156,8 @@ func _activate(index: int) -> void:
 		1:  # Continue
 			if not SaveGame.continue_game():
 				print("Continue: no save yet.")
-		2:
-			print("Settings: not built yet.")
+		2:  # Settings: Back returns here with Settings still selected
+			SettingsMenu.open("title")
 		3:
 			print("Credits: not built yet.")
 
@@ -210,7 +214,8 @@ func _draw() -> void:
 	var glint: Dictionary = _data["glint"]
 	_draw_spark(GLINT, _v(glint["pos"]), tick - int(glint["t0"]))
 
-	_draw_menu(ambient)
+	if not SettingsMenu.is_open:  # under the Settings screen the menu words would ghost through
+		_draw_menu(ambient)
 
 
 func _draw_menu(ambient: int) -> void:

@@ -10,10 +10,12 @@ config/features=PackedStringArray("4.7")
 
 [autoload]
 
+Settings="*res://scripts/settings.gd"
 SaveGame="*res://scripts/save_game.gd"
 SceneManager="*res://scenes/scene_manager.tscn"
 Talk="*res://scenes/talk.tscn"
 PauseMenu="*res://scenes/pause_menu.tscn"
+SettingsMenu="*res://scenes/settings_menu.tscn"
 
 [display]
 
@@ -24,8 +26,11 @@ window/size/window_height_override=960
 window/stretch/mode="viewport"
 window/stretch/aspect="keep"
 window/stretch/scale_mode="integer"
+
 [rendering]
 
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
 textures/canvas_textures/default_texture_filter=0
 textures/default_filters/use_nearest_mipmap_filter=true
 2d/snap/snap_2d_transforms_to_pixel=true

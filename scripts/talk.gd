@@ -3,7 +3,7 @@ extends CanvasLayer
 ## The room dims, the speaker's big portrait slides in from the right (0.25 s, ease-out, whole
 ## pixels) and the 9-slice text box sits in front of it. Only one portrait is ever on screen: when
 ## the speaker changes, the old portrait slides out before the new one slides in.
-## The text types out at 40 letters/s; F (interact) finishes the line, then goes to the next one.
+## The text types out at the Settings text speed (normal: 40 letters/s; instant shows it at once); F (interact) finishes the line, then goes to the next one.
 ## While a line types, the speaker's talk blip plays (HANDOFF.md, "Talk blips").
 ## Layout measured from references/previews/rooms/talk_mockup_*_3x.png.
 
@@ -22,7 +22,6 @@ const DIM_COLOR := Color("0b0810")
 const DIM_ALPHA := 0.47
 const DIM_STEPS := 6
 const SLIDE_TIME := 0.25
-const CHARS_PER_SECOND := 40.0
 const ARROW_FRAME_TIME := 0.25
 const BLIP_VOLUME := 0.5
 const BLIP_INTERVAL := 0.1  # bartender and Shroomy: one blip every 0.1 s, overlapping
@@ -211,7 +210,8 @@ func _end_slide() -> void:
 
 func _type(delta: float) -> void:
 	var before := _shown
-	_chars = minf(_chars + delta * CHARS_PER_SECOND, _layout.size())
+	var cps := Settings.text_chars_per_second()  # Settings > Text speed; 0 = instant
+	_chars = _layout.size() if cps <= 0.0 else minf(_chars + delta * cps, _layout.size())
 	_shown = int(_chars)
 	if _speaker == "librarian":
 		for i in range(before, _shown):
@@ -237,6 +237,7 @@ func _blip(who: String, pitch: float) -> void:
 	p.stream = pool[_rng.randi() % pool.size()]
 	p.pitch_scale = pitch
 	p.volume_db = linear_to_db(BLIP_VOLUME)
+	p.bus = &"Voice"
 	add_child(p)
 	_blips.append(p)
 	p.finished.connect(func():
