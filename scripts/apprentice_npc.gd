@@ -1,51 +1,57 @@
 extends Node2D
-## Mushroom apprentice NPC: idles, waves once (1.0 s) when Inky walks by, then goes back to idle.
-## Put this node in the lobby. Set `inky_path` to the Inky node.
+## Shroomy, the mushroom apprentice: idles, waves once (1.0 s) when Inky walks by, then goes back to
+## idle. A 4 s cooldown stops her waving on loop (user's decision, HANDOFF.md).
+## Sprite: art/characters/shroomy_v3/shroomy_v3_front.png, drawn at 3x, brightness 0.88, warm rim.
+## PLACEHOLDER: Shroomy v3 has only a front still (no idle or wave frames yet), so the wave is shown
+## as a small 1-pixel hop of the same still. Swap in her wave frames when they exist.
 
-@export var inky_path: NodePath
-@export var wave_radius := 40.0      # px from the apprentice's feet
-@export var wave_cooldown := 4.0     # seconds before she can wave again
+const SPRITE := preload("res://art/characters/shroomy_v3/shroomy_v3_front.png")
+const PIVOT := Vector2(27, 55)  # bottom-centre of her lowest opaque row (row 54)
+const BRIGHTNESS := 0.88
+const SHADOW_WIDTH := 20
+const HOP_PERIOD := 0.25  # placeholder wave: up 1 px for half of each 0.25 s
 
-const ANIMS := "res://art/characters/bar_duo/bar_duo_v3_anims.json"
-const BASE := "res://art/characters/bar_duo/"
+@export var wave_radius := 40.0  # native px from her feet
+@export var wave_cooldown := 4.0  # seconds before she can wave again
+@export var wave_time := 1.0
 
-var _sprite: AnimatedSprite2D
-var _inky: Node2D
+var inky: Node2D  # anything with `feet` (native px)
+var room: Room
+var waving := false
+
+var _feet := Vector2.ZERO
 var _cooldown := 0.0
+var _wave_t := 0.0
 var _was_near := false
+var _sprite: LitSprite
+
+
+func setup(feet: Vector2) -> void:
+	_feet = feet
+	position = feet * Room.S
+
 
 func _ready() -> void:
-	_inky = get_node_or_null(inky_path)
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ANIMS))["apprentice"]
-	var frames := SpriteFrames.new()
-	frames.remove_animation("default")
-	for name in ["idle", "cheer"]:
-		var a: Dictionary = data["animations"][name]
-		frames.add_animation(name)
-		frames.set_animation_loop(name, a["loop"])
-		frames.set_animation_speed(name, 1000.0)   # 1 "frame" = 1 ms; durations below scale it
-		for i in a["frames"].size():
-			frames.add_frame(name, load(BASE + a["frames"][i]), a["ms"][i])
-	_sprite = AnimatedSprite2D.new()
-	_sprite.sprite_frames = frames
-	_sprite.centered = false
-	var pivot: Array = data["pivot"]
-	_sprite.offset = Vector2(-pivot[0], -pivot[1])   # node position = her feet
+	add_child(ContactShadow.new(SHADOW_WIDTH))
+	_sprite = LitSprite.new()
+	_sprite.offset = -PIVOT
 	add_child(_sprite)
-	_sprite.animation_finished.connect(_on_anim_finished)
-	_sprite.play("idle")
+	_sprite.show_frame(SPRITE)
+	room.light_sprite(_sprite, _feet, BRIGHTNESS)
+
 
 func _process(delta: float) -> void:
 	_cooldown = maxf(_cooldown - delta, 0.0)
-	if _inky == null:
-		return
-	var near := global_position.distance_to(_inky.global_position) <= wave_radius
-	# Wave only when Inky arrives (not every frame he stays close), and not during cooldown.
-	if near and not _was_near and _cooldown == 0.0 and _sprite.animation == "idle":
-		_sprite.play("cheer")
+	if waving:
+		_wave_t += delta
+		if _wave_t >= wave_time:
+			waving = false
+	var near := inky != null and _feet.distance_to(inky.feet) <= wave_radius
+	# Wave only when Inky arrives (not every frame he stays close), and not during the cooldown.
+	if near and not _was_near and _cooldown == 0.0 and not waving:
+		waving = true
+		_wave_t = 0.0
 		_cooldown = wave_cooldown
 	_was_near = near
-
-func _on_anim_finished() -> void:
-	if _sprite.animation == "cheer":
-		_sprite.play("idle")
+	var hop := waving and fmod(_wave_t, HOP_PERIOD) < HOP_PERIOD / 2.0
+	_sprite.position.y = -Room.S if hop else 0
