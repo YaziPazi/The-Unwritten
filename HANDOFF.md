@@ -89,7 +89,10 @@ an error on first open, fix it first.
   randomised by ±8 %, volume 0.5, no blip on spaces and punctuation. Sets so far:
   - Librarian: `audio/_placeholders_noncommercial/librarian_blip_01-06.ogg`. **Placeholder only (CC BY-NC):
     never ship it.** See that folder's README.
-  - Bartender, Shroomy and Inky: not made yet (the user will record or make his own).
+  - Shroomy (approved pacing, Dec 2026): `audio/_placeholders_noncommercial/shroomy_blip.ogg`, played **every 0.1 s
+    while her text is typing**, overlapping into each other, no pitch change (the user liked it exact). Hear
+    `shroomy_talk_demo.ogg`. Placeholder until its licence is confirmed.
+  - Bartender and Inky: not made yet (the user will record or make his own).
 - **Moon**: the broken moon is core lore. Its crack map must always match the title screen's moon
   (`title_screen.py` geometry is reflected in the art). Use the same crack everywhere.
 
