@@ -76,6 +76,9 @@ an error on first open, fix it first.
 - **Pause menu** (`art/pause/`): **final and locked**. Read `art/pause/BUILD_NOTES.md` and `pause_layout.json`.
   The 1x composite rebuilt from the sprites with the JSON matches `final.png` exactly.
   - Options: Resume, Save, Settings, Main Menu.
+  - Sound (user request, Dec 2026): play `audio/menu_select.ogg` (volume 0.6) whenever an option is chosen
+    (Enter/Space/Z/A or a click), exactly like the title menu. The pause sound must still play while the game
+    is paused (set the audio player's process mode to Always).
   - Opening: P, Esc or Start toggle it; Back/B is Resume; Resume is selected first; the veil fades over 6 frames.
   - Save: shows "Saved" with a gold glint and an Inky nod for 36 frames, or "Not saved".
   - Inky on the floating cushion: his head looks at the cursor, clamped to a quarter turn; with keyboard or
