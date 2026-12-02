@@ -15,6 +15,7 @@ const BOX_MARGIN := 8
 const TAIL_POS := Vector2i(195, 194)
 const TEXT_POS := Vector2i(15, 190)
 const TEXT_WRAP := 172
+const MAX_ROWS := 3  # a 4th row would sit on the box's bottom border and the continue arrow
 const ARROW_POS := Vector2i(181, 224)
 const INK := Color("2a1c2a")
 const DIM_COLOR := Color("0b0810")
@@ -96,7 +97,7 @@ func start(lines: Array) -> void:
 	if active or lines.is_empty():
 		return
 	active = true
-	_lines = lines
+	_lines = _paginate(lines)
 	_line = 0
 	_speaker = ""
 	_dim_step = 0
@@ -287,22 +288,55 @@ func _glyph(c: String) -> Array:
 	return g.get(c, g[FONT.data["fallback"]])
 
 
+## Splits any line longer than MAX_ROWS rows into pages; each page is shown as its own line (same
+## speaker, so the portrait stays and F goes to the next page). A page ends after its last full
+## sentence when it has one, so no page is left with a single orphaned word.
+func _paginate(lines: Array) -> Array:
+	var out := []
+	for l in lines:
+		var page: Array[String] = []
+		for word in str(l["text"]).split(" "):
+			if not page.is_empty() and _rows(" ".join(page + [word])) > MAX_ROWS:
+				var cut := page.size()
+				for i in range(page.size() - 1, 0, -1):
+					if page[i - 1].right(1) in [".", "!", "?"]:
+						cut = i
+						break
+				out.append(_with_text(l, " ".join(page.slice(0, cut))))
+				page = page.slice(cut)
+			page.append(word)
+		out.append(_with_text(l, " ".join(page)))
+	return out
+
+
+func _with_text(line: Dictionary, text: String) -> Dictionary:
+	var d := line.duplicate()
+	d["text"] = text
+	return d
+
+
+func _rows(text: String) -> int:
+	var lay := _layout_text(_smart_quotes(text))
+	return 0 if lay.is_empty() else int(lay[lay.size() - 1][2]) / int(FONT.data["lineAdvance"]) + 1
+
+
 ## Lays the line out word by word, wrapping at TEXT_WRAP px. Returns [char, x, y] per character.
 func _layout_text(text: String) -> Array:
 	var out := []
 	var x := 0
 	var y := 0
 	var advance := int(FONT.data["lineAdvance"])
+	var space := int(_glyph(" ")[2]) + 1
 	for word in text.split(" "):
 		var w := 0
 		for c in word:
 			w += int(_glyph(c)[2]) + 1
-		if x > 0 and x + w - 1 > TEXT_WRAP:
+		if x > 0 and x + space + w - 1 > TEXT_WRAP:  # the space before the word counts too
 			x = 0
 			y += advance
 		elif x > 0:
 			out.append([" ", x, y])
-			x += int(_glyph(" ")[2]) + 1
+			x += space
 		for c in word:
 			out.append([c, x, y])
 			x += int(_glyph(c)[2]) + 1

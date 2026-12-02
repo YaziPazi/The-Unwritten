@@ -33,14 +33,20 @@ Code map:
   `scripts/contact_shadow.gd` (2 rows).
 - Autoloads: `SceneManager` (stepped fade, room loading, spawns), `Talk` (talk scenes + blips), `PauseMenu`,
   `SaveGame` (placeholder: room, mode and position in `user://save.json`; Continue loads it).
-- `export_presets.cfg`: Windows preset; `audio/_placeholders_noncommercial/*` is excluded (talk is silent there).
+- `export_presets.cfg`: Windows preset; `audio/_placeholders_noncommercial/*`, `tests/*` and `references/*` are
+  excluded (talk is silent in an export; checked by exporting a .pck and listing it).
+- `tests/playtest.tscn`: scripted playtest of the whole slice (title, every door, ladder, hatch, talks and
+  blips, pause Save / Main Menu, Continue). Run `godot --headless --path . res://tests/playtest.tscn`; it
+  prints PASS/FAIL and exits with the number of failures. Without `--headless` it also saves screenshots to
+  `user://playtest_shots/`.
+- Talk lines longer than 3 rows are split into pages (after the last full sentence that fits); F goes on.
 - Godot 4.7 gotchas: a texture first loaded inside `_draw()` renders as a white box (load it in `_ready()`);
   canvas shaders cannot read `TEXTURE` inside helper functions (pass it in).
 
 ## Display rules
 
 - **Decided (Dec 1, 2026): the game canvas is 640x480** (window 1280x960 or fullscreen), integer scaling,
-  nearest filtering, pixel snap. `project.godot` still says 320x240 and must be changed. The 320x240
+  nearest filtering, pixel snap (set in `project.godot`). The 320x240
   screens (title, pause menu, talk UI) are shown at exactly 2x inside the 640x480 canvas, so their art doesn't change.
 - Mixed pixel sizes are allowed (user decision), but every object keeps one pixel size:
   - Room backgrounds: 1 art pixel = 1 screen pixel (the lobby is 330x220 and the bar 284x160 native, both shown with 3x3 pixels matching the characters; the camera scrolls).

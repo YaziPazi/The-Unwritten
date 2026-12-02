@@ -11,11 +11,10 @@ uniform bool rim_top = false;
 uniform float upper_until = 0.55;  // rim only above this fraction of the frame height
 uniform vec4 region = vec4(0.0, 0.0, 1.0, 1.0);
 
-bool solid(sampler2D tex, vec2 uv) {
-	if (uv.x < region.x || uv.y < region.y || uv.x >= region.x + region.z || uv.y >= region.y + region.w) {
-		return false;
-	}
-	return texture(tex, uv).a > 0.5;
+// TEXTURE is sampled only inside fragment(): passing it into a helper function makes the Forward+
+// shader compiler report "custom_samplers.has(...tex_builtin)" (Godot 4.7.2).
+bool in_region(vec2 uv) {
+	return uv.x >= region.x && uv.y >= region.y && uv.x < region.x + region.z && uv.y < region.y + region.w;
 }
 
 void fragment() {
@@ -24,10 +23,14 @@ void fragment() {
 	if (c.a > 0.5 && (UV.y - region.y) / region.w < upper_until) {
 		bool edge = false;
 		if (rim_side != 0.0) {
-			edge = !solid(TEXTURE, UV + vec2(rim_side * TEXTURE_PIXEL_SIZE.x, 0.0));
+			vec2 side_uv = UV + vec2(rim_side * TEXTURE_PIXEL_SIZE.x, 0.0);
+			edge = !(in_region(side_uv) && texture(TEXTURE, side_uv).a > 0.5);
 		}
-		if (rim_top && !solid(TEXTURE, UV - vec2(0.0, TEXTURE_PIXEL_SIZE.y))) {
-			edge = true;
+		if (rim_top) {
+			vec2 top_uv = UV - vec2(0.0, TEXTURE_PIXEL_SIZE.y);
+			if (!(in_region(top_uv) && texture(TEXTURE, top_uv).a > 0.5)) {
+				edge = true;
+			}
 		}
 		if (edge) {
 			col = mix(col, rim_color.rgb, rim_color.a);

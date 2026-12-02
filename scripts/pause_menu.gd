@@ -102,6 +102,10 @@ func open() -> void:
 	if state != State.CLOSED or scene == null or not scene.is_in_group("pausable") \
 			or SceneManager.busy or Talk.active:
 		return
+	# The room's own lock too (the library blocks input while Inky climbs the ladder): pausing there
+	# would let Main Menu free the room while its climb coroutine still waits on a timer.
+	if scene.has_method("input_blocked") and scene.input_blocked():
+		return
 	state = State.OPEN
 	frame = 0
 	_clock = 0.0
