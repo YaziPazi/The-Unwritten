@@ -9,11 +9,29 @@ project; no ripped or paid assets.
 
 ## Run it
 
-Open this folder in Godot 4.7 and press Play (F5). You get the UDLR test room: move Inky with
-WASD, the arrow keys or the D-pad. Nothing else is wired up yet.
+Open this folder in Godot 4.7 and press Play (F5). Checked running in Godot 4.7.2 (Dec 2026).
+You get the title screen; New Game starts in the lobby (spawn `start`).
 
-Note: this starter was written without being run (Godot could not be run where it was made). If Godot reports
-an error on first open, fix it first.
+- Lobby: WASD/arrows + diagonals. Doors to the library (left) and the bar (right); the roped-off stairs show
+  their message. Library, bar and loft: A/D or arrows to walk, Space/Z/A to jump (held = higher), S/Down to
+  crouch. F talks (bartender, Shroomy, Librarian) and advances/skips the text. Library: Up or F at the door
+  goes back; Up at the ladder climbs to the loft. Loft: Down at the hatch goes back down, F at the bed rests.
+- P, Esc or Start: pause menu (only in rooms, not during a talk or a fade).
+
+Code map:
+- `scripts/room.gd` (base: native px, 3x drawing, camera snapped to 3 px and clamped, spawns, lamps, saving),
+  `scripts/rooms/*.gd` (one per room, built from the layout JSONs), `scenes/rooms/*.tscn`.
+- `scripts/inky_udlr.gd` (lobby, collides with the layout rectangles), `scripts/inky_hkm.gd` (side view, every
+  number from `inky_hkm.json`; also the ladder climb).
+- `scripts/bartender_npc.gd`, `scripts/apprentice_npc.gd` (Shroomy), `scripts/librarian_npc.gd`.
+- Lighting: `scripts/lit_sprite.gd` + `shaders/character_light.gdshader` (warm tint, 1 px lamp-side rim),
+  `scripts/contact_shadow.gd` (2 rows). The bar uses its JSON lamps; the lobby, library and loft lamps are
+  estimated from the art (listed in each room script).
+- Autoloads: `SceneManager` (stepped fade, room loading, spawns), `Talk` (talk scenes + blips), `PauseMenu`,
+  `SaveGame` (placeholder: room, mode and position in `user://save.json`; Continue loads it).
+- `export_presets.cfg`: Windows preset; `audio/_placeholders_noncommercial/*` is excluded (talk is silent there).
+- Godot 4.7 gotchas: a texture first loaded inside `_draw()` renders as a white box (load it in `_ready()`);
+  canvas shaders cannot read `TEXTURE` inside helper functions (pass it in).
 
 ## Display rules
 
@@ -72,7 +90,10 @@ an error on first open, fix it first.
   Enter/Space/Z/A, mouse hover and click. The chosen option blinks for 0.8 s.
   Custom pen cursor (`ui_pen_cursor.png`) snapped to game pixels; the system cursor is hidden.
   Sounds: `audio/menu_select.ogg` on select (volume 0.6), `audio/menu_music.ogg` looped (0.35).
-  New Game: go to the test room.
+  New Game: the lobby, spawn `start`. The 320x240 screen is shown at 2x.
+  `title_layout.json` does not describe the slowly wheeling star field in the window (the star sparkles drift
+  with it), so `anim_sky_stars_from_preview_x80.png` was rebuilt pixel for pixel from
+  `references/previews/title_screen.gif` (87x91 frames at (118,5), 1 px gutters).
 - **Pause menu** (`art/pause/`): **final and locked**. Read `art/pause/BUILD_NOTES.md` and `pause_layout.json`.
   The 1x composite rebuilt from the sprites with the JSON matches `final.png` exactly.
   - Options: Resume, Save, Settings, Main Menu.
@@ -103,8 +124,10 @@ an error on first open, fix it first.
 
 ## Next steps (suggested order)
 
-1. Confirm the test room runs; fix anything Godot flags.
-2. Port the title screen, then the pause menu, from the layout JSONs.
+1. ~~Confirm the test room runs.~~ ~~Port the title screen and pause menu.~~ Done.
+2. ~~Playable slice: lobby, bar, library, loft, talk scenes.~~ Done (Dec 2026). Open points: Shroomy v3 needs idle
+   and wave frames (the wave is a 1 px hop placeholder); the Librarian needs a portrait (his breathing sheet
+   stands in at 2x); Inky needs a climb animation (he uses his idle frame on the ladder).
 3. Save system (local `user://` saves; later Steam Cloud). Continue on the title screen.
 4. The Library lobby (UDLR) with the Librarian and the bar duo; a door into one HKM test room.
 5. HKM movement with the JSON physics; tune the feel with the user.
