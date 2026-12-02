@@ -78,6 +78,12 @@ for y in range(82,86):
 for y in (106,107,108):
     for x in range(205,264):
         ia[y,x]=(ia[y,x-58].astype(float)*0.85).astype(np.uint8)
+# complete the cat painting's frame (top and right sides were lost in the downscale)
+for x in range(238,255): ia[49,x]=(71,37,21)
+for x in range(239,254): ia[50,x]=(57,35,12)
+for y in range(49,66): ia[y,253]=(71,37,21); ia[y,254]=(53,24,13)
+ia[49,254]=(40,22,14); ia[65,254]=(40,22,14)
+for x in range(241,253): ia[51,x]=(26,10,11)
 # remove the pendant lamp (shade, chain, glow and bottom finial) under the third lantern (user request).
 # Only lamp-coloured pixels are replaced, so no rectangular patch edge; the candle beside it is kept.
 ii=ia.astype(int)
