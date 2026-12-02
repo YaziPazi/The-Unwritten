@@ -78,11 +78,22 @@ for y in range(82,86):
 for y in (106,107,108):
     for x in range(205,264):
         ia[y,x]=(ia[y,x-58].astype(float)*0.85).astype(np.uint8)
-# remove the pendant lamp (and its chain) hanging under the third lantern (user request)
-for y in range(44,72):
-    for x in range(149,163):
-        src=x if x<153 or x>157 else x-4
-        ia[y,x]=ia[17+(y-44)%8,src]
+# remove the pendant lamp (shade, chain, glow and bottom finial) under the third lantern (user request).
+# Only lamp-coloured pixels are replaced, so no rectangular patch edge; the candle beside it is kept.
+ii=ia.astype(int)
+wall=[ii[17+k,150:162] for k in range(8)]
+for y in range(44,81):
+    for x in range(147,164):
+        if 162<=x and 68<=y: continue                       # the candle and its dish
+        L=0.3*ii[y,x,0]+0.59*ii[y,x,1]+0.11*ii[y,x,2]
+        if L>24 or (ii[y,x,0]-ii[y,x,2]>18 and L>16):
+            sx=min(max(x-150,0),11); sx=sx-4 if 4<=sx<=6 else sx
+            ii[y,x]=wall[(y-44)%8][sx]
+# small brass candle holder under the kept candle
+for x in range(161,167): ii[76,x]=(126,88,42) if x<164 else (92,62,30)
+for x in range(162,166): ii[77,x]=(64,42,22)
+ii[78,163]=(40,26,16); ii[78,164]=(40,26,16)
+ia=ii.astype(np.uint8)
 img=Image.fromarray(ia); img.save('bar_bg_native.png')
 img.resize((w*K,h*K),Image.NEAREST).save('bar_bg_3x.png')
 print(len(img.getcolors(1<<16)))
