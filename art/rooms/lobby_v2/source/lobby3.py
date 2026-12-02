@@ -39,6 +39,9 @@ for y in range(123,127):
     for x in range(39,56): ia[y,x]=ia[y,x-17]
 for y in range(127,132):
     for x in range(39,56): ia[y,x]=ia[y,x+16]
+# line the desk edge and its floor shadow up into one straight row each (no 1 px steps)
+for x in range(55,64): ia[112,x]=ia[112,x-20]
+for x in range(49,56): ia[127,x]=ia[127,x-9]
 ia=np.clip(ia,0,255).astype(np.uint8)
 Image.fromarray(ia).save('lobby_native.png')
 Image.fromarray(ia).resize((w*3,h*3),Image.NEAREST).save('lobby_3x.png')
