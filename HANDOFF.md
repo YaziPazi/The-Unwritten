@@ -40,8 +40,38 @@ Code map:
   prints PASS/FAIL and exits with the number of failures. Without `--headless` it also saves screenshots to
   `user://playtest_shots/`.
 - Talk lines longer than 3 rows are split into pages (after the last full sentence that fits); F goes on.
+- `scripts/input_hint.gd` (`InputHint`): the key-icon hints for teaching controls. API under "Talk and hint API".
 - Godot 4.7 gotchas: a texture first loaded inside `_draw()` renders as a white box (load it in `_ready()`);
   canvas shaders cannot read `TEXTURE` inside helper functions (pass it in).
+
+## Talk and hint API (for cutscenes; added for the opening)
+
+- **Line breaks:** a `\n` in a line's `"text"` starts a new row; rows longer than 172 px still wrap on
+  their own. Paging (more than 3 rows) prefers to cut at a `\n`, then after a full sentence.
+- **No portrait:** `{"speaker": "librarian", "portrait": false, "text": ...}` plays that speaker's blips
+  but shows no portrait and no tail (an off-screen voice, or a speaker already visible in the room).
+  `"speaker": ""` is unchanged: no portrait, no tail, no blips.
+- **Line finished:** `Talk.line_typed(index: int, skipped: bool)` fires when a line has finished typing,
+  or when F skipped it (`skipped` = true), before the continue arrow shows. `index` is the line's position
+  in the Array passed to `Talk.start()`; a long line that is paged fires once, when its last page has typed.
+  Example: `Talk.line_typed.connect(func(i, _s): if i == 3: twig.fall())`. `Talk.finished` still fires
+  when the box has closed.
+- **Input hints:** `InputHint` (a Node2D) shows a key icon, no text, after `delay` seconds (default 3) with
+  none of its `actions` used, bobs 1 UI px (stepped, 0.4 s), and hides on the first use. `once` (default
+  true) keeps it hidden after that. `armed = false` pauses it; `arm()` restarts it. Signals: `shown`,
+  `dismissed`. It only polls `Input`, never consumes events. Its position is the icon's bottom centre, and
+  it always draws at 2x screen pixels whatever the parent's scale. `icon` is AUTO by default
+  (move_left + move_right = left/right keys, all four moves = four-way, move_up = up, jump = jump key,
+  anything else = interact bubble); set it to force one.
+
+      var hint := InputHint.new()
+      hint.actions = [&"move_left", &"move_right"]
+      hint.position = Vector2(0, -34 * Room.S)  # above Inky's head; Inky's node sits at his feet
+      inky.add_child(hint)
+
+  Icons are in `art/ui/hints/` (placeholders, drawn at UI scale in the talk-box palette): left_right,
+  left, right, up, down, jump, interact, four_way. Keyboard only so far; no gamepad versions yet. Note
+  that the talk box's dim (CanvasLayer 40) covers a hint in the room, so hide or disarm it during a talk.
 
 ## Display rules
 

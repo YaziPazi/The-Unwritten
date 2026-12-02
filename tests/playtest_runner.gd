@@ -1,6 +1,7 @@
 extends Node
 ## Scripted playtest of the slice: title -> lobby -> library -> loft -> library -> lobby -> bar -> lobby,
-## talk scenes (blips start, stop on skip), the pause menu (Save, Main Menu) and Continue.
+## talk scenes (blips start, stop on skip), the pause menu (Save, Main Menu) and Continue, and the opening
+## UI hooks (talk "\n" breaks, portrait-less lines, line_typed, InputHint).
 ## Moves Inky with real input (Input.action_press / parse_input_event); a few steps first place him next to
 ## a trigger so the test does not depend on long walks. Prints PASS/FAIL lines and quits with the number
 ## of failures as the exit code. Run headless:  godot --headless --path . res://tests/playtest.tscn
@@ -23,6 +24,7 @@ func _run() -> void:
 	await _library_and_loft()
 	await _bar()
 	await _pause_save_continue()
+	await _opening_ui()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveGame.PATH))
 	print("PLAYTEST DONE: %d checks, %d failed" % [checks, failures])
 	get_tree().quit(failures)
@@ -170,6 +172,8 @@ func _check_text_fits() -> void:
 		var right := 0
 		var rows := 0
 		for ch in lay:
+			if ch[0] == "\n":
+				continue
 			right = maxi(right, int(ch[1]) + int(Talk._glyph(ch[0])[2]) - 1)
 			rows = maxi(rows, int(ch[2]) / adv + 1)
 		ok(right <= Talk.TEXT_WRAP and rows <= 3,
@@ -333,3 +337,105 @@ func _pause_save_continue() -> void:
 	await tap("menu_accept")
 	ok(await wait_room("bar", 4.0), "Continue -> bar")
 	ok(near(feet(), saved_at), "Continue restores the position %s (saved %s)" % [feet(), saved_at])
+
+
+# --- opening UI hooks (talk "\n", portrait-less lines, line_typed, InputHint) --------------------
+
+func _rows_of(text: String) -> int:
+	var lay: Array = Talk._layout_text(Talk._smart_quotes(text))
+	return 0 if lay.is_empty() else int(lay[lay.size() - 1][2]) / int(Talk.FONT.data["lineAdvance"]) + 1
+
+
+func _opening_ui() -> void:
+	# "\n" breaks: B01/B02/B27 from the opening script keep their rows as written.
+	ok(_rows_of("Hm. No...\nno, that's more of a goose.") == 2, "talk: \\n forces a row break (B01: 2 rows)")
+	ok(_rows_of("Okay. Smaller this time.\nWhere's the pen... oh.\nIt's in my antlers again.") == 3,
+			"talk: B02 lays out as its 3 written rows")
+	var lay: Array = Talk._layout_text("one\ntwo")
+	ok(lay.size() == 7 and lay[3][0] == "\n" and lay[4][1] == 0 and lay[4][2] == Talk.FONT.data["lineAdvance"],
+			"talk: the row after \\n starts at x 0 on the next row")
+	ok(_rows_of("one\r\ntwo") == 2, "talk: \\r\\n counts as one break")
+	ok(_rows_of("Oh hello little Inky, here for a story?") == 2, "talk: long rows still auto-wrap")
+	# Paging keeps "\n": a 5-row text pages at its forced breaks, every page fits, indices map back.
+	var five := "Row one here.\nRow two here\nRow three here\nRow four here\nRow five here"
+	var pages: Array = Talk._paginate([{"speaker": "", "text": "Hi."}, {"speaker": "", "text": five}])
+	var fits := pages.size() == 3
+	for pg in pages:
+		fits = fits and _rows_of(pg["text"]) <= Talk.MAX_ROWS and not str(pg["text"]).begins_with("\n") \
+				and not str(pg["text"]).ends_with("\n")
+	ok(fits, "talk: paging splits at \\n breaks, no page starts/ends on a break (%d pages)" % pages.size())
+	ok(pages.size() == 3 and pages[1]["_src"] == 1 and not pages[1]["_last"] and pages[2]["_last"] and pages[0]["_last"],
+			"talk: pages remember their source line")
+	# Portrait-less line with blips, then line_typed on skip and on natural finish.
+	var typed := []
+	var on_typed := func(i: int, skipped: bool): typed.append([i, skipped])
+	Talk.line_typed.connect(on_typed)
+	Talk.start([
+		{"speaker": "librarian", "portrait": false, "text": "Hm. No...\nno, that's more of a goose."},
+		{"speaker": "librarian", "text": "Hi."},
+	])
+	await frames(2)
+	ok(Talk._state == Talk.State.TYPING and Talk._speaker == "" and Talk._voice == "librarian" and not Talk._tail,
+			"talk: portrait: false types at once, no portrait, no tail, librarian voice")
+	var most := 0
+	var t := 0.0
+	while t < 0.35:
+		await frames(1)
+		t += get_process_delta_time()
+		most = maxi(most, Talk._blips.size())
+	ok(most > 0 or Talk._streams["librarian"].is_empty(),
+			"talk: blips play on a portrait-less line (up to %d players)" % most)
+	await tap("interact")
+	ok(typed == [[0, true]], "talk: line_typed(0, skipped) fires on skip: %s" % [typed])
+	ok(Talk._blips.is_empty(), "talk: portrait-less blips stop on skip")
+	await tap("interact")
+	await frames(2)
+	ok(Talk._state == Talk.State.SLIDE_IN and Talk._speaker == "librarian" and Talk._tail,
+			"talk: the next line with a portrait slides it in, tail on")
+	await until(func(): return Talk._state == Talk.State.WAITING, 2.0)
+	ok(typed == [[0, true], [1, false]], "talk: line_typed(1, not skipped) when typing ends: %s" % [typed])
+	await tap("interact")
+	ok(await until(func(): return not Talk.active, 2.0), "talk: closes after the last line")
+	# A paged line fires line_typed once, with the caller's index.
+	typed.clear()
+	Talk.start([{"speaker": "", "text": five}])
+	for i in 3:
+		await until(func(): return Talk._state in [Talk.State.TYPING, Talk.State.WAITING], 2.0)
+		await tap("interact")
+		if Talk._state == Talk.State.WAITING:
+			await tap("interact")
+	await until(func(): return not Talk.active, 2.0)
+	ok(typed == [[0, true]], "talk: a paged line fires line_typed once with its own index: %s" % [typed])
+	Talk.line_typed.disconnect(on_typed)
+	# InputHint: under a 3x parent it still draws at 2x; appears after the delay, hides on input.
+	var holder := Node2D.new()
+	holder.scale = Vector2(3, 3)
+	add_child(holder)
+	var hint := InputHint.new()
+	hint.actions = [&"move_left", &"move_right"]
+	hint.delay = 0.5
+	holder.add_child(hint)
+	await frames(2)
+	ok(hint._resolved_icon() == InputHint.Icon.LEFT_RIGHT, "hint: AUTO icon for left/right is the left/right keys")
+	ok(is_equal_approx(hint.get_global_transform_with_canvas().get_scale().x, 2.0), "hint: draws at 2x under a 3x parent")
+	ok(not hint.visible, "hint: hidden before the delay")
+	await secs(0.7)
+	ok(hint.visible, "hint: shows after the delay without input")
+	Input.action_press(&"move_right")
+	await frames(2)
+	Input.action_release(&"move_right")
+	ok(not hint.visible and hint.used, "hint: hides on the action")
+	await secs(0.8)
+	ok(not hint.visible, "hint: once = true, it does not come back")
+	hint.once = false
+	hint.arm()
+	await secs(0.7)
+	ok(hint.visible, "hint: arm() restarts the countdown")
+	hint.armed = false
+	await frames(1)
+	ok(not hint.visible, "hint: armed = false hides it")
+	var all_icons := true
+	for ic in InputHint.ICONS:
+		all_icons = all_icons and InputHint.ICONS[ic] is Texture2D
+	ok(all_icons, "hint: all %d icons load" % InputHint.ICONS.size())
+	holder.queue_free()
