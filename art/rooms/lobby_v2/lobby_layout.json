@@ -1,0 +1,356 @@
+{
+ "room_native_size": [
+  330,
+  220
+ ],
+ "pixel_scale": 3,
+ "room_size_px": [
+  990,
+  660
+ ],
+ "camera": "640x480 view = 213x160 native, scrolls both ways; snap to 3 px",
+ "characters": "drawn at 3x (1 character pixel = 1 room pixel)",
+ "walls": [
+  [
+   0,
+   0,
+   330,
+   78
+  ],
+  [
+   0,
+   78,
+   14,
+   138
+  ],
+  [
+   133,
+   78,
+   212,
+   95
+  ],
+  [
+   0,
+   0,
+   4,
+   220
+  ],
+  [
+   326,
+   0,
+   330,
+   220
+  ],
+  [
+   0,
+   218,
+   330,
+   220
+  ],
+  [
+   212,
+   78,
+   330,
+   82
+  ]
+ ],
+ "props_collision": {
+  "armchair_l": [
+   [
+    113,
+    144,
+    149,
+    158
+   ]
+  ],
+  "armchair_r": [
+   [
+    200,
+    144,
+    235,
+    158
+   ]
+  ],
+  "tea_table": [
+   [
+    172,
+    157,
+    177,
+    161
+   ]
+  ],
+  "sofa": [
+   [
+    140,
+    190,
+    206,
+    199
+   ]
+  ],
+  "trolley": [
+   [
+    16,
+    159,
+    49,
+    177
+   ]
+  ],
+  "reception": [
+   [
+    274,
+    118,
+    330,
+    150
+   ],
+   [
+    254,
+    145,
+    330,
+    191
+   ]
+  ],
+  "desk_left": [
+   [
+    14,
+    108,
+    72,
+    124
+   ]
+  ],
+  "lamp_desk": [
+   [
+    71,
+    115,
+    80,
+    127
+   ]
+  ],
+  "plant_fire": [
+   [
+    79,
+    88,
+    95,
+    96
+   ]
+  ],
+  "plant_bl": [
+   [
+    2,
+    196,
+    22,
+    208
+   ]
+  ],
+  "armchair_gap": [
+   [
+    145,
+    145,
+    156,
+    158
+   ]
+  ]
+ },
+ "wall_props_collision": {
+  "clock": [
+   274,
+   78,
+   303,
+   85
+  ],
+  "plant_back_r": [
+   303,
+   80,
+   323,
+   91
+  ],
+  "plant_back_l": [
+   11,
+   78,
+   33,
+   89
+  ]
+ },
+ "doors": {
+  "to_library": {
+   "rect": [
+    47,
+    72,
+    73,
+    86
+   ],
+   "target": "library",
+   "spawn": "from_lobby"
+  },
+  "to_bar": {
+   "rect": [
+    236,
+    70,
+    262,
+    88
+   ],
+   "target": "bar",
+   "spawn": "from_lobby"
+  }
+ },
+ "locked_stairs": {
+  "rect": [
+   145,
+   94,
+   200,
+   101
+  ],
+  "message": "The staircase is roped off. Not yet..."
+ },
+ "spawns": {
+  "start": [
+   170,
+   215
+  ],
+  "from_library": [
+   60,
+   92
+  ],
+  "from_bar": [
+   249,
+   92
+  ]
+ },
+ "props": {
+  "armchair_l": {
+   "native_pos": [
+    112,
+    119
+   ],
+   "size": [
+    38,
+    40
+   ],
+   "sort_y_native": 158,
+   "kind": "ysort"
+  },
+  "armchair_r": {
+   "native_pos": [
+    199,
+    119
+   ],
+   "size": [
+    37,
+    40
+   ],
+   "sort_y_native": 158,
+   "kind": "ysort"
+  },
+  "tea_table": {
+   "native_pos": [
+    171,
+    159
+   ],
+   "size": [
+    7,
+    3
+   ],
+   "sort_y_native": 161,
+   "kind": "ysort"
+  },
+  "sofa": {
+   "native_pos": [
+    139,
+    177
+   ],
+   "size": [
+    68,
+    23
+   ],
+   "sort_y_native": 199,
+   "kind": "ysort"
+  },
+  "chandelier": {
+   "native_pos": [
+    149,
+    97
+   ],
+   "size": [
+    47,
+    36
+   ],
+   "sort_y_native": 132,
+   "kind": "overhead"
+  },
+  "trolley": {
+   "native_pos": [
+    15,
+    129
+   ],
+   "size": [
+    35,
+    49
+   ],
+   "sort_y_native": 177,
+   "kind": "ysort"
+  },
+  "reception": {
+   "native_pos": [
+    254,
+    100
+   ],
+   "size": [
+    76,
+    91
+   ],
+   "sort_y_native": 190,
+   "kind": "ysort"
+  },
+  "desk_left": {
+   "native_pos": [
+    22,
+    96
+   ],
+   "size": [
+    46,
+    28
+   ],
+   "sort_y_native": 123,
+   "kind": "ysort"
+  },
+  "lamp_desk": {
+   "native_pos": [
+    70,
+    95
+   ],
+   "size": [
+    11,
+    33
+   ],
+   "sort_y_native": 127,
+   "kind": "ysort"
+  },
+  "plant_fire": {
+   "native_pos": [
+    78,
+    75
+   ],
+   "size": [
+    18,
+    22
+   ],
+   "sort_y_native": 96,
+   "kind": "ysort"
+  },
+  "plant_bl": {
+   "native_pos": [
+    1,
+    176
+   ],
+   "size": [
+    22,
+    33
+   ],
+   "sort_y_native": 208,
+   "kind": "ysort"
+  }
+ },
+ "overhead": [
+  "chandelier"
+ ],
+ "notes": "props/*.png are cut from lobby_native.png at native_pos; draw them y-sorted with the characters by sort_y_native. The background still contains them, so nothing needs filling behind."
+}

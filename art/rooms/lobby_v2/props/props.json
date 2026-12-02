@@ -1,0 +1,134 @@
+{
+ "armchair_l": {
+  "native_pos": [
+   112,
+   119
+  ],
+  "size": [
+   38,
+   40
+  ],
+  "sort_y_native": 158,
+  "kind": "ysort"
+ },
+ "armchair_r": {
+  "native_pos": [
+   199,
+   119
+  ],
+  "size": [
+   37,
+   40
+  ],
+  "sort_y_native": 158,
+  "kind": "ysort"
+ },
+ "tea_table": {
+  "native_pos": [
+   171,
+   159
+  ],
+  "size": [
+   7,
+   3
+  ],
+  "sort_y_native": 161,
+  "kind": "ysort"
+ },
+ "sofa": {
+  "native_pos": [
+   139,
+   177
+  ],
+  "size": [
+   68,
+   23
+  ],
+  "sort_y_native": 199,
+  "kind": "ysort"
+ },
+ "chandelier": {
+  "native_pos": [
+   149,
+   97
+  ],
+  "size": [
+   47,
+   36
+  ],
+  "sort_y_native": 132,
+  "kind": "overhead"
+ },
+ "trolley": {
+  "native_pos": [
+   15,
+   129
+  ],
+  "size": [
+   35,
+   49
+  ],
+  "sort_y_native": 177,
+  "kind": "ysort"
+ },
+ "reception": {
+  "native_pos": [
+   254,
+   100
+  ],
+  "size": [
+   76,
+   91
+  ],
+  "sort_y_native": 190,
+  "kind": "ysort"
+ },
+ "desk_left": {
+  "native_pos": [
+   22,
+   96
+  ],
+  "size": [
+   46,
+   28
+  ],
+  "sort_y_native": 123,
+  "kind": "ysort"
+ },
+ "lamp_desk": {
+  "native_pos": [
+   70,
+   95
+  ],
+  "size": [
+   11,
+   33
+  ],
+  "sort_y_native": 127,
+  "kind": "ysort"
+ },
+ "plant_fire": {
+  "native_pos": [
+   78,
+   75
+  ],
+  "size": [
+   18,
+   22
+  ],
+  "sort_y_native": 96,
+  "kind": "ysort"
+ },
+ "plant_bl": {
+  "native_pos": [
+   1,
+   176
+  ],
+  "size": [
+   22,
+   33
+  ],
+  "sort_y_native": 208,
+  "kind": "ysort"
+ }
+}

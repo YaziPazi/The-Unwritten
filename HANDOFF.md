@@ -21,11 +21,11 @@ an error on first open, fix it first.
   nearest filtering, pixel snap. `project.godot` still says 320x240 and must be changed. The 320x240
   screens (title, pause menu, talk UI) are shown at exactly 2x inside the 640x480 canvas, so their art doesn't change.
 - Mixed pixel sizes are allowed (user decision), but every object keeps one pixel size:
-  - Room backgrounds: 1 art pixel = 1 screen pixel (the lobby is 720x480 at 1x; the bar is 852x480 drawn with 3x3 pixels, matching the characters; the camera scrolls).
-  - Characters: **2x** in the UDLR lobby, **3x** in HKM side-view rooms (bigger Inky in side view, as wanted).
+  - Room backgrounds: 1 art pixel = 1 screen pixel (the lobby is 330x220 and the bar 284x160 native, both shown with 3x3 pixels matching the characters; the camera scrolls).
+  - Characters: **3x** everywhere (lobby and side-view rooms), same pixel size as the rooms.
   - UI: 2x.
 - Never scale pixel art by non-integer amounts. Animations are stepped (about 8-10 updates/s), not smooth tweens.
-- The bar is now `art/rooms/bar_v2/` (see its FRAME.md). `art/rooms/bar/` (320x240) is superseded.
+- The bar is now `art/rooms/bar_v2/` and the lobby `art/rooms/lobby_v2/` (see their FRAME.md files). `art/rooms/bar/` and `art/rooms/lobby/` are superseded.
 
 ## Game structure
 
