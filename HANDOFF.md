@@ -92,7 +92,12 @@ an error on first open, fix it first.
   - Shroomy (approved pacing, Dec 2026): `audio/_placeholders_noncommercial/shroomy_blip.ogg`, played **every 0.1 s
     while her text is typing**, overlapping into each other, no pitch change (the user liked it exact). Hear
     `shroomy_talk_demo.ogg`. Placeholder until its licence is confirmed.
-  - Bartender and Inky: not made yet (the user will record or make his own).
+  - Bartender (approved, Dec 2026): `audio/_placeholders_noncommercial/bartender_blip.ogg`, same rule as Shroomy:
+    every 0.1 s while his text types, overlapping, no pitch change. Hear `bartender_talk_demo.ogg`.
+  - When: the blips start as soon as the dialogue box opens and the first letter types (F near the bartender or
+    Shroomy at the bar), stop the moment that line has finished typing or is skipped, and restart for the next
+    line. Only the current speaker's blip plays.
+  - Inky: not made yet.
 - **Moon**: the broken moon is core lore. Its crack map must always match the title screen's moon
   (`title_screen.py` geometry is reflected in the art). Use the same crack everywhere.
 
