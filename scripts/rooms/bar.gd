@@ -1,0 +1,86 @@
+extends HkmRoom
+## The bar (art/rooms/bar_v2/, HKM side view). See its FRAME.md. Layers back to front: bar_bg.png,
+## the bartender, bar_front.png, Shroomy, Inky, bar_edge_fade.png.
+## NOTE: bar_layout.json is in room pixels (x3), unlike the other layouts; it is divided by 3 here.
+
+const LAYOUT: JSON = preload("res://art/rooms/bar_v2/bar_layout.json")
+const DIR := "res://art/rooms/bar_v2/"
+const BARTENDER_LINE := "Sorry mate you're a little small for a drink! I do however have some refreshing juices if you'd like."
+const SHROOMY_LINE := "Take the Powder Pear juice! It's delicious!!!"
+
+var _talk_zones := {}
+
+
+func _build() -> void:
+	room_id = "bar"
+	layout = _to_native(LAYOUT.data)
+	size_native = Vector2(layout["native_size"][0], layout["native_size"][1])
+	var lights: Dictionary = layout["lights"]
+	for key in ["lanterns", "pendants", "wall_lamp", "candles"]:
+		for l in lights[key]:
+			lamps.append(Vector2(l[0], l[1]))
+
+	add_layer(load(DIR + "bar_bg.png"))
+	var bartender := BartenderNpc.new()
+	bartender.room = self
+	bartender.counter_y = layout["counter_back_edge_y"]
+	bartender.setup(_v(layout["bartender"]["feet"]))
+	add_child(bartender)
+	add_layer(load(DIR + "bar_front.png"))
+
+	var shroomy := preload("res://scripts/apprentice_npc.gd").new()
+	shroomy.room = self
+	shroomy.setup(_v(layout["apprentice"]["feet"]))
+	add_child(shroomy)
+	add_inky(layout["floor_y"], layout["walk_x"])
+	shroomy.inky = inky
+	add_layer(load(DIR + "bar_edge_fade.png"))
+	_talk_zones = layout["talk_zones"]
+
+
+func _physics_process(_delta: float) -> void:
+	if input_blocked():
+		return
+	var exit: Dictionary = layout["exits"]["to_lobby"]
+	if inky.feet.x >= exit["rect"][0]:
+		SceneManager.goto(exit["target"], exit["spawn"])
+
+
+func _on_interact() -> void:
+	if _in_zone_x(_talk_zones["bartender"]):
+		talk_line("bartender", BARTENDER_LINE)
+	elif _in_zone_x(_talk_zones["apprentice"]):
+		talk_line("shroomy", SHROOMY_LINE)
+
+
+## The talk zones end at y 440 but the floor line is 441, so only their x range is checked.
+func _in_zone_x(a: Array) -> bool:
+	return inky.feet.x >= a[0] and inky.feet.x <= a[2]
+
+
+## Converts the room-pixel numbers this script uses to native px (exact: they are all multiples of 3,
+## except the floor line 441 / 3 = 147 and the exit 838 / 3).
+func _to_native(src: Dictionary) -> Dictionary:
+	var d := src.duplicate(true)
+	var k := float(S)
+	d["floor_y"] = src["floor_y"] / k
+	d["counter_back_edge_y"] = src["counter_back_edge_y"] / k
+	d["walk_x"] = [src["walk_x"][0] / k, src["walk_x"][1] / k]
+	d["bartender"]["feet"] = _div(src["bartender"]["feet"])
+	d["apprentice"]["feet"] = _div(src["apprentice"]["feet"])
+	d["spawns"]["from_lobby"] = [src["spawns"]["from_lobby"][0] / k, src["floor_y"] / k]
+	d["exits"]["to_lobby"]["rect"] = _div(src["exits"]["to_lobby"]["rect"])
+	for z in src["talk_zones"]:
+		d["talk_zones"][z] = _div(src["talk_zones"][z])
+	for key in src["lights"]:
+		if src["lights"][key] is Array:
+			d["lights"][key] = src["lights"][key].map(func(p): return _div(p))
+	return d
+
+
+func _div(a: Array) -> Array:
+	return a.map(func(v): return v / float(S))
+
+
+func _v(a: Array) -> Vector2:
+	return Vector2(a[0], a[1])
