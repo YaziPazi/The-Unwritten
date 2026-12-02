@@ -68,6 +68,16 @@ mo=np.array(moon(18)); mx,my=11,35
 for y in range(mo.shape[0]):
     for x in range(mo.shape[1]):
         if mo[y,x,3]: ia[my+y,mx+x]=mo[y,x,:3]
+# remove the gramophone and the quill pens from the right end of the counter (user request)
+ia=ia.copy()
+for y in range(86,107):
+    for x in range(205,258): ia[y,x]=ia[y,x-50]
+    for x in range(258,264): ia[y,x]=ia[y,264]
+for y in range(82,86):
+    for x in range(243,264): ia[y,x]=ia[y,x-30]
+for y in (106,107,108):
+    for x in range(205,264):
+        ia[y,x]=(ia[y,x-58].astype(float)*0.85).astype(np.uint8)
 img=Image.fromarray(ia); img.save('bar_bg_native.png')
 img.resize((w*K,h*K),Image.NEAREST).save('bar_bg_3x.png')
 print(len(img.getcolors(1<<16)))
