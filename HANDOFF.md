@@ -1,7 +1,9 @@
 # THE UNWRITTEN: handoff
 
 Original 2D pixel-art RPG by Yazzy (Undertale-like presentation, magical library world, moon lore).
-Moving from a Roblox prototype to **Godot 4.7 (standard, GDScript)**. Everything in `art/` and `audio/`
+Moving from a Roblox prototype to **Godot 4.7 (standard, GDScript)**.
+**Platform decided (Dec 2, 2026): Steam, built in Godot.** Roblox is not the target. Plan for a desktop build
+(Windows first) and a free demo (itch.io or Steam Next Fest) for wishlists. Everything in `art/` and `audio/`
 is approved, original or user-made, and free to use commercially. Only free, legally usable assets in this
 project; no ripped or paid assets.
 
