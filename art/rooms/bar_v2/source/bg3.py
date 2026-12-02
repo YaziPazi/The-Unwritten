@@ -79,7 +79,7 @@ for y in (106,107,108):
     for x in range(205,264):
         ia[y,x]=(ia[y,x-58].astype(float)*0.85).astype(np.uint8)
 # remove the pendant lamp (and its chain) hanging under the third lantern (user request)
-for y in range(44,75):
+for y in range(44,72):
     for x in range(149,163):
         src=x if x<153 or x>157 else x-4
         ia[y,x]=ia[17+(y-44)%8,src]
