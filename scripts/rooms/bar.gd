@@ -7,6 +7,12 @@ const LAYOUT: JSON = preload("res://art/rooms/bar_v2/bar_layout.json")
 const DIR := "res://art/rooms/bar_v2/"
 const BARTENDER_LINE := "Sorry mate you're a little small for a drink! I do however have some refreshing juices if you'd like."
 const SHROOMY_LINE := "Take the Powder Pear juice! It's delicious!!!"
+# Glows [x, y, radius, kind] on the flames as they are painted: four lanterns, the pendant, the wall lamp
+# and three candle groups. (bar_layout.json's candle points sit a little off the painted candles; its
+# lights still set the character rim, as FRAME.md says.)
+const GLOWS := [[52, 35, 9, "lamp"], [109, 34, 9, "lamp"], [155, 35, 9, "lamp"], [268, 35, 9, "lamp"],
+		[124, 65, 8, "lamp"], [49, 75, 8, "lamp"], [164, 72, 6, "candle"], [211, 73, 6, "candle"],
+		[245, 73, 7, "candle"]]
 
 var _talk_zones := {}
 
@@ -35,6 +41,7 @@ func _build() -> void:
 	add_inky(layout["floor_y"], layout["walk_x"])
 	shroomy.inky = inky
 	add_layer(load(DIR + "bar_edge_fade.png"))
+	add_child(LampGlow.new(GLOWS))
 	_talk_zones = layout["talk_zones"]
 
 

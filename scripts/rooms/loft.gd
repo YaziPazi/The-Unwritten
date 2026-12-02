@@ -5,19 +5,22 @@ extends HkmRoom
 
 const LAYOUT: JSON = preload("res://art/rooms/library_v2/loft_layout.json")
 const DIR := "res://art/rooms/library_v2/"
-# Lamps for the character rim, estimated from the art (the layout has none): the wall sconce by the
-# bed, the bedside candle, the lamp by the shelves and the window light.
-const LAMPS := [Vector2(20, 72), Vector2(60, 86), Vector2(138, 92), Vector2(190, 35)]
+# The room's lights [x, y, glow radius, kind], found from the brightest warm pixels in the art (the layout
+# has none): the wall sconce by the bed, the bedside candle, the lamp by the shelves and a high candle.
+# They glow (LampGlow) and set the side of the character rim.
+const LIGHTS := [[23, 69, 8, "lamp"], [61, 84, 7, "candle"], [137, 91, 7, "lamp"], [170, 51, 5, "candle"]]
 
 
 func _build() -> void:
 	room_id = "loft"
 	layout = LAYOUT.data
 	size_native = Vector2(layout["room_native_size"][0], layout["room_native_size"][1])
-	lamps.assign(LAMPS)
+	for l in LIGHTS:
+		lamps.append(Vector2(l[0], l[1]))
 	add_layer(load(DIR + "loft_bg.png"))
 	add_child(FloatingBooks.new("loft"))
 	add_inky(layout["floor_y"], layout["walk_x"])
+	add_child(LampGlow.new(LIGHTS))
 
 
 func _on_down() -> void:

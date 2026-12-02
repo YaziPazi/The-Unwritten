@@ -5,10 +5,13 @@ extends Room
 
 const LAYOUT: JSON = preload("res://art/rooms/lobby_v2/lobby_layout.json")
 const DIR := "res://art/rooms/lobby_v2/"
-# Lamps for the character rim, estimated from the art (the layout has none): chandelier, the four
-# door sconces, the fireplace, the desk lamp and the reception's green lamp.
-const LAMPS := [Vector2(172, 112), Vector2(37, 44), Vector2(84, 44), Vector2(222, 44), Vector2(262, 44),
-		Vector2(110, 70), Vector2(75, 102), Vector2(266, 130)]
+# The room's lights [x, y, glow radius, kind], found from the brightest warm pixels in the art (the layout
+# has none): three door sconces, the standing lamp, the fireplace, two desk candles, the desk lamp and the
+# chandelier's six candles. They glow (LampGlow) and set the side of the character rim.
+const LIGHTS := [[37, 44, 8, "lamp"], [84, 44, 8, "lamp"], [223, 44, 8, "lamp"], [84, 65, 9, "lamp"],
+		[110, 69, 12, "candle"], [37, 98, 6, "candle"], [62, 101, 5, "candle"], [75, 101, 9, "lamp"],
+		[160, 107, 7, "candle"], [183, 107, 7, "candle"], [152, 115, 7, "candle"], [191, 115, 7, "candle"],
+		[161, 122, 7, "candle"], [183, 122, 7, "candle"]]
 
 var _inky: InkyUdlr
 var _on_stairs := false  # the message shows once per touch
@@ -19,7 +22,8 @@ func _build() -> void:
 	mode = "udlr"
 	layout = LAYOUT.data
 	size_native = Vector2(layout["room_native_size"][0], layout["room_native_size"][1])
-	lamps.assign(LAMPS)
+	for l in LIGHTS:
+		lamps.append(Vector2(l[0], l[1]))
 	rim_top = true  # FRAME.md: rim on the top edge as well, so he reads on the dark floor
 	add_layer(load(DIR + "lobby_bg.png"))
 
@@ -53,6 +57,7 @@ func _build() -> void:
 		_inky.solids.append(rect(a))
 	actors.add_child(_inky)
 	player = _inky
+	add_child(LampGlow.new(LIGHTS))
 
 
 func _physics_process(_delta: float) -> void:

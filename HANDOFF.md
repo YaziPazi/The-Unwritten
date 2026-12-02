@@ -24,11 +24,13 @@ Code map:
 - `scripts/inky_udlr.gd` (lobby, collides with the layout rectangles), `scripts/inky_hkm.gd` (side view, every
   number from `inky_hkm.json`; also the ladder climb).
 - `scripts/bartender_npc.gd`, `scripts/apprentice_npc.gd` (Shroomy), `scripts/librarian_npc.gd`.
+- `scripts/lamp_glow.gd`: a soft emissive glow on every room light (rings in 3x3 blocks, additive, stepped
+  flicker). The light positions in the lobby, library and loft were found from the brightest warm pixels in the
+  art and also set the character rim; the bar keeps its rim lamps from `bar_layout.json`.
 - `scripts/floating_books.gd`: the library and loft books hover (sprites cut out of the backgrounds; see
   `art/rooms/library_v2/FRAME.md`).
 - Lighting: `scripts/lit_sprite.gd` + `shaders/character_light.gdshader` (warm tint, 1 px lamp-side rim),
-  `scripts/contact_shadow.gd` (2 rows). The bar uses its JSON lamps; the lobby, library and loft lamps are
-  estimated from the art (listed in each room script).
+  `scripts/contact_shadow.gd` (2 rows).
 - Autoloads: `SceneManager` (stepped fade, room loading, spawns), `Talk` (talk scenes + blips), `PauseMenu`,
   `SaveGame` (placeholder: room, mode and position in `user://save.json`; Continue loads it).
 - `export_presets.cfg`: Windows preset; `audio/_placeholders_noncommercial/*` is excluded (talk is silent there).

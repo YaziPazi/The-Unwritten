@@ -11,17 +11,22 @@ const LIBRARIAN_LINE := "Oh hello little Inky, here for a story?"
 # The ladder's rungs, measured from library_bg: top edges at y 192, 185, ... 17 (every 7 native px).
 const FIRST_RUNG_Y := 192.0
 const RUNG_PITCH := 7.0
-# Lamps for the character rim, estimated from the art (the layout has none): the chandelier, the
-# balcony sconces, the two lamps by the door, the lamp between the shelves and the desk lamp.
-const LAMPS := [Vector2(275, 40), Vector2(30, 60), Vector2(48, 62), Vector2(15, 158), Vector2(48, 158),
-		Vector2(120, 155), Vector2(300, 152)]
+# The room's lights [x, y, glow radius, kind], found from the brightest warm pixels in the art (the layout
+# has none): the chandelier's six candles, the two balcony sconces, a shelf candle, the balcony-end lamp,
+# the lamp on the right, the desk lamp, the lamp and candle by the door and the lamp by the ladder.
+# They glow (LampGlow) and set the side of the character rim.
+const LIGHTS := [[265, 28, 6, "candle"], [284, 31, 6, "candle"], [259, 33, 6, "candle"], [271, 34, 6, "candle"],
+		[290, 35, 6, "candle"], [278, 37, 6, "candle"], [33, 54, 8, "lamp"], [51, 61, 8, "lamp"],
+		[209, 76, 5, "candle"], [235, 94, 6, "lamp"], [337, 144, 8, "lamp"], [300, 157, 10, "lamp"],
+		[15, 159, 8, "lamp"], [49, 163, 6, "candle"], [118, 159, 8, "lamp"]]
 
 
 func _build() -> void:
 	room_id = "library"
 	layout = LAYOUT.data
 	size_native = Vector2(layout["room_native_size"][0], layout["room_native_size"][1])
-	lamps.assign(LAMPS)
+	for l in LIGHTS:
+		lamps.append(Vector2(l[0], l[1]))
 	add_layer(load(DIR + "library_bg.png"))
 	add_child(FloatingBooks.new("library"))
 	var librarian := LibrarianNpc.new()
@@ -30,6 +35,7 @@ func _build() -> void:
 	add_child(librarian)
 	add_layer(load(DIR + "library_front.png"))
 	add_inky(layout["floor_y"], layout["walk_x"])
+	add_child(LampGlow.new(LIGHTS))
 
 
 func _on_up() -> void:
