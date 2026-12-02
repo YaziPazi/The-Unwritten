@@ -23,6 +23,22 @@ a=np.array(PAINTINGS['willow'](pw,ph).convert('RGB')).astype(float)
 L=a@[0.3,0.59,0.11]; a=(a*0.7+L[...,None]*0.3)*[1.0,0.9,0.74]*0.62
 a[0,:]*=0.5; a[:,0]*=0.5
 ia[y0:y1+1,x0:x1+1]=a
+# --- luggage trolley: re-convert its area on its own so the left post, suitcases and base survive
+from PIL import ImageEnhance
+tx0,ty0,tx1,ty1=9,124,56,184
+crop=src.crop((tx0/S,ty0/S,tx1/S,ty1/S)).resize((tx1-tx0,ty1-ty0),Image.BOX)
+crop=ImageEnhance.Contrast(crop).enhance(1.35)
+crop=ImageEnhance.Brightness(crop).enhance(1.15)
+crop=crop.quantize(colors=20,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE).convert('RGB')
+ia[ty0:ty1,tx0:tx1]=np.array(crop)
+# --- remove the desk chair: rebuild the desk front and the floor behind it
+ia=np.clip(ia,0,255)
+for y in range(108,123):
+    for x in range(39,55): ia[y,x]=ia[y,x-12]
+for y in range(123,127):
+    for x in range(39,56): ia[y,x]=ia[y,x-17]
+for y in range(127,132):
+    for x in range(39,56): ia[y,x]=ia[y,x+16]
 ia=np.clip(ia,0,255).astype(np.uint8)
 Image.fromarray(ia).save('lobby_native.png')
 Image.fromarray(ia).resize((w*3,h*3),Image.NEAREST).save('lobby_3x.png')
