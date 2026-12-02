@@ -38,7 +38,7 @@ const FONT: JSON = preload("res://data/ui_font.json")
 const LIBRARIAN_LOOP: JSON = preload("res://art/characters/librarian/librarian_reading_loop.json")
 
 # Portraits: x is the left edge on the 320x240 screen; all are bottom-anchored on y 240.
-# The Librarian has no portrait art yet, so his breathing sheet stands in at 2x (as the earlier build did).
+# The Librarian has no portrait art yet, so their breathing sheet stands in at 2x (as the earlier build did).
 const PORTRAITS := {
 	"bartender": {"texture": preload("res://art/characters/bar_duo/portraits/bartender_portrait.png"), "x": 127},
 	"shroomy": {"texture": preload("res://art/characters/bar_duo/portraits/apprentice_portrait.png"), "x": 187},

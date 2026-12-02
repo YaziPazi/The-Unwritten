@@ -136,7 +136,7 @@ Code map:
 
 1. ~~Confirm the test room runs.~~ ~~Port the title screen and pause menu.~~ Done.
 2. ~~Playable slice: lobby, bar, library, loft, talk scenes.~~ Done (Dec 2026). Open points: Shroomy v3 needs idle
-   and wave frames (the wave is a 1 px hop placeholder); the Librarian needs a portrait (his breathing sheet
+   and wave frames (the wave is a 1 px hop placeholder); the Librarian needs a portrait (their breathing sheet
    stands in at 2x); Inky climbs using his back-view walk frames from `inky_udlr_sheet.png` (no ground shadow), one rung per foot
    step; a critic pass scored it 3/10 because his hands never grab a rung: proper climb frames with a raised
    arm (head pasted unchanged, short arms) would fix that.

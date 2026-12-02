@@ -21,7 +21,7 @@
    310,
    199
   ],
-  "note": "sprite frames in art/characters/librarian/ are 136x116 native; draw at 1 native px = 3 screen px; the desk (library_front.png) covers his lower body"
+  "note": "sprite frames in art/characters/librarian/ are 136x116 native; draw at 1 native px = 3 screen px; the desk (library_front.png) covers their lower body"
  },
  "talk_zones": {
   "librarian": [

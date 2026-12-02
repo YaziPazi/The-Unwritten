@@ -1,8 +1,8 @@
 class_name LibrarianNpc
 extends Node2D
-## The Librarian behind his desk, reading: page flip (4 frames), then the reading idle twice (6 s),
+## The Librarian behind their desk, reading: page flip (4 frames), then the reading idle twice (6 s),
 ## repeat, with the timings in librarian_reading_loop.json. 136x116 frames, feet on row ground_y.
-## Drawn at 3x in the warm tint with a lamp-side rim; the desk (library_front.png) covers his legs.
+## Drawn at 3x in the warm tint with a lamp-side rim; the desk (library_front.png) covers their legs.
 
 const LOOP: JSON = preload("res://art/characters/librarian/librarian_reading_loop.json")
 const FLIP := preload("res://art/characters/librarian/librarian_page_flip.png")
