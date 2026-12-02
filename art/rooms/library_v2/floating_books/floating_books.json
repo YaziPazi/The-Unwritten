@@ -1,0 +1,141 @@
+{
+	"note": "native top-left of each cut-out book; draw at 3x above the room background. Made by source/cut_floating_books.gd.",
+	"rooms": {
+		"library": [
+			{
+				"file": "library_book_0.png",
+				"native_pos": [
+					146,
+					82
+				],
+				"size": [
+					23,
+					16
+				]
+			},
+			{
+				"file": "library_book_1.png",
+				"native_pos": [
+					174,
+					57
+				],
+				"size": [
+					22,
+					14
+				]
+			},
+			{
+				"file": "library_book_2.png",
+				"native_pos": [
+					223,
+					75
+				],
+				"size": [
+					13,
+					12
+				]
+			},
+			{
+				"file": "library_book_3.png",
+				"native_pos": [
+					318,
+					72
+				],
+				"size": [
+					11,
+					13
+				]
+			},
+			{
+				"file": "library_book_4.png",
+				"native_pos": [
+					324,
+					102
+				],
+				"size": [
+					12,
+					14
+				]
+			},
+			{
+				"file": "library_book_5.png",
+				"native_pos": [
+					297,
+					110
+				],
+				"size": [
+					23,
+					16
+				]
+			},
+			{
+				"file": "library_book_6.png",
+				"native_pos": [
+					251,
+					128
+				],
+				"size": [
+					19,
+					18
+				]
+			},
+			{
+				"file": "library_book_7.png",
+				"native_pos": [
+					179,
+					148
+				],
+				"size": [
+					8,
+					12
+				]
+			}
+		],
+		"loft": [
+			{
+				"file": "loft_book_0.png",
+				"native_pos": [
+					204,
+					40
+				],
+				"size": [
+					18,
+					15
+				]
+			},
+			{
+				"file": "loft_book_1.png",
+				"native_pos": [
+					143,
+					66
+				],
+				"size": [
+					18,
+					12
+				]
+			},
+			{
+				"file": "loft_book_2.png",
+				"native_pos": [
+					211,
+					69
+				],
+				"size": [
+					15,
+					14
+				]
+			},
+			{
+				"file": "loft_book_3.png",
+				"native_pos": [
+					173,
+					98
+				],
+				"size": [
+					19,
+					16
+				]
+			}
+		]
+	}
+}

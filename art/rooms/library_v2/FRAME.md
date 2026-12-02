@@ -16,6 +16,15 @@ The library is two separate rooms joined by one ladder.
 - The left corner with the small wine-red bed is **Inky's corner**. Keep it clear, because players will decorate it later.
 - Press F at the bed to rest (a placeholder fade).
 
+## Floating books (Dec 2026, user request)
+- The floating books in both rooms are separate sprites in `floating_books/` (8 in the library, 4 in the loft),
+  placed by `floating_books/floating_books.json` (native top-left). The game draws them just above the
+  background and bobs each one 1 native px up and down on its own period, stepped at 8 updates/s.
+- They were cut out by `source/cut_floating_books.gd`, which also patched the holes in `library_bg*.png` and
+  `loft_bg*.png`. The untouched originals are `source/*_bg_native_with_books.png`; putting the books back on the
+  patched backgrounds rebuilds them exactly (0 px differ). A book on a stand near the library floor is not floating
+  and stays painted in.
+
 ## Scale and lighting
 - Characters are drawn at 3x, so 1 character pixel = 1 room pixel. The Librarian's frames are 136x116 native.
 - Use the same character lighting as the bar: a warm tint, a lamp-side rim and a contact shadow.
