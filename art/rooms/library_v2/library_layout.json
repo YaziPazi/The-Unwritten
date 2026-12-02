@@ -1,0 +1,80 @@
+{
+ "room_native_size": [
+  410,
+  230
+ ],
+ "pixel_scale": 3,
+ "movement": "HKM side view",
+ "floor_y": 199,
+ "walk_x": [
+  6,
+  404
+ ],
+ "layers_back_to_front": [
+  "library_bg.png",
+  "Librarian (behind the desk)",
+  "library_front.png (desk)",
+  "Inky"
+ ],
+ "librarian": {
+  "feet": [
+   310,
+   199
+  ],
+  "note": "sprite frames in art/characters/librarian/ are 136x116 native; draw at 1 native px = 3 screen px; the desk (library_front.png) covers his lower body"
+ },
+ "talk_zones": {
+  "librarian": [
+   262,
+   150,
+   356,
+   199
+  ]
+ },
+ "doors": {
+  "to_lobby": {
+   "rect": [
+    14,
+    140,
+    46,
+    199
+   ],
+   "input": "Up or F",
+   "target": "lobby",
+   "spawn": "from_library"
+  }
+ },
+ "ladder": {
+  "bottom_zone": [
+   137,
+   150,
+   155,
+   199
+  ],
+  "input": "Up",
+  "climb_path_native": [
+   [
+    145,
+    199
+   ],
+   [
+    121,
+    15
+   ]
+  ],
+  "target": "loft",
+  "spawn": "from_library",
+  "note": "Inky climbs up along the ladder in this room (climb animation), fades at the ceiling hatch, then loads the loft"
+ },
+ "spawns": {
+  "from_lobby": [
+   34,
+   199
+  ],
+  "from_loft": [
+   145,
+   199
+  ]
+ },
+ "not_walkable": "the balcony and the mezzanine are background only"
+}
