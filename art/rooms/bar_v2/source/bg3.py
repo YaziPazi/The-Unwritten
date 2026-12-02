@@ -25,7 +25,7 @@ from stools import erase, draw, STOOLS
 ia=erase(ia).astype(float)
 # --- warm light pools under the two pendant lamps (floor and counter top), stepped, dithered edge
 yy,xx=np.mgrid[0:h,0:w]
-for lx in (124,156):
+for lx in (124,):
     for (y0,y1,ry,rx,add) in [(107,111,3,14,(26,16,4)),(134,160,9,17,(34,20,6))]:
         cy=(y0+y1)/2 if y1-y0<8 else 140
         d=((xx-lx)/rx)**2+((yy-cy)/ry)**2
@@ -78,6 +78,11 @@ for y in range(82,86):
 for y in (106,107,108):
     for x in range(205,264):
         ia[y,x]=(ia[y,x-58].astype(float)*0.85).astype(np.uint8)
+# remove the pendant lamp (and its chain) hanging under the third lantern (user request)
+for y in range(44,75):
+    for x in range(149,163):
+        src=x if x<153 or x>157 else x-4
+        ia[y,x]=ia[17+(y-44)%8,src]
 img=Image.fromarray(ia); img.save('bar_bg_native.png')
 img.resize((w*K,h*K),Image.NEAREST).save('bar_bg_3x.png')
 print(len(img.getcolors(1<<16)))
