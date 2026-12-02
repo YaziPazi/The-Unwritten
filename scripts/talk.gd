@@ -5,9 +5,17 @@ extends CanvasLayer
 ## the speaker changes, the old portrait slides out before the new one slides in.
 ## The text types out at the Settings text speed (normal: 40 letters/s; instant shows it at once); F (interact) finishes the line, then goes to the next one.
 ## While a line types, the speaker's talk blip plays (HANDOFF.md, "Talk blips").
+## A "\n" in a line's text is a forced line break; long lines still wrap at TEXT_WRAP.
+## A line with "portrait": false keeps its speaker's blips but shows no portrait and no tail
+## (an off-screen voice, or a speaker already visible in the room).
+## line_typed(index, skipped) fires when a line has finished typing, so cutscenes can hang events on it.
 ## Layout measured from references/previews/rooms/talk_mockup_*_3x.png.
 
 signal finished
+## A line has finished typing: `index` is its position in the Array given to start() (not the page
+## number when a long line is paged); `skipped` is true when F cut the typing short. Fires once per
+## line, when its last page has typed, before the continue arrow shows.
+signal line_typed(index: int, skipped: bool)
 
 const SCREEN := Vector2i(320, 240)
 const BOX_RECT := Rect2i(6, 180, 190, 54)
@@ -53,6 +61,8 @@ var _state := State.IDLE
 var _lines: Array = []
 var _line := 0
 var _speaker := ""  # speaker whose portrait is on screen ("" = none)
+var _voice := ""  # speaker of the current line: whose blips play ("" = none)
+var _tail := false  # draw the box tail for the current line
 var _portrait_x := float(SCREEN.x)
 var _slide_from := 0.0
 var _slide_to := 0.0
@@ -92,6 +102,7 @@ func _load_blips(files: Array) -> Array:
 
 ## Plays a conversation: an Array of {"speaker": "librarian" | "bartender" | "shroomy" | "", "text": ...}.
 ## A speaker of "" shows the box with no portrait and no blips (room messages).
+## Optional per line: "portrait": false (blips play, no portrait, no tail). "text" may contain "\n".
 func start(lines: Array) -> void:
 	if active or lines.is_empty():
 		return
@@ -99,14 +110,18 @@ func start(lines: Array) -> void:
 	_lines = _paginate(lines)
 	_line = 0
 	_speaker = ""
+	_voice = ""
 	_dim_step = 0
 	_start_frame = Engine.get_process_frames()
 	_begin_line()
 
 
 func _begin_line() -> void:
-	var who: String = _lines[_line].get("speaker", "")
-	_layout = _layout_text(_smart_quotes(_lines[_line]["text"]))
+	var line: Dictionary = _lines[_line]
+	var who: String = _portrait_of(line)
+	_voice = line.get("speaker", "")
+	_tail = _voice != "" and line.get("portrait", true)
+	_layout = _layout_text(_smart_quotes(line["text"]))
 	_chars = 0.0
 	_shown = 0
 	_letters = 0
@@ -118,6 +133,11 @@ func _begin_line() -> void:
 		_enter_portrait()
 	else:
 		_state = State.TYPING
+
+
+## The portrait a line wants on screen: its speaker, or "" when it has "portrait": false.
+func _portrait_of(line: Dictionary) -> String:
+	return line.get("speaker", "") if line.get("portrait", true) else ""
 
 
 func _enter_portrait() -> void:
@@ -144,7 +164,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	match _state:
 		State.TYPING:
 			_chars = _layout.size()
-			_finish_typing()
+			_finish_typing(true)
 		State.WAITING:
 			_next()
 
@@ -162,11 +182,13 @@ func _next() -> void:
 		_t = SLIDE_TIME
 
 
-func _finish_typing() -> void:
+func _finish_typing(skipped := false) -> void:
 	_shown = _layout.size()
 	_state = State.WAITING
 	_arrow_t = 0.0
 	_stop_blips()
+	if _lines[_line].get("_last", true):
+		line_typed.emit(int(_lines[_line].get("_src", _line)), skipped)
 
 
 func _process(delta: float) -> void:
@@ -198,11 +220,12 @@ func _end_slide() -> void:
 		State.SLIDE_IN:
 			_state = State.TYPING
 		State.SLIDE_OUT:
-			_speaker = _lines[_line].get("speaker", "")
+			_speaker = _portrait_of(_lines[_line])
 			_enter_portrait()
 		State.CLOSING:
 			_state = State.IDLE
 			_speaker = ""
+			_voice = ""
 			active = false
 			_ui.queue_redraw()
 			finished.emit()
@@ -213,17 +236,17 @@ func _type(delta: float) -> void:
 	var cps := Settings.text_chars_per_second()  # Settings > Text speed; 0 = instant
 	_chars = _layout.size() if cps <= 0.0 else minf(_chars + delta * cps, _layout.size())
 	_shown = int(_chars)
-	if _speaker == "librarian":
+	if _voice == "librarian":
 		for i in range(before, _shown):
 			var c: String = _layout[i][0]
 			if _is_letter(c):
 				_letters += 1
 				if _letters % LIBRARIAN_EVERY == 1:  # the first letter, then every 3rd
 					_blip("librarian", 1.0 + _rng.randf_range(-LIBRARIAN_PITCH, LIBRARIAN_PITCH))
-	elif _speaker in ["bartender", "shroomy"]:
+	elif _voice in ["bartender", "shroomy"]:
 		_blip_t -= delta
 		if _blip_t <= 0.0:
-			_blip(_speaker, 1.0)
+			_blip(_voice, 1.0)
 			_blip_t += BLIP_INTERVAL
 	if _shown >= _layout.size():
 		_finish_typing()
@@ -290,29 +313,61 @@ func _glyph(c: String) -> Array:
 
 
 ## Splits any line longer than MAX_ROWS rows into pages; each page is shown as its own line (same
-## speaker, so the portrait stays and F goes to the next page). A page ends after its last full
-## sentence when it has one, so no page is left with a single orphaned word.
+## speaker, so the portrait stays and F goes to the next page). A page ends after its last forced
+## break ("\n") or full sentence when it has one, so no page is left with a single orphaned word.
+## Each page keeps "_src" (its index in the caller's Array) and "_last" (true on the line's last page).
 func _paginate(lines: Array) -> Array:
 	var out := []
-	for l in lines:
+	for src in lines.size():
+		var l: Dictionary = lines[src]
+		var first := out.size()
 		var page: Array[String] = []
-		for word in str(l["text"]).split(" "):
-			if not page.is_empty() and _rows(" ".join(page + [word])) > MAX_ROWS:
+		for word in _tokens(str(l["text"])):
+			if not page.is_empty() and word != "\n" and _rows(_join(page + [word])) > MAX_ROWS:
 				var cut := page.size()
 				for i in range(page.size() - 1, 0, -1):
-					if page[i - 1].right(1) in [".", "!", "?"]:
+					if page[i - 1] == "\n" or page[i - 1].right(1) in [".", "!", "?"]:
 						cut = i
 						break
-				out.append(_with_text(l, " ".join(page.slice(0, cut))))
+				out.append(_page(l, src, page.slice(0, cut)))
 				page = page.slice(cut)
+				while not page.is_empty() and page[0] == "\n":
+					page.remove_at(0)
 			page.append(word)
-		out.append(_with_text(l, " ".join(page)))
+		out.append(_page(l, src, page))
+		for i in range(first, out.size()):
+			out[i]["_last"] = i == out.size() - 1
 	return out
 
 
-func _with_text(line: Dictionary, text: String) -> Dictionary:
+## Words of a text, with each forced break as its own "\n" token.
+func _tokens(text: String) -> Array[String]:
+	var out: Array[String] = []
+	var rows := text.replace("\r\n", "\n").split("\n")
+	for r in rows.size():
+		if r > 0:
+			out.append("\n")
+		for word in rows[r].split(" "):
+			out.append(word)
+	return out
+
+
+## Joins tokens back into text: words with spaces, no space around a "\n".
+func _join(tokens: Array) -> String:
+	var text := ""
+	for i in tokens.size():
+		if i > 0 and tokens[i] != "\n" and tokens[i - 1] != "\n":
+			text += " "
+		text += tokens[i]
+	return text
+
+
+func _page(line: Dictionary, src: int, tokens: Array) -> Dictionary:
+	while not tokens.is_empty() and tokens[tokens.size() - 1] == "\n":
+		tokens.pop_back()
 	var d := line.duplicate()
-	d["text"] = text
+	d["text"] = _join(tokens)
+	d["_src"] = src
 	return d
 
 
@@ -321,26 +376,34 @@ func _rows(text: String) -> int:
 	return 0 if lay.is_empty() else int(lay[lay.size() - 1][2]) / int(FONT.data["lineAdvance"]) + 1
 
 
-## Lays the line out word by word, wrapping at TEXT_WRAP px. Returns [char, x, y] per character.
+## Lays the line out word by word, wrapping at TEXT_WRAP px. A "\n" starts a new row (it stays in the
+## layout as one undrawn character, so typing pauses on it for one letter's time, like a space).
+## Returns [char, x, y] per character.
 func _layout_text(text: String) -> Array:
 	var out := []
 	var x := 0
 	var y := 0
 	var advance := int(FONT.data["lineAdvance"])
 	var space := int(_glyph(" ")[2]) + 1
-	for word in text.split(" "):
-		var w := 0
-		for c in word:
-			w += int(_glyph(c)[2]) + 1
-		if x > 0 and x + space + w - 1 > TEXT_WRAP:  # the space before the word counts too
+	var rows := text.replace("\r\n", "\n").split("\n")
+	for r in rows.size():
+		if r > 0:
+			out.append(["\n", x, y])
 			x = 0
 			y += advance
-		elif x > 0:
-			out.append([" ", x, y])
-			x += space
-		for c in word:
-			out.append([c, x, y])
-			x += int(_glyph(c)[2]) + 1
+		for word in rows[r].split(" "):
+			var w := 0
+			for c in word:
+				w += int(_glyph(c)[2]) + 1
+			if x > 0 and x + space + w - 1 > TEXT_WRAP:  # the space before the word counts too
+				x = 0
+				y += advance
+			elif x > 0:
+				out.append([" ", x, y])
+				x += space
+			for c in word:
+				out.append([c, x, y])
+				x += int(_glyph(c)[2]) + 1
 	return out
 
 
@@ -355,11 +418,11 @@ func _draw_ui() -> void:
 	if _state == State.CLOSING:
 		return
 	_draw_box(BOX_RECT)
-	if _speaker != "":
+	if _tail:
 		_ui.draw_texture(TAIL, Vector2(TAIL_POS))
 	for i in mini(_shown, _layout.size()):
 		var ch: Array = _layout[i]
-		if ch[0] == " ":
+		if ch[0] == " " or ch[0] == "\n":
 			continue
 		var g := _glyph(ch[0])
 		_ui.draw_texture_rect_region(FONT_TEX, Rect2(TEXT_POS.x + ch[1], TEXT_POS.y + ch[2] - 2, g[2], 10),
