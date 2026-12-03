@@ -147,7 +147,7 @@ func _update_veil() -> void:
 # --- clock --------------------------------------------------------------------
 
 func _process(delta: float) -> void:
-	if state == State.CLOSED:
+	if state == State.CLOSED or SettingsMenu.is_open:
 		return
 	_clock += delta
 	var step := 1.0 / FPS
@@ -188,6 +188,8 @@ func _step_pose() -> void:
 # --- input --------------------------------------------------------------------
 
 func _unhandled_input(event: InputEvent) -> void:
+	if SettingsMenu.is_open:
+		return  # the Settings screen (opened from here) takes the input
 	if state == State.CLOSED:
 		var scene := get_tree().current_scene
 		if event.is_action_pressed("pause") and not (scene != null and scene.has_method("pause_event_allowed") \
@@ -284,12 +286,29 @@ func _activate(index: int) -> void:
 			_save_ok = SaveGame.save_current()
 			_feedback_left = SAVE_FEEDBACK_FRAMES
 		SETTINGS:
-			print("Settings: not built yet.")
+			_open_settings()
 		MAIN_MENU:
 			state = State.CLOSED
 			_set_visible(false)
 			get_tree().paused = false
 			get_tree().change_scene_to_file(TITLE)
+
+
+## Settings opens over the veiled game: the menu hides (veil and plaques) and the clock holds
+## until Settings' Back brings it back with Settings still selected.
+func _open_settings() -> void:
+	_set_visible(false)
+	SettingsMenu.closed.connect(_on_settings_closed, CONNECT_ONE_SHOT)
+	SettingsMenu.open("pause")
+
+
+func _on_settings_closed() -> void:
+	if state != State.OPEN:
+		return
+	selected = SETTINGS
+	_middle_col = SETTINGS
+	_set_visible(true)
+	_update_veil()
 
 
 # --- Inky's gaze ---------------------------------------------------------------
