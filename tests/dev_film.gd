@@ -12,6 +12,8 @@ func _ready() -> void:
 	if a.size() > 2:
 		for s in a[2].split(","): times.append(float(s))
 	DirAccess.make_dir_recursive_absolute(out)
+	if get_tree().current_scene == self:
+		get_tree().current_scene = null
 	film = load("res://scenes/opening_film.tscn").instantiate()
 	get_tree().root.add_child.call_deferred(film)
 	film.finished.connect(func(sk): print("finished skipped=", sk, " cues=", film.cues))
