@@ -1,0 +1,24 @@
+class_name ReadingLamp
+extends Interactable
+## A reading lamp: the save point. F inside its zone shows `lamp_save`, saves the game, then "Saved."
+## (or a "Not saved" line if the write failed), sets `flag` and emits Story.lamp_rested (combat refills
+## Inky's drops). The lamp's glow itself is drawn by the room (LampGlow), like every other light.
+
+signal rested
+
+var flag := ""
+
+
+func _init(r: Rect2 = Rect2(), lamp_flag := "") -> void:
+	super(r)
+	flag = lamp_flag
+
+
+func activate() -> void:
+	await Story.say("lamp_save")
+	if flag != "":
+		Story.set_flag(flag)
+	Story.lamp_rested.emit()
+	rested.emit()
+	var ok := SaveGame.save_current()
+	await Story.play(Story.dialogue("lamp_save_confirm") if ok else [{"speaker": "", "text": "Not saved."}])

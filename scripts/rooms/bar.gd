@@ -15,6 +15,7 @@ const GLOWS := [[52, 35, 9, "lamp"], [109, 34, 9, "lamp"], [155, 35, 9, "lamp"],
 		[245, 73, 7, "candle"]]
 
 var _talk_zones := {}
+var _bartender: BartenderNpc
 
 
 func _build() -> void:
@@ -27,7 +28,9 @@ func _build() -> void:
 			lamps.append(Vector2(l[0], l[1]))
 
 	add_layer(load(DIR + "bar_bg.png"))
-	var bartender := BartenderNpc.new()
+	_bartender = BartenderNpc.new()
+	var bartender := _bartender
+	bartender.mood = "cheerful" if Story.has_flag("met_bartender") else ""
 	bartender.room = self
 	bartender.counter_y = layout["counter_back_edge_y"]
 	bartender.setup(_v(layout["bartender"]["feet"]))
@@ -55,9 +58,20 @@ func _physics_process(_delta: float) -> void:
 
 func _on_interact() -> void:
 	if _in_zone_x(_talk_zones["bartender"]):
-		talk_line("bartender", BARTENDER_LINE)
+		if Story.has_flag("met_bartender"):
+			Story.say("bartender_repeat")
+		else:
+			await Story.say("bartender_first")
+			Story.set_flag("met_bartender")
+			_bartender.mood = "cheerful"  # he has had a customer
 	elif _in_zone_x(_talk_zones["apprentice"]):
-		talk_line("shroomy", SHROOMY_LINE)
+		if not Story.has_flag("met_bartender"):
+			talk_line("shroomy", SHROOMY_LINE)  # her canon line; the longer talk needs the juice first
+		elif Story.has_flag("met_shroomy"):
+			Story.say("shroomy_repeat")
+		else:
+			await Story.say("shroomy_first")
+			Story.set_flag("met_shroomy")
 
 
 ## The talk zones end at y 440 but the floor line is 441, so only their x range is checked.

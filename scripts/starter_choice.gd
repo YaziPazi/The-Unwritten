@@ -176,9 +176,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if not (event.is_action_pressed("interact") or event.is_action_pressed("move_up")):
 		return
+	if _busy or room.input_blocked():
+		return  # a talk box is open (it needs the press), or a fade is running
 	# This scene owns interact / up while it runs: the room's doors and ladder wait for the choice.
 	get_viewport().set_input_as_handled()
-	if _busy or room.input_blocked() or not room.inky.on_floor():
+	if not room.inky.on_floor():
 		return
 	var zones: Dictionary = room.layout.get("talk_zones", {})
 	var doors: Dictionary = room.layout.get("doors", {})

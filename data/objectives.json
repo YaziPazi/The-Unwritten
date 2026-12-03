@@ -1,0 +1,66 @@
+{
+ "note": "Objective hint (top-left in rooms). The first entry whose 'need' flags are all set and whose 'until' flag is not set is shown. DRAFT lines by the integrator: the writer replaces the text (max ~34 chars, one row).",
+ "objectives": [
+  {
+   "need": [],
+   "until": "page_fetched",
+   "text": "Catch the blown page."
+  },
+  {
+   "need": [
+    "page_fetched"
+   ],
+   "until": "roof_done",
+   "text": "Take the page down the skylight."
+  },
+  {
+   "need": [
+    "roof_done"
+   ],
+   "until": "met_librarian",
+   "text": "Bring the page to the desk."
+  },
+  {
+   "need": [
+    "met_librarian"
+   ],
+   "until": "met_bartender",
+   "text": "Look around. Try the bar."
+  },
+  {
+   "need": [
+    "met_bartender"
+   ],
+   "until": "starter_item",
+   "text": "Go back to the Librarian."
+  },
+  {
+   "need": [
+    "starter_item"
+   ],
+   "until": "r1_entered",
+   "text": "Take the new door in the library."
+  },
+  {
+   "need": [
+    "r1_entered"
+   ],
+   "until": "boss1_defeated",
+   "text": "Find the Librarian's book."
+  },
+  {
+   "need": [
+    "boss1_defeated"
+   ],
+   "until": "mission1_book",
+   "text": "Pick up the freed book."
+  },
+  {
+   "need": [
+    "mission1_book"
+   ],
+   "until": "mission1_done",
+   "text": "Rest at the reading lamp."
+  }
+ ]
+}

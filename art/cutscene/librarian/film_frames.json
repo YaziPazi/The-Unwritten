@@ -1,0 +1,1269 @@
+{
+ "canvas": [
+  200,
+  150
+ ],
+ "feet_y": 146,
+ "facing": "left",
+ "source": "Every frame is the cutscene Librarian artist's (studio/art/cutscene_librarian/frames, frames_meta.json). idle, hold, lower and withdraw replay those frames (loops; the lift and the lunge backwards).",
+ "sequences": {
+  "pen_find": {
+   "frames": [
+    "librarian_pen_find_00",
+    "librarian_pen_find_01",
+    "librarian_pen_find_02",
+    "librarian_pen_find_03",
+    "librarian_pen_find_04",
+    "librarian_pen_find_05",
+    "librarian_pen_find_06",
+    "librarian_pen_find_07",
+    "librarian_pen_find_08",
+    "librarian_pen_find_09",
+    "librarian_pen_find_10"
+   ],
+   "ms": [
+    420,
+    110,
+    380,
+    110,
+    110,
+    260,
+    320,
+    100,
+    100,
+    520,
+    600
+   ]
+  },
+  "reach_touch": {
+   "frames": [
+    "librarian_reach_touch_00",
+    "librarian_reach_touch_01",
+    "librarian_reach_touch_02",
+    "librarian_reach_touch_03",
+    "librarian_reach_touch_04",
+    "librarian_reach_touch_05",
+    "librarian_reach_touch_06"
+   ],
+   "ms": [
+    200,
+    240,
+    110,
+    110,
+    420,
+    500,
+    300
+   ]
+  },
+  "draw_back_watch": {
+   "frames": [
+    "librarian_draw_back_watch_00",
+    "librarian_draw_back_watch_01",
+    "librarian_draw_back_watch_02",
+    "librarian_draw_back_watch_03",
+    "librarian_draw_back_watch_04",
+    "librarian_draw_back_watch_05",
+    "librarian_draw_back_watch_06",
+    "librarian_draw_back_watch_07"
+   ],
+   "ms": [
+    140,
+    140,
+    900,
+    900,
+    900,
+    1100,
+    120,
+    600
+   ]
+  },
+  "eye_dab": {
+   "frames": [
+    "librarian_eye_dab_00",
+    "librarian_eye_dab_01",
+    "librarian_eye_dab_02",
+    "librarian_eye_dab_03",
+    "librarian_eye_dab_04",
+    "librarian_eye_dab_05",
+    "librarian_eye_dab_06"
+   ],
+   "ms": [
+    200,
+    120,
+    380,
+    140,
+    160,
+    140,
+    500
+   ]
+  },
+  "catch": {
+   "frames": [
+    "librarian_catch_00",
+    "librarian_catch_01",
+    "librarian_catch_02",
+    "librarian_catch_03",
+    "librarian_catch_04",
+    "librarian_catch_05",
+    "librarian_catch_06",
+    "librarian_catch_07"
+   ],
+   "ms": [
+    200,
+    130,
+    80,
+    80,
+    70,
+    150,
+    130,
+    500
+   ]
+  },
+  "lift": {
+   "frames": [
+    "librarian_lift_00",
+    "librarian_lift_01",
+    "librarian_lift_02",
+    "librarian_lift_03",
+    "librarian_lift_04",
+    "librarian_lift_05",
+    "librarian_lift_06",
+    "librarian_lift_07",
+    "librarian_lift_08"
+   ],
+   "ms": [
+    200,
+    120,
+    120,
+    120,
+    140,
+    400,
+    140,
+    700,
+    160
+   ]
+  },
+  "hold_idle": {
+   "frames": [
+    "librarian_hold_idle_00",
+    "librarian_hold_idle_01",
+    "librarian_hold_idle_02",
+    "librarian_hold_idle_03",
+    "librarian_hold_idle_04"
+   ],
+   "ms": [
+    620,
+    380,
+    620,
+    380,
+    120
+   ]
+  },
+  "rest_idle": {
+   "frames": [
+    "librarian_rest_idle_00",
+    "librarian_rest_idle_01",
+    "librarian_rest_idle_02",
+    "librarian_rest_idle_03",
+    "librarian_rest_idle_04"
+   ],
+   "ms": [
+    640,
+    400,
+    640,
+    400,
+    110
+   ]
+  },
+  "idle": {
+   "frames": [
+    "librarian_rest_idle_00",
+    "librarian_rest_idle_01",
+    "librarian_rest_idle_02",
+    "librarian_rest_idle_03",
+    "librarian_rest_idle_00",
+    "librarian_rest_idle_01",
+    "librarian_rest_idle_02",
+    "librarian_rest_idle_03",
+    "librarian_rest_idle_04"
+   ],
+   "ms": [
+    640,
+    400,
+    640,
+    400,
+    640,
+    400,
+    640,
+    400,
+    110
+   ]
+  },
+  "hold": {
+   "frames": [
+    "librarian_hold_idle_00",
+    "librarian_hold_idle_01",
+    "librarian_hold_idle_02",
+    "librarian_hold_idle_03",
+    "librarian_hold_idle_00",
+    "librarian_hold_idle_01",
+    "librarian_hold_idle_02",
+    "librarian_hold_idle_03",
+    "librarian_hold_idle_04"
+   ],
+   "ms": [
+    620,
+    380,
+    620,
+    380,
+    620,
+    380,
+    620,
+    380,
+    120
+   ]
+  },
+  "lower": {
+   "frames": [
+    "librarian_lift_05",
+    "librarian_lift_04",
+    "librarian_lift_03",
+    "librarian_lift_02",
+    "librarian_lift_01",
+    "librarian_lift_00"
+   ],
+   "ms": [
+    140,
+    130,
+    130,
+    130,
+    130,
+    500
+   ]
+  },
+  "withdraw": {
+   "frames": [
+    "librarian_catch_03",
+    "librarian_catch_02",
+    "librarian_catch_01",
+    "librarian_catch_00"
+   ],
+   "ms": [
+    100,
+    100,
+    140,
+    260
+   ]
+  }
+ },
+ "points": {
+  "librarian_pen_find_00": {
+   "palm": [
+    62,
+    140
+   ],
+   "eye": [
+    60,
+    80
+   ]
+  },
+  "librarian_pen_find_01": {
+   "palm": [
+    62,
+    140
+   ],
+   "eye": [
+    61,
+    76
+   ]
+  },
+  "librarian_pen_find_02": {
+   "palm": [
+    62,
+    140
+   ],
+   "eye": [
+    62,
+    74
+   ]
+  },
+  "librarian_pen_find_03": {
+   "palm": [
+    54,
+    124
+   ],
+   "eye": [
+    61,
+    76
+   ]
+  },
+  "librarian_pen_find_04": {
+   "palm": [
+    70,
+    98
+   ],
+   "eye": [
+    59,
+    84
+   ]
+  },
+  "librarian_pen_find_05": {
+   "palm": [
+    81,
+    72
+   ],
+   "eye": [
+    58,
+    89
+   ]
+  },
+  "librarian_pen_find_06": {
+   "palm": [
+    81,
+    72
+   ],
+   "nib": [
+    75,
+    50
+   ],
+   "eye": [
+    57,
+    90
+   ]
+  },
+  "librarian_pen_find_07": {
+   "palm": [
+    61,
+    73
+   ],
+   "nib": [
+    53,
+    52
+   ],
+   "eye": [
+    59,
+    87
+   ]
+  },
+  "librarian_pen_find_08": {
+   "palm": [
+    47,
+    93
+   ],
+   "nib": [
+    39,
+    72
+   ],
+   "eye": [
+    61,
+    84
+   ]
+  },
+  "librarian_pen_find_09": {
+   "palm": [
+    50,
+    108
+   ],
+   "nib": [
+    41,
+    88
+   ],
+   "eye": [
+    62,
+    82
+   ]
+  },
+  "librarian_pen_find_10": {
+   "palm": [
+    50,
+    110
+   ],
+   "nib": [
+    40,
+    90
+   ],
+   "eye": [
+    64,
+    82
+   ]
+  },
+  "librarian_reach_touch_00": {
+   "palm": [
+    50,
+    108
+   ],
+   "nib": [
+    41,
+    88
+   ],
+   "eye": [
+    62,
+    82
+   ]
+  },
+  "librarian_reach_touch_01": {
+   "palm": [
+    62,
+    108
+   ],
+   "nib": [
+    46,
+    92
+   ],
+   "eye": [
+    66,
+    76
+   ]
+  },
+  "librarian_reach_touch_02": {
+   "palm": [
+    54,
+    104
+   ],
+   "nib": [
+    36,
+    90
+   ],
+   "eye": [
+    63,
+    75
+   ]
+  },
+  "librarian_reach_touch_03": {
+   "palm": [
+    49,
+    98
+   ],
+   "nib": [
+    29,
+    87
+   ],
+   "eye": [
+    61,
+    75
+   ]
+  },
+  "librarian_reach_touch_04": {
+   "palm": [
+    48,
+    96
+   ],
+   "nib": [
+    28,
+    86
+   ],
+   "eye": [
+    61,
+    74
+   ]
+  },
+  "librarian_reach_touch_05": {
+   "palm": [
+    46,
+    94
+   ],
+   "nib": [
+    25,
+    85
+   ],
+   "eye": [
+    59,
+    76
+   ],
+   "bead": [
+    25,
+    84
+   ]
+  },
+  "librarian_reach_touch_06": {
+   "palm": [
+    48,
+    96
+   ],
+   "nib": [
+    28,
+    86
+   ],
+   "eye": [
+    61,
+    74
+   ],
+   "bead": [
+    25,
+    84
+   ]
+  },
+  "librarian_draw_back_watch_00": {
+   "palm": [
+    51,
+    100
+   ],
+   "nib": [
+    31,
+    89
+   ],
+   "eye": [
+    62,
+    74
+   ],
+   "bead": [
+    25,
+    84
+   ]
+  },
+  "librarian_draw_back_watch_01": {
+   "palm": [
+    56,
+    105
+   ],
+   "nib": [
+    38,
+    93
+   ],
+   "eye": [
+    63,
+    74
+   ],
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "librarian_draw_back_watch_02": {
+   "palm": [
+    62,
+    108
+   ],
+   "nib": [
+    45,
+    94
+   ],
+   "eye": [
+    64,
+    73
+   ],
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "librarian_draw_back_watch_03": {
+   "palm": [
+    62,
+    108
+   ],
+   "nib": [
+    45,
+    94
+   ],
+   "eye": [
+    64,
+    76
+   ],
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "librarian_draw_back_watch_04": {
+   "palm": [
+    62,
+    108
+   ],
+   "nib": [
+    44,
+    95
+   ],
+   "eye": [
+    63,
+    80
+   ],
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "librarian_draw_back_watch_05": {
+   "palm": [
+    62,
+    109
+   ],
+   "nib": [
+    44,
+    96
+   ],
+   "eye": [
+    63,
+    83
+   ],
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "librarian_draw_back_watch_06": {
+   "palm": [
+    62,
+    109
+   ],
+   "nib": [
+    44,
+    96
+   ],
+   "eye": [
+    63,
+    83
+   ],
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "librarian_draw_back_watch_07": {
+   "palm": [
+    62,
+    109
+   ],
+   "nib": [
+    44,
+    96
+   ],
+   "eye": [
+    63,
+    83
+   ],
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "librarian_eye_dab_00": {
+   "palm": [
+    62,
+    108
+   ],
+   "nib": [
+    44,
+    95
+   ],
+   "eye": [
+    63,
+    80
+   ],
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "librarian_eye_dab_01": {
+   "palm": [
+    57,
+    107
+   ],
+   "nib": [
+    38,
+    95
+   ],
+   "eye": [
+    62,
+    80
+   ],
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "librarian_eye_dab_02": {
+   "palm": [
+    52,
+    105
+   ],
+   "nib": [
+    33,
+    94
+   ],
+   "eye": [
+    61,
+    80
+   ],
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "librarian_eye_dab_03": {
+   "palm": [
+    49,
+    106
+   ],
+   "nib": [
+    30,
+    94
+   ],
+   "eye": [
+    60,
+    82
+   ],
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "librarian_eye_dab_04": {
+   "palm": [
+    52,
+    105
+   ],
+   "nib": [
+    33,
+    94
+   ],
+   "eye": [
+    61,
+    80
+   ],
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "librarian_eye_dab_05": {
+   "palm": [
+    58,
+    107
+   ],
+   "nib": [
+    40,
+    94
+   ],
+   "eye": [
+    63,
+    76
+   ],
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "librarian_eye_dab_06": {
+   "palm": [
+    62,
+    108
+   ],
+   "nib": [
+    45,
+    94
+   ],
+   "eye": [
+    64,
+    79
+   ],
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "librarian_catch_00": {
+   "palm": [
+    62,
+    108
+   ],
+   "eye": [
+    64,
+    79
+   ],
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "librarian_catch_01": {
+   "palm": [
+    62,
+    114
+   ],
+   "eye": [
+    67,
+    73
+   ],
+   "inky": {
+    "cell": [
+     14,
+     83
+    ],
+    "state": "jump_fall",
+    "frame": 0
+   }
+  },
+  "librarian_catch_02": {
+   "palm": [
+    51,
+    128
+   ],
+   "eye": [
+    60,
+    82
+   ],
+   "inky": {
+    "cell": [
+     14,
+     87
+    ],
+    "state": "jump_fall",
+    "frame": 0
+   }
+  },
+  "librarian_catch_03": {
+   "palm": [
+    44,
+    139
+   ],
+   "eye": [
+    55,
+    89
+   ],
+   "inky": {
+    "cell": [
+     14,
+     92
+    ],
+    "state": "jump_fall",
+    "frame": 0
+   }
+  },
+  "librarian_catch_04": {
+   "palm": [
+    33,
+    139
+   ],
+   "eye": [
+    50,
+    96
+   ],
+   "inky": {
+    "cell": [
+     14,
+     97
+    ],
+    "state": "jump_fall",
+    "frame": 0
+   }
+  },
+  "librarian_catch_05": {
+   "palm": [
+    28,
+    137
+   ],
+   "eye": [
+    48,
+    101
+   ],
+   "inky": {
+    "cell": [
+     16,
+     101
+    ],
+    "state": "land",
+    "frame": 0
+   }
+  },
+  "librarian_catch_06": {
+   "palm": [
+    28,
+    131
+   ],
+   "eye": [
+    49,
+    98
+   ],
+   "inky": {
+    "cell": [
+     16,
+     95
+    ],
+    "state": "crouch_hold",
+    "frame": 0
+   }
+  },
+  "librarian_catch_07": {
+   "palm": [
+    27,
+    133
+   ],
+   "eye": [
+    48,
+    99
+   ],
+   "inky": {
+    "cell": [
+     15,
+     97
+    ],
+    "state": "crouch_hold",
+    "frame": 0
+   }
+  },
+  "librarian_lift_00": {
+   "palm": [
+    27,
+    133
+   ],
+   "eye": [
+    48,
+    99
+   ],
+   "inky": {
+    "cell": [
+     15,
+     97
+    ],
+    "state": "crouch_hold",
+    "frame": 0
+   }
+  },
+  "librarian_lift_01": {
+   "palm": [
+    31,
+    132
+   ],
+   "eye": [
+    52,
+    95
+   ],
+   "inky": {
+    "cell": [
+     19,
+     96
+    ],
+    "state": "crouch_hold",
+    "frame": 0
+   }
+  },
+  "librarian_lift_02": {
+   "palm": [
+    37,
+    131
+   ],
+   "eye": [
+    57,
+    90
+   ],
+   "inky": {
+    "cell": [
+     25,
+     95
+    ],
+    "state": "crouch_hold",
+    "frame": 0
+   }
+  },
+  "librarian_lift_03": {
+   "palm": [
+    44,
+    128
+   ],
+   "eye": [
+    63,
+    86
+   ],
+   "inky": {
+    "cell": [
+     32,
+     92
+    ],
+    "state": "crouch_hold",
+    "frame": 0
+   }
+  },
+  "librarian_lift_04": {
+   "palm": [
+    51,
+    126
+   ],
+   "eye": [
+    67,
+    82
+   ],
+   "inky": {
+    "cell": [
+     39,
+     90
+    ],
+    "state": "crouch_hold",
+    "frame": 0
+   }
+  },
+  "librarian_lift_05": {
+   "palm": [
+    54,
+    124
+   ],
+   "eye": [
+    70,
+    81
+   ],
+   "inky": {
+    "cell": [
+     42,
+     88
+    ],
+    "state": "crouch_hold",
+    "frame": 0
+   }
+  },
+  "librarian_lift_06": {
+   "palm": [
+    54,
+    124
+   ],
+   "eye": [
+    68,
+    83
+   ],
+   "inky": {
+    "cell": [
+     42,
+     88
+    ],
+    "state": "crouch_hold",
+    "frame": 0
+   }
+  },
+  "librarian_lift_07": {
+   "palm": [
+    54,
+    125
+   ],
+   "eye": [
+    67,
+    85
+   ],
+   "inky": {
+    "cell": [
+     42,
+     89
+    ],
+    "state": "crouch_hold",
+    "frame": 0
+   }
+  },
+  "librarian_lift_08": {
+   "palm": [
+    54,
+    124
+   ],
+   "eye": [
+    69,
+    82
+   ],
+   "inky": {
+    "cell": [
+     42,
+     88
+    ],
+    "state": "crouch_hold",
+    "frame": 0
+   }
+  },
+  "librarian_hold_idle_00": {
+   "palm": [
+    54,
+    124
+   ],
+   "eye": [
+    70,
+    81
+   ],
+   "inky": {
+    "cell": [
+     42,
+     88
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "librarian_hold_idle_01": {
+   "palm": [
+    54,
+    124
+   ],
+   "eye": [
+    70,
+    81
+   ],
+   "inky": {
+    "cell": [
+     42,
+     88
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "librarian_hold_idle_02": {
+   "palm": [
+    54,
+    124
+   ],
+   "eye": [
+    70,
+    82
+   ],
+   "inky": {
+    "cell": [
+     42,
+     88
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "librarian_hold_idle_03": {
+   "palm": [
+    54,
+    124
+   ],
+   "eye": [
+    69,
+    81
+   ],
+   "inky": {
+    "cell": [
+     42,
+     88
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "librarian_hold_idle_04": {
+   "palm": [
+    54,
+    124
+   ],
+   "eye": [
+    70,
+    81
+   ],
+   "inky": {
+    "cell": [
+     42,
+     88
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "librarian_rest_idle_00": {
+   "palm": [
+    62,
+    140
+   ],
+   "eye": [
+    60,
+    80
+   ]
+  },
+  "librarian_rest_idle_01": {
+   "palm": [
+    62,
+    140
+   ],
+   "eye": [
+    60,
+    81
+   ]
+  },
+  "librarian_rest_idle_02": {
+   "palm": [
+    62,
+    140
+   ],
+   "eye": [
+    60,
+    81
+   ]
+  },
+  "librarian_rest_idle_03": {
+   "palm": [
+    62,
+    140
+   ],
+   "eye": [
+    60,
+    81
+   ]
+  },
+  "librarian_rest_idle_04": {
+   "palm": [
+    62,
+    140
+   ],
+   "eye": [
+    60,
+    80
+   ]
+  }
+ }
+}

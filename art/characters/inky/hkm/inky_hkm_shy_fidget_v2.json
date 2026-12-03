@@ -1,0 +1,113 @@
+{
+ "version": 2,
+ "cell": [
+  24,
+  32
+ ],
+ "anchor": [
+  12,
+  31
+ ],
+ "facing": "drawn facing right; for left, mirror every frame as usual (frames 2-4 are already mirrored: he looks away)",
+ "sheet": "inky_hkm_shy_fidget_v2.png",
+ "rects": [
+  [
+   0,
+   0,
+   24,
+   32
+  ],
+  [
+   24,
+   0,
+   24,
+   32
+  ],
+  [
+   48,
+   0,
+   24,
+   32
+  ],
+  [
+   72,
+   0,
+   24,
+   32
+  ],
+  [
+   96,
+   0,
+   24,
+   32
+  ],
+  [
+   120,
+   0,
+   24,
+   32
+  ],
+  [
+   144,
+   0,
+   24,
+   32
+  ],
+  [
+   168,
+   0,
+   24,
+   32
+  ],
+  [
+   192,
+   0,
+   24,
+   32
+  ],
+  [
+   216,
+   0,
+   24,
+   32
+  ],
+  [
+   240,
+   0,
+   24,
+   32
+  ],
+  [
+   264,
+   0,
+   24,
+   32
+  ],
+  [
+   288,
+   0,
+   24,
+   32
+  ]
+ ],
+ "ms": [
+  110,
+  120,
+  160,
+  110,
+  150,
+  120,
+  150,
+  120,
+  150,
+  160,
+  110,
+  120,
+  100
+ ],
+ "loop": false,
+ "total_ms": 1680,
+ "use": "one-shot after about 6 s of standing still; any input cancels it; return to idle frame 0",
+ "sequence": "0 arm swings back (walk frame 0 torso), 1 hands behind his back, 2-4 looks away (whole cell mirrored, head dipped, shy blink), 5 turns back, 6-9 two toe scuffs rocking back 1 px (the whole figure, rigid), 10 blink, 11 head up, 12 arm swings back to the front",
+ "source": "built only from inky_hkm_sheet.png cells: idle 0 and 1, the blink eye of idle 3, and the torso of walk 0 as the arm in-between; mirrored whole cells; rigid 1 px shifts. Changed pixels: the front arm moved behind the back (a 1 px bump) and the front toe raised 1 px. The head is never edited."
+}

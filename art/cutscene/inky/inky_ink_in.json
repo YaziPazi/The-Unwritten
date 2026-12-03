@@ -1,0 +1,97 @@
+{
+ "cell": [
+  24,
+  32
+ ],
+ "anchor": [
+  12,
+  31
+ ],
+ "source": "art/characters/inky/hkm/inky_hkm_sheet.png idle frame 0, pixel for pixel; nothing redrawn",
+ "frames": {
+  "reveal": [
+   0,
+   21
+  ],
+  "complete_eye_masked": 22,
+  "eye_on": 23
+ },
+ "reveal_ms": [
+  110,
+  110,
+  110,
+  110,
+  110,
+  110,
+  110,
+  110,
+  110,
+  110,
+  110,
+  110,
+  110,
+  110,
+  110,
+  110,
+  110,
+  110,
+  110,
+  110,
+  110,
+  110
+ ],
+ "reveal_rows_cumulative": [
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  18,
+  19,
+  21,
+  22,
+  24,
+  25,
+  27,
+  29,
+  31
+ ],
+ "wet_edge": "the newest revealed rows show as wet ink (07060f, rims as b6dcf6 glint) for one step, then dry to the real pixels",
+ "eye": {
+  "pixels": [
+   [
+    15,
+    13
+   ],
+   [
+    15,
+    14
+   ],
+   [
+    16,
+    12
+   ],
+   [
+    16,
+    13
+   ],
+   [
+    16,
+    14
+   ]
+  ],
+  "masked_colour": "1e1b2d (Inky body)",
+  "note": "side view shows ONE eye: one dab, not two. Unmask on the dab frame with ink_fleck_burst on the eye."
+ },
+ "after": "eye_on 120 ms -> idle frame 3 (blink, 120 ms) -> jump_fall x2 -> land (3) + land_splat. Contact shadow stays OFF until land.",
+ "placement": "feet (262,193) native while hanging (6 px above the floor line 199)",
+ "shader_option": "inky_ink_in_mask.png holds the same steps as 1-bit masks (white = shown) if the engine prefers masking the live sprite; inky_eye_mask.png marks the eye pixels"
+}

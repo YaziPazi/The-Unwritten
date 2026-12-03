@@ -10,7 +10,7 @@ project; no ripped or paid assets.
 ## Run it
 
 Open this folder in Godot 4.7 and press Play (F5). Checked running in Godot 4.7.2 (Dec 2026).
-You get the title screen; New Game starts in the lobby (spawn `start`).
+You get the title screen; New Game starts the opening film, then the Moon Roof (see "The first mission").
 
 - Lobby: WASD/arrows + diagonals. Doors to the library (left) and the bar (right); the roped-off stairs show
   their message. Library, bar and loft: A/D or arrows to walk, Space/Z/A to jump (held = higher), S/Down to
@@ -56,6 +56,40 @@ Code map:
 - `scripts/input_hint.gd` (`InputHint`): the key-icon hints for teaching controls. API under "Talk and hint API".
 - Godot 4.7 gotchas: a texture first loaded inside `_draw()` renders as a white box (load it in `_ready()`);
   canvas shaders cannot read `TEXTURE` inside helper functions (pass it in).
+
+## The first mission ("first 15 minutes", Dec 3 2026)
+
+Flow: Title > New Game > opening film > Moon Roof (fetch the page, drop through the skylight) > loft (lands on the
+bed) > library (desk talk) > lobby > bar > desk (starter choice) > the new door > forest F1, F2 > ruin R1 > R2
+(reading lamp) > R3 (the Overdue) > BOOK RECOVERED > the hall lamp > fade home to the desk > end card > title.
+`godot --headless --path . res://tests/first15_flow.tscn` plays all of it by script (and Continue afterwards).
+
+- **Story** (autoload, `scripts/story.gd`): flags (`get_flag/set_flag/has_flag`, saved under "flags" in the save;
+  a save without flags loads as a finished opening), the dialogue file `data/dialogue_first15.json` (copied from
+  the writer's file: `Story.say(id)`, `say_events(id, {event: Callable})` for lines with "after", `bark_at()`),
+  the flow steps (`start_new_game`, `film_finished(skipped)`, `roof_done`, `end_demo`) and checkpoints
+  (`set_checkpoint`, `respawn()` for a defeat: back to the last lamp or room entry).
+- Flags in order: film_seen, film_skipped, page_fetched, roof_done, met_librarian, library_door_used, opening_done
+  (first lobby visit; saving is refused before it), bar_hint_seen, met_bartender, met_shroomy, starter_item
+  ("nib" / "hardcover" / "book"), mission1_given, region1_door_open, r1_entered, r1_f1_cleared, r1_f2_cleared,
+  r1_r1_cleared, lamp_r1_lit, boss1_seen, boss1_defeated, mission1_book, mission1_done, demo_end_seen; plus
+  read_<talk id> and seen_<talk id>, and "checkpoint" ({room, spawn}).
+- **Objective** (autoload): the one-line goal at the top left in rooms, from `data/objectives.json` (draft wording).
+- **Talk** additions: speaker "inky" (no portrait; the listener's portrait stays, dimmed; his own blip; dots pause),
+  "auto_next" + "hold", "prompt" / "prompt_options" (`Talk.choice`, `Talk.chosen`), `Talk.speaking()`.
+- `Interactable` > `Readable` (F reads a talk), `ReadingLamp` (F: lamp_save, saves, "Saved."), `Bark` (floating
+  line), `Banner` (name card / BOOK RECOVERED), `Ambience` (autoload: looping beds with stepped crossfades, one-shots).
+- Region 1: `scripts/rooms/region1_room.gd` builds each room from `art/rooms/region1/<key>_layout.json` (painted
+  layers with parallax, exits, readables, lamp) and is the flow shell around the fights.
+- Loft: `loft_bg_skylight_nobed` + the bed as a sprite; spawn `from_roof` drops Inky from the skylight onto the bed.
+  Library: `from_loft` arrives at x 162 (outside the ladder zone); the desk talks, the ladder and the door are gated
+  by the flags; the region-1 door (x 384-404) appears with the starter item.
+- Character animations in: Shroomy idle / wave v2 / talk, bartender idle + talk in four moods, the Librarian's
+  blink / spectacle slip / glance up, Inky's climb v2 and shy fidget (after 6 s still).
+- **Placeholders (Dec 3):** the opening film (captions on black), the Moon Roof room (flat backdrop, jump for the
+  page), the region enemies and the boss (`PlaceholderFoe`: no AI, take J hits) until the combat build's rooms
+  replace them, the talk-box starter chooser, the code-drawn region door in the library (`RegionDoor`), the region
+  ambience (the roof wind bed reused), no music after the title, no mission-complete sting.
 
 ## Talk and hint API (for cutscenes; added for the opening)
 

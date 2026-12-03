@@ -249,7 +249,7 @@ func _add_readables() -> void:
 		add_child(script.new(Rect2(r[0], r[1], r[2] - r[0], r[3] - r[1]), id))
 		done[id] = true
 	for r in cfg.get("readables", []):
-		if not done.has(r["talk"]) and (not has_art or lay.get("readables", {}).is_empty()):
+		if not done.has(r["talk"]):
 			var a: Array = r["rect"]
 			add_child(script.new(Rect2(a[0], a[1], a[2], a[3]), str(r["talk"])))
 

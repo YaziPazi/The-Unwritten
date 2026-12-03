@@ -1,0 +1,52 @@
+{
+ "cell": [
+  24,
+  32
+ ],
+ "anchor": [
+  12,
+  31
+ ],
+ "anchor_note": "same as inky_hkm.gd ANCHOR; row 30 = feet on the rung top, row 31 left empty (no ground shadow)",
+ "sheet": "inky_climb_v2.png",
+ "rects": [
+  [
+   0,
+   0,
+   24,
+   32
+  ],
+  [
+   24,
+   0,
+   24,
+   32
+  ],
+  [
+   48,
+   0,
+   24,
+   32
+  ],
+  [
+   72,
+   0,
+   24,
+   32
+  ]
+ ],
+ "ms": [
+  125,
+  125,
+  125,
+  125
+ ],
+ "loop": true,
+ "step_frames": [
+  0,
+  2
+ ],
+ "note": "replaces the walk-up frames in inky_hkm.gd climb(): same 4-frame, 125 ms cycle, he moves up one rung (7 native px) when frames 0 and 2 start. The high hand grips the side rail beside his head (rail at feet.x-7 / +7); it slides 7 px down with the step and becomes the low hand, so a gripping hand never drifts against the ladder. Head rows 0-17 are pixel-identical to inky_udlr_sheet.png (idle up); arms are drawn behind the head.",
+ "source": "edit of inky_udlr_sheet.png, the idle-up cell (row 7, col 0; its head is pixel-identical to the walk-up cell row 3, col 1). Head, torso, low arms and legs are that cell. The raised and reaching arms are redrawn from the cell's own arm colours and trimmed so 1 px of background always separates them from the head outline. The lifted leg is the same leg shortened 2 rows, closed with one sole row inside its own column.",
+ "version": 2
+}

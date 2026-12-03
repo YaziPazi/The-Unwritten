@@ -16,6 +16,8 @@ signal finished
 ## number when a long line is paged); `skipped` is true when F cut the typing short. Fires once per
 ## line, when its last page has typed, before the continue arrow shows.
 signal line_typed(index: int, skipped: bool)
+## A line with "prompt": <id> was answered: `index` is the chosen option (0 = the first). Also in `choice`.
+signal chosen(index: int)
 
 const SCREEN := Vector2i(320, 240)
 const BOX_RECT := Rect2i(6, 180, 190, 54)
@@ -36,6 +38,15 @@ const BLIP_INTERVAL := 0.1  # bartender and Shroomy: one blip every 0.1 s, overl
 const LIBRARIAN_EVERY := 3  # the Librarian: every 3rd letter, random file, pitch +-8 %
 const LIBRARIAN_PITCH := 0.08
 const BLIPS := "res://audio/_placeholders_noncommercial/"
+# Inky: no portrait. One soft blip every 2nd letter (pitch +-8 %); a "." is silent and holds the typing
+# for INKY_DOT_HOLD. While he answers a portrait speaker, that portrait stays, dropped and dimmed.
+const INKY_BLIPS := ["res://audio/opening/inky_blip_candidate_01.ogg"]
+const INKY_EVERY := 2
+const INKY_PITCH := 0.08
+const INKY_DOT_HOLD := 0.16
+const LISTEN_DROP := 4
+const LISTEN_DIM := 0.6
+const PROMPT_W := 70
 
 const BOX: Texture2D = preload("res://art/ui/dialogue/dialogue_box_9slice_48.png")
 const TAIL: Texture2D = preload("res://art/ui/dialogue/dialogue_tail.png")
@@ -56,6 +67,7 @@ const PORTRAITS := {
 enum State { IDLE, SLIDE_IN, TYPING, WAITING, SLIDE_OUT, CLOSING }
 
 var active := false  # true from start() until the closing fade has finished
+var choice := -1  # the option picked at the last prompt (-1 = none yet)
 
 var _state := State.IDLE
 var _lines: Array = []
@@ -80,6 +92,10 @@ var _breath_frame := 0
 var _breath_t := 0.0
 var _rng := RandomNumberGenerator.new()
 var _streams := {}
+var _hold := 0.0  # typing pause (Inky's dots)
+var _auto_t := -1.0  # >= 0: seconds until an auto_next line goes on by itself
+var _options: Array = []  # the current line's prompt options ([] = none)
+var _option := 0
 
 @onready var _ui: Node2D = $Ui
 
@@ -89,6 +105,10 @@ func _ready() -> void:
 	_streams["bartender"] = _load_blips(["bartender_blip.ogg"])
 	_streams["shroomy"] = _load_blips(["shroomy_blip.ogg"])
 	_streams["librarian"] = _load_blips(range(1, 7).map(func(i): return "librarian_blip_%02d.ogg" % i))
+	_streams["inky"] = []
+	for f in INKY_BLIPS:
+		if ResourceLoader.exists(f):
+			_streams["inky"].append(load(f))
 
 
 ## The blips are non-commercial placeholders that export builds leave out: talk stays silent then.
@@ -100,7 +120,10 @@ func _load_blips(files: Array) -> Array:
 	return out
 
 
-## Plays a conversation: an Array of {"speaker": "librarian" | "bartender" | "shroomy" | "", "text": ...}.
+## Plays a conversation: an Array of {"speaker": "librarian" | "bartender" | "shroomy" | "inky" | "", "text": ...}.
+## "inky": no portrait (the portrait already on screen stays, dimmed), his own blips, dots pause.
+## Optional per line: "auto_next": true (+ "hold": seconds) goes on by itself (a talked-over line);
+## "prompt": <id in the dialogue file's "prompts"> shows options after the line (see `chosen`, `choice`).
 ## A speaker of "" shows the box with no portrait and no blips (room messages).
 ## Optional per line: "portrait": false (blips play, no portrait, no tail). "text" may contain "\n".
 func start(lines: Array) -> void:
@@ -116,11 +139,19 @@ func start(lines: Array) -> void:
 	_begin_line()
 
 
+## The speaker whose line is typing right now ("" when nobody is): NPCs play their talk loop on it.
+func speaking() -> String:
+	return _voice if active and _state == State.TYPING else ""
+
+
 func _begin_line() -> void:
 	var line: Dictionary = _lines[_line]
 	var who: String = _portrait_of(line)
 	_voice = line.get("speaker", "")
-	_tail = _voice != "" and line.get("portrait", true)
+	_tail = _voice != "" and _voice != "inky" and line.get("portrait", true) and PORTRAITS.has(_voice)
+	_hold = 0.0
+	_auto_t = -1.0
+	_options = []
 	_layout = _layout_text(_smart_quotes(line["text"]))
 	_chars = 0.0
 	_shown = 0
@@ -137,7 +168,12 @@ func _begin_line() -> void:
 
 ## The portrait a line wants on screen: its speaker, or "" when it has "portrait": false.
 func _portrait_of(line: Dictionary) -> String:
-	return line.get("speaker", "") if line.get("portrait", true) else ""
+	var who: String = line.get("speaker", "")
+	if who == "inky":
+		return _speaker  # he has no portrait: whoever he is talking to stays on screen, listening
+	if not PORTRAITS.has(who):
+		return ""
+	return who if line.get("portrait", true) else ""
 
 
 func _enter_portrait() -> void:
@@ -156,7 +192,12 @@ func _slide(state: State, from: float, to: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not active or not event.is_action_pressed("interact"):
+	if not active:
+		return
+	if _state == State.WAITING and not _options.is_empty():
+		_prompt_input(event)
+		return
+	if not event.is_action_pressed("interact"):
 		return
 	get_viewport().set_input_as_handled()
 	if Engine.get_process_frames() == _start_frame:
@@ -169,7 +210,32 @@ func _unhandled_input(event: InputEvent) -> void:
 			_next()
 
 
+## A prompt is on screen: Up/Down (or Left/Right) move, interact or confirm picks.
+func _prompt_input(event: InputEvent) -> void:
+	if event.is_echo():
+		return
+	for a in ["move_up", "move_left", "ui_up", "ui_left"]:
+		if event.is_action_pressed(a):
+			_option = maxi(_option - 1, 0)
+			get_viewport().set_input_as_handled()
+			return
+	for a in ["move_down", "move_right", "ui_down", "ui_right"]:
+		if event.is_action_pressed(a):
+			_option = mini(_option + 1, _options.size() - 1)
+			get_viewport().set_input_as_handled()
+			return
+	if event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
+		get_viewport().set_input_as_handled()
+		if Engine.get_process_frames() == _start_frame:
+			return
+		choice = _option
+		_options = []
+		chosen.emit(choice)
+		_next()
+
+
 func _next() -> void:
+	_auto_t = -1.0
 	_line += 1
 	if _line < _lines.size():
 		_begin_line()
@@ -187,8 +253,15 @@ func _finish_typing(skipped := false) -> void:
 	_state = State.WAITING
 	_arrow_t = 0.0
 	_stop_blips()
-	if _lines[_line].get("_last", true):
-		line_typed.emit(int(_lines[_line].get("_src", _line)), skipped)
+	var line: Dictionary = _lines[_line]
+	if line.get("_last", true):
+		if line.has("prompt") or line.has("prompt_options"):
+			_options = line["prompt_options"] if line.has("prompt_options") else Story.prompt_options(str(line["prompt"]))
+			_option = 0
+			choice = -1
+		elif line.get("auto_next", false):
+			_auto_t = float(line.get("hold", 0.0))  # a talked-over line: the next one cuts in
+		line_typed.emit(int(line.get("_src", _line)), skipped)
 
 
 func _process(delta: float) -> void:
@@ -212,6 +285,10 @@ func _process(delta: float) -> void:
 			_type(delta)
 		State.WAITING:
 			_arrow_t += delta
+			if _auto_t >= 0.0:
+				_auto_t -= delta
+				if _auto_t < 0.0:
+					_next()
 	_ui.queue_redraw()
 
 
@@ -234,6 +311,9 @@ func _end_slide() -> void:
 func _type(delta: float) -> void:
 	var before := _shown
 	var cps := Settings.text_chars_per_second()  # Settings > Text speed; 0 = instant
+	if _voice == "inky" and cps > 0.0:
+		_type_inky(delta, cps)
+		return
 	_chars = _layout.size() if cps <= 0.0 else minf(_chars + delta * cps, _layout.size())
 	_shown = int(_chars)
 	if _voice == "librarian":
@@ -252,8 +332,29 @@ func _type(delta: float) -> void:
 		_finish_typing()
 
 
+## Inky types letter by letter so each "." can hold the line for a moment (his "..." is a real pause).
+func _type_inky(delta: float, cps: float) -> void:
+	if _hold > 0.0:
+		_hold -= delta
+		return
+	_chars = minf(_chars + delta * cps, _layout.size())
+	while _shown < int(_chars):
+		var c: String = _layout[_shown][0]
+		_shown += 1
+		if c == "." or c == "…":
+			_hold = INKY_DOT_HOLD
+			_chars = _shown
+			break
+		if _is_letter(c):
+			_letters += 1
+			if _letters % INKY_EVERY == 1:
+				_blip("inky", 1.0 + _rng.randf_range(-INKY_PITCH, INKY_PITCH))
+	if _shown >= _layout.size() and _hold <= 0.0:
+		_finish_typing()
+
+
 func _blip(who: String, pitch: float) -> void:
-	var pool: Array = _streams[who]
+	var pool: Array = _streams.get(who, [])
 	if pool.is_empty():
 		return
 	var p := AudioStreamPlayer.new()
@@ -414,7 +515,7 @@ func _draw_ui() -> void:
 		return
 	_ui.draw_rect(Rect2(Vector2.ZERO, SCREEN), Color(DIM_COLOR, DIM_ALPHA * _dim_step / DIM_STEPS))
 	if _speaker != "" and PORTRAITS.has(_speaker):
-		_draw_portrait(PORTRAITS[_speaker])
+		_draw_portrait(PORTRAITS[_speaker], _voice == "inky" and _state != State.CLOSING)
 	if _state == State.CLOSING:
 		return
 	_draw_box(BOX_RECT)
@@ -427,11 +528,28 @@ func _draw_ui() -> void:
 		var g := _glyph(ch[0])
 		_ui.draw_texture_rect_region(FONT_TEX, Rect2(TEXT_POS.x + ch[1], TEXT_POS.y + ch[2] - 2, g[2], 10),
 				Rect2(g[0], g[1], g[2], 10), INK)
-	if _state == State.WAITING:
+	if _state == State.WAITING and not _options.is_empty():
+		_draw_prompt()
+	elif _state == State.WAITING and _auto_t < 0.0:
 		_ui.draw_texture(ARROWS[int(_arrow_t / ARROW_FRAME_TIME) % 2], Vector2(ARROW_POS))
 
 
-func _draw_portrait(p: Dictionary) -> void:
+## The options of a prompt: a small box sitting on the talk box's top-right corner, one option per row,
+## a blinking mark before the selected one.
+func _draw_prompt() -> void:
+	var advance := int(FONT.data["lineAdvance"])
+	var h := 12 + advance * _options.size()
+	var r := Rect2i(BOX_RECT.end.x - PROMPT_W - 4, BOX_RECT.position.y - h + 6, PROMPT_W, h)
+	_draw_box(r)
+	for i in _options.size():
+		var pos := Vector2(r.position.x + 15, r.position.y + 7 + i * advance)
+		PixelText.draw(_ui, pos, str(_options[i]), INK)
+		if i == _option and int(_arrow_t / ARROW_FRAME_TIME) % 4 != 3:
+			for k in 3:  # a small right-pointing triangle
+				_ui.draw_rect(Rect2(pos.x - 7 + k, pos.y + 1 + k, 1, 5 - 2 * k), INK)
+
+
+func _draw_portrait(p: Dictionary, listening := false) -> void:
 	var tex: Texture2D = p["texture"]
 	var zoom := int(p.get("scale", 1))
 	var region := Rect2(Vector2.ZERO, tex.get_size())
@@ -440,7 +558,10 @@ func _draw_portrait(p: Dictionary) -> void:
 		region = Rect2(_breath_frame % int(p["frames"]) * f.x, 0, f.x, f.y)
 	var size := region.size * zoom
 	var y := SCREEN.y - size.y + int(p.get("bottom_pad", 0)) * zoom
-	_ui.draw_texture_rect_region(tex, Rect2(Vector2(_portrait_x, y), size), region)
+	if listening:
+		y += LISTEN_DROP
+	var tint := Color(LISTEN_DIM, LISTEN_DIM, LISTEN_DIM) if listening else Color.WHITE
+	_ui.draw_texture_rect_region(tex, Rect2(Vector2(_portrait_x, y), size), region, tint)
 
 
 func _draw_box(r: Rect2i) -> void:

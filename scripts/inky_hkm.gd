@@ -11,13 +11,17 @@ const DATA: JSON = preload("res://art/characters/inky/hkm/inky_hkm.json")
 const SHEET := preload("res://art/characters/inky/hkm/inky_hkm_sheet.png")
 const EFFECTS := preload("res://art/characters/inky/hkm/inky_hkm_effects.png")
 const ANCHOR := Vector2(12, 31)  # cell point on the feet
-# Climbing: his back view from the top-down sheet (walk-up row, 4 frames), arms and legs alternating.
-# Row 31 (the baked ground shadow) is left off. He steps up one rung on the frames where a foot steps
-# (0 and 2) and holds on the others, so his feet land on the rungs instead of sliding past them.
-const CLIMB_SHEET := preload("res://art/characters/inky/inky_udlr_sheet.png")
-const CLIMB_ROW_Y := 96
+# Climbing: the climb sheet (inky_climb_v2: back view, the high hand grips the rail beside his head and
+# becomes the low hand after the step; 4 frames, head unchanged). He steps up one rung when frames 0 and
+# 2 start and holds on the others, so his feet land on the rungs instead of sliding past them.
+const CLIMB_SHEET := preload("res://art/characters/inky/hkm/inky_climb_v2.png")
 const CLIMB_FRAMES := 4
 const CLIMB_FRAME_TIME := 0.125  # 8 frames/s
+# Shy fidget: a one-shot after FIDGET_AFTER s of standing still (inky_hkm_shy_fidget_v2: hands behind his
+# back, a look away, two toe scuffs). Any input cancels it. Drawn facing right, mirrored like the rest.
+const FIDGET_SHEET := preload("res://art/characters/inky/hkm/inky_hkm_shy_fidget_v2.png")
+const FIDGET: JSON = preload("res://art/characters/inky/hkm/inky_hkm_shy_fidget_v2.json")
+const FIDGET_AFTER := 6.0
 
 var feet := Vector2.ZERO
 var floor_y := 0.0
@@ -27,6 +31,8 @@ var facing := "right"
 var crouching := false
 var climbing := false  # the room moves him along the ladder; input and gravity are off
 var room: Room
+var landed_now := false  # true for the physics frame he touches down
+var scripted_move := 0.0  # -1 / 1: a room script walks him while input is locked (cutscenes)
 ## Combat rooms only (null everywhere else): a CombatComponent that can freeze him (hitstop), root
 ## him, slow his walk, lock his facing, push him and override his pose. See scripts/combat/.
 var combat: Node = null
@@ -63,6 +69,9 @@ var _buffer_time := 0.1
 var _sprite: LitSprite
 var _shadow: ContactShadow
 var _climb_frame := 0
+var _still_t := 0.0
+var _fidget := -1  # frame of the shy fidget (-1 = not playing)
+var _fidget_t := 0.0
 
 
 func _ready() -> void:
@@ -120,6 +129,8 @@ func step(delta: float) -> void:
 		want_crouch = Input.is_action_pressed("move_down")
 		jump_pressed = Input.is_action_just_pressed("jump")
 		jump_down = Input.is_action_pressed("jump")
+	elif scripted_move != 0.0:
+		move = scripted_move
 
 	_coyote = _coyote_time if _on_floor else maxf(_coyote - delta, 0.0)
 	_buffer = _buffer_time if jump_pressed else maxf(_buffer - delta, 0.0)
@@ -178,8 +189,31 @@ func step(delta: float) -> void:
 			_jump_held = false
 			landed = true
 			_spawn_land_splat()
+	landed_now = landed
 	_update_anim(delta, landed, move)
+	_update_fidget(delta, combat == null and _anim == "idle" and not locked and not jump_down and not want_crouch)
 	_sync()
+
+
+func _update_fidget(delta: float, still: bool) -> void:
+	if not still:
+		_still_t = 0.0
+		_fidget = -1
+		return
+	if _fidget < 0:
+		_still_t += delta
+		if _still_t >= FIDGET_AFTER:
+			_fidget = 0
+			_fidget_t = 0.0
+		return
+	var ms: Array = FIDGET.data["ms"]
+	_fidget_t += delta * 1000.0
+	while _fidget >= 0 and _fidget_t >= float(ms[_fidget]):
+		_fidget_t -= float(ms[_fidget])
+		_fidget += 1
+		if _fidget >= ms.size():
+			_fidget = -1
+			_still_t = 0.0
 
 
 ## The platform top he lands on when falling from `y0` to `y1` (INF if none).
@@ -274,7 +308,10 @@ func _sync() -> void:
 	_shadow.visible = not climbing
 	if climbing:
 		_sprite.flip_h = false
-		_sprite.show_frame(CLIMB_SHEET, Rect2(_climb_frame * _cell.x, CLIMB_ROW_Y, _cell.x, _cell.y - 1))
+		_sprite.show_frame(CLIMB_SHEET, Rect2(_climb_frame * _cell.x, 0, _cell.x, _cell.y))
+	elif _fidget >= 0:
+		_sprite.flip_h = facing == "left"
+		_sprite.show_frame(FIDGET_SHEET, Rect2(_fidget * _cell.x, 0, _cell.x, _cell.y))
 	else:
 		_sprite.flip_h = facing == "left"
 		var row: int = _rows[_anim]
@@ -309,6 +346,8 @@ func _spawn_land_splat() -> void:
 ## on each foot-step frame, a hold on the frames between. Returns when he stands on the last one.
 func climb(rungs: Array[Vector2]) -> void:
 	climbing = true
+	_fidget = -1
+	_still_t = 0.0
 	crouching = false
 	_on_floor = true
 	_vy = 0.0

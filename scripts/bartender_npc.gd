@@ -1,22 +1,23 @@
 class_name BartenderNpc
 extends Node2D
-## The bartender behind the counter: idle south loop from bar_duo_v3_anims.json (8 frames, 130 ms),
-## 56x56 cells, pivot (28,53) on his feet. Drawn at 3x in the warm tint; he gets no rim (FRAME.md).
+## The bartender behind the counter, facing south: the idle loop (two breaths, the liquid sloshing, a
+## bubble, one blink; 24 frames) and, while his talk line types, the talk loop (cork rattle, quicker bob).
+## `mood` picks the liquid: "" (calm), "cheerful", "charmed" or "sour".
+## Sheets: art/characters/bar_duo/anims_v2/ (bartender_anims_v2.json), 56x56 cells, pivot (28,53) on his
+## feet. Drawn at 3x in the warm tint; he gets no rim (FRAME.md).
 ## A 2 native px dark band is drawn where the counter's back edge meets him.
 
-const ANIMS: JSON = preload("res://art/characters/bar_duo/bar_duo_v3_anims.json")
-const BASE := "res://art/characters/bar_duo/"
+const ANIMS := "res://art/characters/bar_duo/anims_v2/bartender_anims_v2.json"
+const PIVOT := Vector2(28, 53)
 const BAND_COLOUR := Color8(12, 6, 8, 179)
 const BAND_HALF_WIDTH := 16  # native px either side of his centre
 
 var counter_y := 0.0  # native y of the counter's back edge
 var room: Room
+var mood := ""
 
-var _frames: Array[Texture2D] = []
-var _ms: Array = []
-var _frame := 0
-var _t := 0.0
 var _sprite: LitSprite
+var _anim: SheetAnim
 var _feet := Vector2.ZERO
 
 
@@ -26,26 +27,20 @@ func setup(feet: Vector2) -> void:
 
 
 func _ready() -> void:
-	var data: Dictionary = ANIMS.data["bartender"]
-	var anim: Dictionary = data["animations"]["idle_south"]
-	for f in anim["frames"]:
-		_frames.append(load(BASE + f))
-	_ms = anim["ms"]
-	var pivot: Array = data["pivot"]
 	_sprite = LitSprite.new()
-	_sprite.offset = -Vector2(pivot[0], pivot[1])
+	_sprite.offset = -PIVOT
 	add_child(_sprite)
 	room.light_sprite(_sprite, _feet, 1.0, false)
-	_sprite.show_frame(_frames[0])
+	_anim = SheetAnim.new(_sprite, ANIMS)
+	_anim.play("idle_south")
 	queue_redraw()
 
 
 func _process(delta: float) -> void:
-	_t += delta * 1000.0
-	while _t >= float(_ms[_frame]):
-		_t -= float(_ms[_frame])
-		_frame = (_frame + 1) % _frames.size()
-		_sprite.show_frame(_frames[_frame])
+	var kind := "talk" if Talk.speaking() == "bartender" else "idle"
+	var name := "%s_%s_south" % [kind, mood] if mood != "" else "%s_south" % kind
+	_anim.play(name if _anim.has(name) else "%s_south" % kind)
+	_anim.advance(delta)
 
 
 func _draw() -> void:

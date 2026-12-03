@@ -12,10 +12,13 @@ config/features=PackedStringArray("4.7")
 
 Settings="*res://scripts/settings.gd"
 SaveGame="*res://scripts/save_game.gd"
+Story="*res://scripts/story.gd"
 SceneManager="*res://scenes/scene_manager.tscn"
 Talk="*res://scenes/talk.tscn"
 PauseMenu="*res://scenes/pause_menu.tscn"
 SettingsMenu="*res://scenes/settings_menu.tscn"
+Ambience="*res://scripts/ambience.gd"
+Objective="*res://scripts/objective.gd"
 
 [display]
 
