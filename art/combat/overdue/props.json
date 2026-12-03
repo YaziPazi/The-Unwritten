@@ -1,0 +1,74 @@
+{
+ "page": {
+  "file": "page_projectile.png",
+  "cell": [
+   7,
+   5
+  ],
+  "frames": 2,
+  "ms": [
+   80,
+   80
+  ],
+  "loop": true,
+  "note": "7x5, flies left (flip for right). hitbox = the cell. mid pages 8..14, high pages 18..24 above the floor (miniboss.md). v3: pure f6ebc9 + 0c0a14 outline, frame 0 flat / frame 1 bent. Critics: give it a 2-image trail and the travelling red ring in engine"
+ },
+ "shockwave": {
+  "file": "shockwave.png",
+  "cell": [
+   16,
+   10
+  ],
+  "frames": 6,
+  "ms": [
+   50,
+   50,
+   60,
+   60,
+   80,
+   80
+  ],
+  "note": "v3: moon ramp only (3b3f86, 6f74c8, a9b8f2, e4ebff), no cream. 16x10, travels LEFT (flip for the right-going wave), bottom row on the floor. frames 0-3 = rise (loop 2-3 while it travels), 4-5 = die out at the wall"
+ },
+ "debris": {
+  "file": "debris_bits.png",
+  "cell": [
+   3,
+   3
+  ],
+  "frames": 8,
+  "note": "3x3 bits x8: page, cover, cover, moss, page corner, spine end, rag, board chip. for Slam / phase change bursts"
+ },
+ "mission_book_item": {
+  "file": "mission_book_item.png",
+  "cell": [
+   10,
+   8
+  ],
+  "frames": 2,
+  "ms": [
+   500,
+   500
+  ],
+  "loop": true,
+  "note": "held item sprite 10x8 for the pick-up pose: cover 8a2f6e, cream fore-edge, splinter standing out of the spine top-left; frame 1 = glow one step dimmer"
+ },
+ "mission_book_floor": {
+  "file": "mission_book_floor.png",
+  "cell": [
+   17,
+   13
+  ],
+  "frames": 2,
+  "ms": [
+   700,
+   700
+  ],
+  "loop": true,
+  "anchor": [
+   8,
+   13
+  ],
+  "note": "17x13, the open book left on the floor after the defeat: put its anchor (8, 13) on the \"book\" point of the pile row; frame 0 bright, frame 1 one step dimmer = the slow soft pulse. v3: front view, page lines, cover edge 8a2f6e, angular splinter"
+ }
+}

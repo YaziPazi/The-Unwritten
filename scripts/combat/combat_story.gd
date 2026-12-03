@@ -35,7 +35,7 @@ static func has_flag(name: String) -> bool:
 	if s != null:
 		return s.has_flag(name)
 	var v = _flags.get(name, false)
-	return v != null and v != false and v != ""
+	return v != null and not (v is bool and not v) and not (v is String and v == "")
 
 
 static func get_flag(name: String, default: Variant = false) -> Variant:

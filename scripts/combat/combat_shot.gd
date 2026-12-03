@@ -24,7 +24,11 @@ var age := 0
 var _sprite: Sprite2D
 var _tex: Texture2D
 var _frames := 2  # cells in the strip
-var _fly := 2  # the first cells loop while it flies
+var _fly := 2  # cells that loop while it flies
+var fly_from := 0  # first looping cell
+var trail := false  # two ghost images behind it (so a small page reads over busy scenery)
+var _ghosts: Array = []
+var _hist: Array = []
 
 
 func setup(p_kind: String, p_pos: Vector2, p_vel: Vector2, p_size: Vector2, p_info: Dictionary, tex: Texture2D, frames := 2, fly_frames := 2) -> void:
@@ -67,11 +71,34 @@ func _sync() -> void:
 		return
 	var cw := _tex.get_width() / _frames
 	var ch := _tex.get_height()
-	var f := (age / 4) % _fly
+	var f := fly_from + (age / 4) % _fly
 	_sprite.region_rect = Rect2(f * cw, 0, cw, ch)
 	_sprite.flip_h = vel.x > 0.0  # the art faces left (flying left)
 	_sprite.position = (pos - Vector2(cw, ch) / 2.0).round() * 3.0
 	_sprite.modulate = Color8(0xb6, 0xdc, 0xf6) if reflected else Color.WHITE
+	if trail:
+		if _ghosts.is_empty():
+			for i in 2:
+				var g := Sprite2D.new()
+				g.texture = _tex
+				g.centered = false
+				g.region_enabled = true
+				g.scale = Vector2(3, 3)
+				g.z_index = -1
+				add_child(g)
+				_ghosts.append(g)
+		_hist.push_front(_sprite.position)
+		if _hist.size() > 9:
+			_hist.pop_back()
+		for i in 2:
+			var g: Sprite2D = _ghosts[i]
+			var k := 4 * (i + 1)
+			g.visible = _hist.size() > k and (age + i) % 2 == 0  # a stepped flicker, not an alpha fade
+			if g.visible:
+				g.position = _hist[k]
+				g.region_rect = _sprite.region_rect
+				g.flip_h = _sprite.flip_h
+				g.modulate = (Color8(0xd8, 0xc0, 0x8a) if i == 0 else Color8(0x94, 0x80, 0x6c)) if not reflected else Color8(0x68, 0x62, 0x7c)
 
 
 func ring_list(comp: CombatComponent) -> Array:

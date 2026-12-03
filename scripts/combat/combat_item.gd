@@ -10,7 +10,8 @@ var comp: CombatComponent
 
 func setup(c: CombatComponent) -> void:
 	comp = c
-	cfg = CombatTuning.item(id)
+	cfg = CombatTuning.item(id) if id != "none" and id != "" else {"deflect_window_f": 8, "guard_mult": 1.0,
+			"deflect_refund": 0, "block_walk_px_s": 30, "recoil_px": 0, "moves": {}}
 
 
 func drop() -> void:

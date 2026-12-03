@@ -86,6 +86,27 @@ func _bot() -> void:
 		bot.attach(r)
 
 
+func press(action: String) -> void:
+	var ev := InputEventAction.new()
+	ev.action = action
+	ev.pressed = true
+	Input.parse_input_event(ev)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var up := InputEventAction.new()
+	up.action = action
+	up.pressed = false
+	Input.parse_input_event(up)
+	await get_tree().physics_frame
+
+
+func leave(dir: int, to: String) -> void:
+	bot.set_physics_process(false)
+	bot.release_all()
+	bot._move(dir)
+	await settle(to)
+
+
 ## Waits until `cond` is true (max `ticks` physics frames). Returns the frames it took, or -1.
 func wait_for(cond: Callable, ticks: int) -> int:
 	for i in ticks:
@@ -97,26 +118,60 @@ func wait_for(cond: Callable, ticks: int) -> int:
 
 func walk_to(x: float, ticks := 900) -> void:
 	var r := room()
+	bot.set_physics_process(false)
 	for i in ticks:
-		if room() != r or absf(r.inky.feet.x - x) < 2.0:
+		if room() != r or absf(r.inky.feet.x - x) < 2.0 or r.arena.locked:
 			break
 		bot._move(1 if x > r.inky.feet.x else -1)
 		await get_tree().physics_frame
 	bot._move(0)
+	if is_instance_valid(bot):
+		bot.set_physics_process(true)
 
 
 func fight(label: String, max_ticks: int) -> bool:
 	var r := room()
 	var d0: int = r.comp.drops
-	var t := await wait_for(func(): return room() != r or r.arena.living() == 0 or r.comp.down, max_ticks)
-	var won := room() == r and r.arena.living() == 0 and not r.comp.down
+	var t: int = await wait_for(func(): return room() != r or r.arena.living() == 0 or r.comp.down, max_ticks)
+	var won: bool = room() == r and r.arena.living() == 0 and not r.comp.down
 	report.append("%s: %s in %.1f s, drops %d -> %d, %s" % [label, "won" if won else ("DOWN" if r.comp.down else "timeout"),
 			t / 60.0, d0, r.comp.drops, str(bot.stats)])
 	print("  ", report[-1])
 	return won
 
 
+## Tuning runs: the boss alone for a spread of bots. `-- --tune`
+func tune() -> void:
+	for item in items:
+		for cfg in [[0.0, 0.0, true], [0.2, 0.3, false], [0.5, 0.15, false], [0.8, 0.05, false], [1.0, 0.0, false]]:
+			CombatStory.reset_local()
+			CombatStory.item_override = item
+			await goto("region1_ruin2")
+			CombatStory.set_flag("boss1_seen")
+			await leave(1, "region1_boss")
+			bot.skill = cfg[0]
+			bot.miss = cfg[1]
+			bot.mash = cfg[2]
+			var r := room()
+			await walk_to(60.0)
+			await wait_for(func(): return r.boss.state == Overdue.St.IDLE, 200)
+			var t0: int = r.arena.world_tick
+			await wait_for(func(): return room() != r or r.boss.is_freed() or r.comp.down, 60 * 240)
+			if room() == r:
+				report.append("%s skill %.1f miss %.2f%s: %s after %.1f s, boss hp %d, drops left %d, %s" % [item, cfg[0], cfg[1],
+						" MASH" if cfg[2] else "", "WON" if r.boss.is_freed() else ("down" if r.comp.down else "timeout"),
+						(r.arena.world_tick - t0) / 60.0, r.boss.hp, r.comp.drops, str(bot.stats)])
+				print(report[-1])
+			if r.comp.down:
+				await settle("region1_ruin2")
+
+
 func _run() -> void:
+	if OS.get_cmdline_user_args().has("--tune"):
+		await tune()
+		Engine.time_scale = 1.0
+		get_tree().quit(0)
+		return
 	for item in items:
 		await play(item)
 	await retry_check()
@@ -141,14 +196,13 @@ func play(item: String) -> void:
 	check(not r.open_east and r.inky.walk_max < 270.0, "%s F1: the east is closed until it is freed" % item)
 	await shot("f1_%s_enter" % item)
 	var d: DogEar = r.arena.enemies[0]
-	var won := await fight("%s F1 tutorial" % item, 60 * 120)
+	var won: bool = await fight("%s F1 tutorial" % item, 60 * 120)
 	check(won, "%s F1: the tutorial Dog-Ear is freed" % item)
 	check(CombatStory.has_flag("r1_f1_cleared"), "%s F1: clear flag set" % item)
 	await wait_for(func(): return r.open_east, 120)
 	check(r.open_east, "%s F1: the roots pull back" % item)
 	await shot("f1_%s_clear" % item)
-	bot._move(1)
-	await settle("region1_forest2")
+	await leave(1, "region1_forest2")
 	# F2: the pair
 	r = room()
 	check(r.room_id == "region1_forest2" and r.arena.living() == 2, "%s F2: two Dog-Ears" % item)
@@ -167,8 +221,7 @@ func play(item: String) -> void:
 	check(won, "%s F2: both Dog-Ears freed" % item)
 	check(overlap[0] == 0, "%s F2: never two rings at once (attack token)" % item)
 	await wait_for(func(): return r.open_east, 120)
-	bot._move(1)
-	await settle("region1_ruin")
+	await leave(1, "region1_ruin")
 	# R1: Dog-Ear + Spitter
 	r = room()
 	check(r.room_id == "region1_ruin" and r.arena.living() == 2, "%s R1: a Dog-Ear and a Spitter" % item)
@@ -176,35 +229,28 @@ func play(item: String) -> void:
 	won = await fight("%s R1 spitter" % item, 60 * 150)
 	check(won, "%s R1: both freed" % item)
 	await wait_for(func(): return r.open_east, 120)
-	bot._move(1)
-	await settle("region1_ruin2")
+	await leave(1, "region1_ruin2")
 	# R2: the lamp
 	r = room()
 	check(r.room_id == "region1_ruin2" and r.arena.living() == 0, "%s R2: no enemies" % item)
 	r.comp.drops = 2
 	await walk_to(float(r.cfg["lamp"]["x"]))
 	await shot("r2_%s_lamp" % item)
-	Input.action_press("interact")
-	await get_tree().physics_frame
-	await get_tree().physics_frame
-	Input.action_release("interact")
+	await press("interact")
 	await wait_for(func(): return not Talk.active and r.comp.drops == 5, 300)
-	for i in 6:  # close any lamp talk
+	for i in 8:  # close any lamp talk
 		if Talk.active:
-			Input.action_press("interact")
-			await get_tree().physics_frame
-			Input.action_release("interact")
+			await press("interact")
 			for k in 30:
 				await get_tree().physics_frame
 	check(r.comp.drops == 5, "%s R2: the reading lamp refills the drops" % item)
-	bot._move(1)
-	await settle("region1_boss")
+	await leave(1, "region1_boss")
 	# R3: the Overdue
 	r = room()
 	check(r is CombatBossRoom and r.boss.state == Overdue.St.HEAP, "%s R3: the heap lies dormant" % item)
 	await shot("r3_%s_enter" % item)
-	await walk_to(80.0)
-	var t := await wait_for(func(): return r.arena.locked, 60)
+	await walk_to(60.0)
+	var t: int = await wait_for(func(): return r.arena.locked, 60)
 	check(t >= 0 and r.busy, "%s R3: passing x 70 starts the intro (control locked)" % item)
 	await wait_for(func(): return r.overlay.bar >= 30, 120)
 	await shot("r3_%s_intro" % item)
@@ -230,15 +276,14 @@ func play(item: String) -> void:
 	check(t >= 0, "%s R3: the book lies ready after the defeat beat" % item)
 	await shot("r3_%s_book" % item)
 	check(r.inky.walk_min < 10.0, "%s R3: the roots have pulled back" % item)
-	await walk_to(boss.feet.x)
+	await walk_to(boss.book_point().x)
 	t = await wait_for(func(): return CombatStory.has_flag("mission1_book"), 60 * 12)
 	check(t >= 0, "%s R3: touching the book -> BOOK RECOVERED, mission1_book set" % item)
 	await shot("r3_%s_recovered" % item)
 	await wait_for(func(): return not r.arena.locked, 120)
 	check(r._lamp_lit, "%s R3: the hall's lamp is lit" % item)
 	# walking out goes home
-	bot._move(-1)
-	await settle("library")
+	await leave(-1, "library")
 	check(room().room_id == "library", "%s R3: leaving with the book goes home to the library" % item)
 	bot = null
 
@@ -251,23 +296,21 @@ func retry_check() -> void:
 		st.new_game()
 	CombatStory.item_override = "nib"
 	await goto("region1_ruin2")
-	bot._move(1)
-	await settle("region1_boss")
+	await leave(1, "region1_boss")
 	var r := room()
 	bot.skill = 0.0
 	bot.miss = 1.0  # takes every hit
-	await walk_to(80.0)
+	await walk_to(60.0)
 	await wait_for(func(): return not r.arena.locked and r.fighting, 60 * 8)
 	r.comp.drops = 1
-	var t := await wait_for(func(): return r.comp.down, 60 * 60)
+	var t: int = await wait_for(func(): return r.comp.down, 60 * 60)
 	check(t >= 0, "retry: the Overdue can beat a player who never defends")
 	await settle("region1_ruin2")
 	r = room()
 	check(r.room_id == "region1_ruin2" and r.comp.drops == 5, "retry: back at the checkpoint before the arena with full drops")
-	bot._move(1)
-	await settle("region1_boss")
+	await leave(1, "region1_boss")
 	r = room()
-	await walk_to(80.0)
+	await walk_to(60.0)
 	t = await wait_for(func(): return r.boss.state != Overdue.St.HEAP, 60)
 	await wait_for(func(): return r.boss.state == Overdue.St.IDLE, 120)
 	check(t >= 0 and not r.arena.locked and r.overlay.bar == 0, "retry: the intro is skipped (no bars, no lock)")

@@ -343,17 +343,13 @@
   }
  },
  "overdue": {
-  "_doc": "The Overdue, region 1 mini-boss (design/miniboss.md section 10). Boxes [x, y, w, h] from its feet, facing right. riposte_poise: a riposte takes this much poise instead of always staggering (a 90 f stagger after every deflect made the fight trivial).",
-  "hp": 200,
-  "phase2_at": 100,
-  "low_hp_bark_at": 40,
+  "_doc": "The Overdue, region 1 mini-boss (design/miniboss.md section 10). Boxes [x, y, w, h] from its ground anchor, facing right; the art (144x112 cell) is long: its snout/claw line (front edge) is front_edge px ahead of the anchor, and every range is a GAP measured from that front edge to Inky (critics' note), not from the anchor. Attack boxes reach back under the chin so there is no safe spot in front. riposte_poise: a riposte takes this much poise instead of always staggering. guarded_mult: damage it takes while it is not open (open = STUCK after a Slam, RECOIL, STAGGER, TUMBLE): without it mashing J through the rings killed it in about 8 s. hp 360 / phase 2 at 180 (design: 200 / 100) and light_can_stagger false (J alone never topples it; a deflect or riposte must have contributed) came out of bot runs: with the design numbers a perfect player won in 9 s and a player who never defended still won.",
+  "hp": 360,
+  "phase2_at": 180,
+  "low_hp_bark_at": 70,
   "poise": 8,
   "stagger_f": 90,
   "walk_px_s": 18,
-  "keep_dist": [
-   30,
-   60
-  ],
   "idle_f": [
    50,
    36
@@ -363,15 +359,15 @@
   "tumble_f": 60,
   "poise_regen_delay_f": 90,
   "poise_regen_every_f": 60,
-  "light_stagger_cap_f": 180,
+  "light_stagger_cap_f": 600,
   "riposte_poise": 4,
   "hurtbox": [
-   -22,
-   -48,
-   44,
-   48
+   -32,
+   -52,
+   74,
+   52
   ],
-  "body_half_w": 27,
+  "body_half_w": 24,
   "body_h": 48,
   "assemble_f": 72,
   "assemble_retry_f": 30,
@@ -384,41 +380,30 @@
    "box": [
     22,
     -28,
-    40,
+    58,
     24
    ],
    "guard": 30,
    "damage": 1,
-   "use_dist": 48,
    "chance": 0.6,
    "gap_f": 0,
    "ring2_f": 24,
    "recovery2_f": 44,
-   "ring_point": [
-    30,
-    -18
-   ]
+   "use_gap": 28
   },
   "slam": {
    "ring_f": 40,
    "active_f": 4,
    "stuck_f": 50,
    "box": [
-    18,
-    -40,
-    36,
-    40
+    20,
+    -34,
+    52,
+    34
    ],
    "guard": 60,
    "damage": 1,
-   "use_dist": [
-    24,
-    64
-   ],
-   "ring_point": [
-    16,
-    -46
-   ]
+   "use_gap": 44
   },
   "spit": {
    "ring_f": 30,
@@ -448,18 +433,14 @@
    ],
    "guard": 15,
    "damage": 1,
-   "min_release_dist": 40,
    "recovery_f": 30,
-   "use_dist": 64,
-   "ring_point": [
-    20,
-    -34
-   ],
    "reflected": {
     "speed_mult": 1.5,
     "damage": 12,
     "poise": 2
-   }
+   },
+   "use_gap": 44,
+   "min_release_gap": 34
   },
   "pulse": {
    "ring_f": 36,
@@ -471,11 +452,7 @@
    "guard": 40,
    "damage": 1,
    "recovery_f": 36,
-   "every": 3,
-   "ring_point": [
-    0,
-    -24
-   ]
+   "every": 3
   },
   "defeat_hitstop_f": 20,
   "banner_f": 120,
@@ -501,6 +478,20 @@
     -1,
     0
    ]
-  }
+  },
+  "front_edge": 40,
+  "keep_gap": [
+   8,
+   30
+  ],
+  "body_offset": -6,
+  "rear_px": 58,
+  "guarded_mult": 0.25,
+  "light_can_stagger": false,
+  "guarded_mult_by_weight": {
+   "heavy": 0.5,
+   "throw": 0.6
+  },
+  "corner_gap": 60
  }
 }

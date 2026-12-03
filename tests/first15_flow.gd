@@ -255,8 +255,39 @@ func _starter_and_door() -> void:
 	await tap("interact")
 	ok(await until(func(): return Talk.active, 2.0), "desk: the starter scene starts")
 	if ResourceLoader.exists(scene().STARTER_SCENE):
-		print("NOTE  the combat build's starter scene is present: the flow test only waits for its choice")
-		ok(await until(func(): return Story.has_flag("starter_item"), 60.0), "starter chosen")
+		# The combat build's starter scene: the intro talk, then the stands; walk into the Nib's stand,
+		# go back to the desk, F, confirm, and the Librarian gives the mission.
+		var lib := scene()
+		var chooser: Node = null
+		var t := 0.0
+		while t < 30.0 and (chooser == null or not chooser.running):
+			if Talk.active:
+				await read_talk()
+			for c in lib.get_children():
+				if c is StarterChoice:
+					chooser = c
+			await frames(4)
+			t += 4.0 / 60.0
+		ok(chooser != null and chooser.running, "starter: the stands are out and Inky is free to try them")
+		await shot("flow_starter_stands")
+		lib.inky.place(Vector2(246, lib.inky.floor_y))
+		await frames(8)
+		ok(chooser.held == "", "starter: the book is not ready yet (greyed out)")
+		lib.inky.place(Vector2(210, lib.inky.floor_y))
+		await frames(8)
+		ok(chooser.held == "nib", "starter: walking into the Nib's stand picks it up")
+		lib.inky.place(Vector2(280, lib.inky.floor_y))
+		await frames(8)
+		await tap("interact")
+		t = 0.0
+		while t < 40.0 and not Story.has_flag("starter_item"):
+			if Talk.active:
+				await read_talk()
+			await frames(4)
+			t += 4.0 / 60.0
+		ok(Story.has_flag("starter_item"), "starter: F at the desk with the Nib, yes, and it is chosen")
+		if Talk.active:
+			await read_talk()
 	else:
 		var intro := await read_talk(0, 60.0, true)  # the intro; then the options
 		ok(intro.has("librarian:S01") and Talk._options.size() == 4, "starter: the intro plays, then four options show")
@@ -435,7 +466,7 @@ func _boss_and_home() -> void:
 	ok(not Story.has_flag("mission1_book"), "the book is not Inky's until he picks it up")
 	ok(Objective.current() == "Pick up the freed book.", "objective: %s" % Objective.current())
 	# Walk onto the book (it lies where the heap fell) once the defeat beat is over.
-	var book_x: float = r.boss.feet.x if "boss" in r else r.BOSS_X
+	var book_x: float = r.boss.book_point().x
 	if "book_ready" in r:
 		await until(func(): return r.book_ready, 20.0)
 	else:

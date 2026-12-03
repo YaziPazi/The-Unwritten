@@ -296,6 +296,8 @@ func step_world() -> void:
 		debug.refresh()
 	var clear := living() == 0
 	if clear and not _was_clear:
+		for g in [_glyph_j, _glyph_k, _glyph_l]:
+			g.armed = false  # nothing left to teach in this room
 		events.all_freed.emit()
 		cleared.emit()
 	_was_clear = clear
@@ -319,12 +321,13 @@ func _body_contact() -> void:
 			continue
 		if inky.feet.y < floor_y - b.y:
 			continue  # above it (jumping over)
-		var dx: float = inky.feet.x - e.feet.x
+		var ex: float = e.body_x() if e.has_method("body_x") else e.feet.x
+		var dx: float = inky.feet.x - ex
 		if absf(dx) < b.x:
 			var side := 1.0 if dx > 0.0 or (dx == 0.0 and inky.facing == "left") else -1.0
-			inky.feet.x = clampf(e.feet.x + side * b.x, inky.walk_min, inky.walk_max)
-			if absf(inky.feet.x - e.feet.x) < b.x - 0.01:  # pinned at a wall: push the enemy instead
-				e.feet.x = clampf(inky.feet.x - side * b.x, wall_min + 8.0, wall_max - 8.0)
+			inky.feet.x = clampf(ex + side * b.x, inky.walk_min, inky.walk_max)
+			if absf(inky.feet.x - ex) < b.x - 0.01:  # pinned at a wall: push the enemy instead
+				e.feet.x = clampf(e.feet.x + (inky.feet.x - side * b.x - ex), wall_min + 8.0, wall_max - 8.0)
 
 
 func _resolve_hits() -> void:

@@ -94,8 +94,11 @@ func set_item(id: String) -> void:
 	match id:
 		"hardcover":
 			item = ItemHardcover.new()
-		_:
+		"nib":
 			item = ItemNib.new()
+		_:
+			item = CombatItem.new()  # empty hands (the starter scene before a pick-up): J, K and L do nothing
+			item.id = "none"
 	item.setup(self)
 	_enter(State.FREE)
 	move_id = ""
@@ -266,6 +269,8 @@ func _age(a: StringName, limit: int) -> void:
 
 
 func _start_action(a: StringName) -> bool:
+	if item.id == "none":
+		return true  # the press is used up
 	match a:
 		A_BLOCK:
 			if item.k_press():

@@ -7,13 +7,16 @@ extends Node2D
 ##   40 f, guard-crush, then STUCK 50 f with no armour), Page Spit (mouth ring, then pages with their own
 ##   rings: mid / high), Shard Pulse (phase 2, every 3rd pick: double ring, two floor waves to jump).
 ## Armoured from the ring's first frame to the last active frame (J does damage, no poise).
-## Art: a sheet + JSON in the Dog-Ear format (cell, anchor, anims{row, frames}); faces left.
+## Art: the boss artist's sheet (art/combat/overdue/overdue_sheet.png + .json: 144x112 cells, anchor = the
+## ground point under the body, faces left, ring centres per frame under "points"); phase 2 swaps to
+## overdue_sheet_phase2_full.png. The art is much longer than the collider: ranges are gaps measured from
+## its front edge (snout / claw line), see front_gap().
 
 enum St { HEAP, ASSEMBLE, IDLE, SWIPE, SLAM, SPIT, PULSE, PHASE, RECOIL, STAGGER, TUMBLE, DEFEAT, DEAD }
 
 const DIR := "res://art/combat/overdue/"
-const PAGE_TEX := preload("res://art/combat/dog_ear/page_spit_sheet.png")
-const WAVE_TEX := preload("res://art/combat/vfx/wave_shot.png")
+const PAGE_TEX := preload("res://art/combat/overdue/page_projectile.png")
+const WAVE_TEX := preload("res://art/combat/overdue/shockwave.png")
 
 signal ring_started(kind: String, ring_f: int)
 signal freed  # never emitted: the heap stays in the room as scenery
@@ -54,13 +57,14 @@ var pages_out := 0
 
 var D: Dictionary
 var _sprite: LitSprite
-var _overlay: Sprite2D
 var _sheet: Texture2D
-var _overlay_tex: Texture2D
+var _sheet_p2: Texture2D
 var _frames := {}
-var _cell := Vector2i(96, 80)
-var _anchor := Vector2(48, 78)
+var _cell := Vector2i(144, 112)
+var _anchor := Vector2(76, 108)
 var _anim_t := 0
+var _cur := ["heap", 0]  # the frame on show (for the ring points)
+var dead_f := 0
 
 
 func _init() -> void:
@@ -83,19 +87,11 @@ func _ready() -> void:
 	_anchor = Vector2(float(sd["anchor"][0]), float(sd["anchor"][1]))
 	_frames = sd["anims"]
 	_sheet = load(DIR + "overdue_sheet.png")
-	if ResourceLoader.exists(DIR + "overdue_overlay_p2.png"):
-		_overlay_tex = load(DIR + "overdue_overlay_p2.png")
+	_sheet_p2 = load(DIR + "overdue_sheet_phase2_full.png") if ResourceLoader.exists(DIR + "overdue_sheet_phase2_full.png") else _sheet
+	z_index = -1  # behind Inky: he must always read in front of the big body
 	_sprite = LitSprite.new()
 	_sprite.offset = -_anchor
 	add_child(_sprite)
-	_overlay = Sprite2D.new()
-	_overlay.centered = false
-	_overlay.region_enabled = true
-	_overlay.scale = Vector2(3, 3)
-	_overlay.offset = -_anchor
-	_overlay.texture = _overlay_tex
-	_overlay.visible = false
-	add_child(_overlay)
 	_sync()
 
 
@@ -121,31 +117,50 @@ func body() -> Vector2:
 	return Vector2(float(D["body_half_w"]), float(D["body_h"]))
 
 
+## The collider sits a little behind the anchor (the long snout is in front of it).
+func body_x() -> float:
+	return feet.x + float(D["body_offset"]) * facing
+
+
 func hurtbox() -> Rect2:
-	return CombatTuning.box(D["hurtbox"], feet, 1)
+	return CombatTuning.box(D["hurtbox"], feet, facing)
 
 
 func distance() -> float:
 	return absf(target.inky.feet.x - feet.x)
 
 
+## Signed gap from its front edge (snout / claw line) to Inky along its facing: 0 = at the snout,
+## negative = under the chin or behind it.
+func front_gap() -> float:
+	return (target.inky.feet.x - feet.x) * facing - float(D["front_edge"])
+
+
 func state_name() -> String:
 	return "%s p%d" % [St.keys()[state], phase]
 
 
+## A named point of the frame on show (cell px in the sheet JSON), in native room px.
+func point(name: String, fallback := Vector2(-40, -40)) -> Vector2:
+	var info: Dictionary = _frames.get(_cur[0], {})
+	var pts: Array = info.get("points", [])
+	var f := int(_cur[1])
+	if f < pts.size() and pts[f] is Dictionary and pts[f].has(name):
+		var p: Array = pts[f][name]
+		fallback = Vector2(float(p[0]) - _anchor.x, float(p[1]) - _anchor.y)
+	return feet + Vector2(-fallback.x * facing, fallback.y)  # the art faces left
+
+
 func ring_point() -> Vector2:
-	var key := "swipe"
 	match state:
-		St.SLAM: key = "slam"
-		St.SPIT: key = "spit"
-		St.PULSE: key = "pulse"
-	var a: Array = D[key]["ring_point"]
-	return feet + Vector2(float(a[0]) * facing, float(a[1]))
+		St.SLAM: return point("head", Vector2(-40, -70))
+		St.SPIT: return point("mouth", Vector2(-50, -45))
+		St.PULSE: return point("heart", Vector2(18, -44))
+	return point("hand", Vector2(-30, -60))
 
 
 func shard_point() -> Vector2:
-	var a: Array = D["pulse"]["ring_point"]
-	return feet + Vector2(float(a[0]) * facing, float(a[1]))
+	return point("heart", Vector2(18, -44))
 
 
 func ring_list() -> Array:
@@ -202,6 +217,7 @@ func tick() -> void:
 			if state_f > assemble_len:
 				_to_idle(int(D["idle_f"][0]) / 2)
 		St.IDLE:
+			walking = false
 			_tick_idle()
 		St.SWIPE:
 			_tick_swipe()
@@ -219,8 +235,10 @@ func tick() -> void:
 			if stun_left <= 0:
 				_to_idle(int(D["idle_f"][phase - 1]) / 2)
 		St.DEFEAT:
-			if state_f > 60:
+			if state_f > 96:
 				state = St.DEAD
+		St.DEAD:
+			dead_f += 1
 	_sync()
 
 
@@ -245,8 +263,8 @@ func _to_idle(wait: int) -> void:
 func _tick_idle() -> void:
 	var inky: InkyHkm = target.inky
 	var dx := inky.feet.x - feet.x
-	# It turns to face him 20 f after he gets behind it.
-	if dx != 0.0 and signf(dx) != float(facing):
+	# It turns to face him 20 f after he gets behind its body.
+	if absf(dx) > 4.0 and signf(dx) != float(facing):
 		behind_f += 1
 		if behind_f >= int(D["turn_delay_f"]):
 			facing = 1 if dx > 0.0 else -1
@@ -254,17 +272,36 @@ func _tick_idle() -> void:
 	else:
 		behind_f = 0
 	ledge_f = ledge_f + 1 if inky.on_floor() and inky.feet.y < room.floor_y - 8.0 else 0
-	var d := absf(dx)
-	var keep: Array = D["keep_dist"]
-	if d > float(keep[1]) and behind_f == 0:
-		feet.x = clampf(feet.x + float(facing) * float(D["walk_px_s"]) / 60.0, room.wall_min + 26.0, room.wall_max - 26.0)
+	var gap := front_gap()
+	var keep: Array = D["keep_gap"]
+	var v := float(D["walk_px_s"]) / 60.0
+	if behind_f == 0:
+		if gap > float(keep[1]):
+			_walk(v)
+		elif gap < float(keep[0]) - 14.0:
+			_walk(-v)  # he is under its chin: it shuffles back to get him in front of the claw
 	idle_left -= 1
 	if idle_left <= 0 and behind_f == 0:
 		_pick()
 
 
+## Keeps the whole creature inside the hall (its rear is long).
+func _walk(v: float) -> void:
+	# Its snout never comes closer than corner_gap to the wall it faces: Inky always has a pocket to step
+	# back into, out of the Slam.
+	var fwd := float(D["front_edge"]) + float(D.get("corner_gap", 60))
+	var lo: float = room.wall_min + (float(D["rear_px"]) if facing > 0 else fwd)
+	var hi: float = room.wall_max - (float(D["rear_px"]) if facing < 0 else fwd)
+	var nx := clampf(feet.x + v * facing, lo, hi)
+	walking = absf(nx - feet.x) > 0.001
+	feet.x = nx
+
+
+var walking := false
+
+
 func _pick() -> void:
-	var d := distance()
+	var gap := front_gap()
 	var choice := ""
 	picks += 1
 	if forced_next != "":
@@ -272,9 +309,9 @@ func _pick() -> void:
 		forced_next = ""
 	elif phase == 2 and picks % int(D["pulse"]["every"]) == 0:
 		choice = "pulse"
-	elif d > float(D["spit"]["use_dist"]) or ledge_f >= int(D["ledge_spit_after_f"]):
+	elif gap > float(D["spit"]["use_gap"]) or ledge_f >= int(D["ledge_spit_after_f"]):
 		choice = "spit"
-	elif d > float(D["swipe"]["use_dist"]):
+	elif gap > float(D["swipe"]["use_gap"]):
 		choice = "slam"
 	else:
 		choice = "swipe" if rng.randf() < float(D["swipe"]["chance"]) else "slam"
@@ -282,8 +319,8 @@ func _pick() -> void:
 	if last_attacks.size() >= 2 and last_attacks[-1] == choice and last_attacks[-2] == choice:
 		match choice:
 			"swipe": choice = "slam"
-			"slam": choice = "swipe" if d <= float(D["swipe"]["use_dist"]) else "spit"
-			"spit": choice = "slam" if d <= float(D["slam"]["use_dist"][1]) else "walk"
+			"slam": choice = "swipe" if gap <= float(D["swipe"]["use_gap"]) else "spit"
+			"spit": choice = "slam" if gap <= float(D["slam"]["use_gap"]) else "walk"
 	if choice == "walk":
 		last_attacks.clear()
 		idle_left = 40
@@ -330,7 +367,7 @@ func _tick_slam() -> void:
 	var r := int(S["ring_f"])
 	if state_f == r + 1:
 		room.shake("slam")
-		var front := feet + Vector2(facing * 36.0, 0)
+		var front := feet + Vector2(facing * (float(D["front_edge"]) + 6.0), 0)
 		room.fx.spawn("dust", front + Vector2(-6, 0), -1)
 		room.fx.spawn("dust", front + Vector2(6, 0), 1)
 		room.fx.spawn("bash", front + Vector2(0, -4), facing, 5)
@@ -347,7 +384,7 @@ func _tick_spit() -> void:
 	if k >= 0 and k % gap == 0 and k / gap < pages.size() and pages_out == k / gap:
 		pages_out += 1
 		# A page is only released when Inky is far enough for its ring to show at least 24 f.
-		if distance() >= float(S["min_release_dist"]):
+		if front_gap() >= float(S["min_release_gap"]) or ledge_f > 0:
 			_release_page(String(pages[k / gap]), S)
 	if state_f > r + (pages.size() - 1) * gap + int(S["recovery_f"]):
 		_to_idle(int(D["idle_f"][phase - 1]))
@@ -359,9 +396,10 @@ func _release_page(height: String, S: Dictionary) -> void:
 	var base_y := inky.feet.y if inky.on_floor() else room.floor_y  # a ledge camper gets pages at his height
 	var shot := CombatShot.new()
 	var speed := float(S["page_speed"]) / 60.0
-	var from := ring_point()
+	var from := point("mouth", Vector2(-56, -40))
 	shot.setup("page", Vector2(from.x, base_y - (float(y[0]) + float(y[1])) / 2.0), Vector2(speed * facing, 0),
-			Vector2(7, 6), {"damage": int(S["damage"]), "guard": int(S["guard"]), "kind": "page"}, PAGE_TEX, 5, 2)
+			Vector2(7, 6), {"damage": int(S["damage"]), "guard": int(S["guard"]), "kind": "page"}, PAGE_TEX, 2, 2)
+	shot.trail = true
 	shot.cfg = S["reflected"]
 	room.add_shot(shot)
 	room.fx.spawn("fleck", from, facing)
@@ -375,9 +413,10 @@ func _tick_pulse() -> void:
 		var b: Array = P["box"]
 		for dir in [-1, 1]:
 			var shot := CombatShot.new()
-			shot.setup("wave", Vector2(feet.x + dir * 24.0, room.floor_y - float(b[1]) / 2.0),
+			shot.setup("wave", Vector2(feet.x + dir * 30.0, room.floor_y - float(b[1]) / 2.0),
 					Vector2(float(P["speed"]) / 60.0 * dir, 0), Vector2(float(b[0]), float(b[1])),
-					{"damage": int(P["damage"]), "guard": int(P["guard"]), "kind": "wave", "double": true}, WAVE_TEX)
+					{"damage": int(P["damage"]), "guard": int(P["guard"]), "kind": "wave", "double": true}, WAVE_TEX, 6, 2)
+			shot.fly_from = 2
 			shot.ring_window = 24.0
 			room.add_shot(shot)
 	if state_f > r + int(P["recovery_f"]):
@@ -466,7 +505,10 @@ func take_hit(info: Dictionary) -> String:
 	flash = 3 if String(info["weight"]) != "light" else 2
 	if state == St.PHASE:
 		return "armour"
-	hp -= int(info["damage"])
+	var dmg := float(info["damage"])
+	if not is_open():
+		dmg *= float(D.get("guarded_mult_by_weight", {}).get(String(info["weight"]), D["guarded_mult"]))
+	hp -= maxi(1, roundi(dmg))
 	if hp <= 0:
 		hp = 0
 		_defeat()
@@ -485,7 +527,8 @@ func take_hit(info: Dictionary) -> String:
 		deflect_contrib = true
 		poise -= int(D["riposte_poise"])
 	else:
-		var capped := not deflect_contrib and now - last_light_stagger < int(D["light_stagger_cap_f"])
+		var capped := not deflect_contrib and (not bool(D.get("light_can_stagger", true)) \
+				or now - last_light_stagger < int(D["light_stagger_cap_f"]))
 		var p := int(info["poise"])
 		poise = maxi(poise - p, 1) if capped else poise - p
 	if poise <= 0:
@@ -493,6 +536,13 @@ func take_hit(info: Dictionary) -> String:
 			last_light_stagger = now
 		_stagger()
 	return "hit"
+
+
+## Open = it takes full damage: wedged after a Slam, or knocked off balance by a deflect / poise break.
+func is_open() -> bool:
+	if state == St.SLAM:
+		return state_f > int(D["slam"]["ring_f"]) + int(D["slam"]["active_f"])
+	return state == St.RECOIL or state == St.STAGGER or state == St.TUMBLE
 
 
 func _start_phase() -> void:
@@ -522,48 +572,93 @@ func _defeat() -> void:
 
 # --- drawing ---------------------------------------------------------------------------------------
 
+func _spread(anim: String, f: int, total: int) -> Array:
+	var n := int(_frames.get(anim, {"frames": 1})["frames"])
+	return [anim, clampi(f * n / maxi(total, 1), 0, n - 1)]
+
+
+## Frames by their ms (60 fps), holding the last one (or looping).
+func _by_ms(anim: String, f: int, loop := false) -> Array:
+	var info: Dictionary = _frames.get(anim, {})
+	var ms: Array = info.get("ms", [100])
+	var total := 0.0
+	for m in ms:
+		total += float(m)
+	var t := f * 1000.0 / 60.0
+	if loop and total > 0.0:
+		t = fmod(t, total)
+	var acc := 0.0
+	for i in ms.size():
+		acc += float(ms[i])
+		if t < acc:
+			return [anim, i]
+	return [anim, ms.size() - 1]
+
+
+var book_taken := false  # the room sets it at the pick-up: the pile without the book
+
+
 func anim_frame() -> Array:
 	match state:
 		St.HEAP:
 			return ["heap", 0]
 		St.ASSEMBLE:
-			return ["assemble", clampi(state_f * 3 / maxi(assemble_len, 1), 0, 2)]
+			return _spread("assemble", state_f - 1, assemble_len)
 		St.IDLE:
-			var walking := distance() > float(D["keep_dist"][1])
-			return ["walk" if walking else "idle", (_anim_t / (10 if walking else 16)) % 2]
+			return _by_ms("walk" if walking else "idle", _anim_t, true)
 		St.SWIPE:
-			var w := _active_window()
-			if not w.is_empty():
-				return ["swipe", 1]
 			var S: Dictionary = D["swipe"]
-			if state_f <= int(S["ring_f"]):
-				return ["swipe", 0]
-			if phase == 2 and state_f < _swipe2_start() + int(S["ring2_f"]):
-				return ["swipe", 0]
-			return ["swipe", 2]
+			var r1 := int(S["ring_f"])
+			var a := int(S["active_f"])
+			if state_f <= r1:
+				return _by_ms("swipe_windup", state_f - 1)
+			if state_f <= r1 + a:
+				return ["swipe_strike", 0 if state_f - r1 <= 2 else 1]
+			if phase == 2:
+				var s2 := _swipe2_start()
+				var r2 := int(S["ring2_f"])
+				if state_f < s2 + r2:
+					return _spread("swipe_windup", state_f - s2 + 6, r2 + 6)
+				if state_f < s2 + r2 + a:
+					return ["swipe_strike", 0 if state_f - (s2 + r2) < 2 else 1]
+				return _by_ms("swipe_recover", state_f - (s2 + r2 + a))
+			return _by_ms("swipe_recover", state_f - (r1 + a) - 1)
 		St.SLAM:
 			var r := int(D["slam"]["ring_f"])
+			var a := int(D["slam"]["active_f"])
+			var stuck := int(D["slam"]["stuck_f"])
+			if state_f <= r - 2:
+				return _by_ms("slam_rear", state_f - 1)
 			if state_f <= r:
-				return ["slam", 0]
-			if state_f <= r + int(D["slam"]["active_f"]):
-				return ["slam", 1]
-			if state_f <= r + int(D["slam"]["active_f"]) + int(D["slam"]["stuck_f"]) - 8:
-				return ["slam", 2]
-			return ["slam", 3]
+				return ["slam_slam", 0]
+			if state_f <= r + a:
+				return ["slam_slam", 1]
+			if state_f <= r + a + stuck - 18:
+				return _by_ms("slam_stuck", state_f - (r + a), true)
+			return _by_ms("slam_pull", state_f - (r + a + stuck - 18))
 		St.SPIT:
-			return ["spit", 0 if state_f <= int(D["spit"]["ring_f"]) else ((_anim_t / 6) % 2)]
+			var r := int(D["spit"]["ring_f"])
+			if state_f <= r:
+				return _by_ms("spit_open", state_f - 1)
+			var gap := int(D["spit"]["gap_f"][phase - 1])
+			return _by_ms("spit_spit", (state_f - r - 1) % gap)
 		St.PULSE:
-			return ["pulse", 0 if state_f <= int(D["pulse"]["ring_f"]) else 1]
+			var r := int(D["pulse"]["ring_f"])
+			if state_f <= r:
+				return _by_ms("pulse_windup", state_f - 1)
+			return _by_ms("pulse_release", state_f - r - 1)
 		St.PHASE:
-			return ["phase", 0 if state_f < 30 else 1]
-		St.RECOIL, St.STAGGER:
+			return _spread("phase_change", state_f - 1, int(D["phase_change_f"]))
+		St.RECOIL:
 			return ["stagger", 0]
+		St.STAGGER:
+			return _by_ms("stagger", _anim_t, true)
 		St.TUMBLE:
-			return ["tumble", 0]
+			return _by_ms("tumble", state_f - 1)
 		St.DEFEAT:
-			return ["defeat", clampi(state_f / 20, 0, 2)]
+			return _by_ms("defeat", state_f - 1)
 		St.DEAD:
-			return ["defeat", 2]
+			return ["pile", 0]
 	return ["idle", 0]
 
 
@@ -571,21 +666,27 @@ func _sync() -> void:
 	position = feet.round() * 3
 	if _sprite == null:
 		return
-	var af := anim_frame()
-	var info: Dictionary = _frames.get(af[0], _frames["idle"])
-	var f := mini(int(af[1]), int(info["frames"]) - 1)
+	_cur = anim_frame()
+	var info: Dictionary = _frames.get(_cur[0], _frames["idle"])
+	var f := mini(int(_cur[1]), int(info["frames"]) - 1)
+	_cur[1] = f
 	var rect := Rect2(f * _cell.x, int(info["row"]) * _cell.y, _cell.x, _cell.y)
 	var right := facing > 0
-	_sprite.flip_h = right  # the art faces left
-	_sprite.show_frame(_sheet, rect)
-	_sprite.set_light(room.tint if room != null else Room.CHARACTER_TINT, 1.0, room != null and room.rim_top)
+	_sprite.flip_h = right  # the art faces left; a flipped cell has its anchor at cell width - anchor
+	_sprite.offset = Vector2(-(_cell.x - _anchor.x) if right else -_anchor.x, -_anchor.y)
+	var p2: bool = phase == 2 and bool(info.get("phase2_overlay", false))
+	_sprite.show_frame(_sheet_p2 if p2 else _sheet, rect)
+	_sprite.set_light(room.tint if room != null else Room.CHARACTER_TINT, 1.0, false)
 	# 1 px shake while the outer books fall (phase change)
 	_sprite.position.x = (3 if (state == St.PHASE and (_anim_t / 2) % 2 == 0) else 0)
 	var reduce: bool = room != null and room.reduce_flashes
 	_sprite.set_flash(2 if flash > 0 else 0, 0.5 if reduce else 1.0)
-	_overlay.visible = _overlay_tex != null and phase == 2 and state != St.DEAD and flash <= 0
-	if _overlay.visible:
-		_overlay.region_rect = rect
-		_overlay.flip_h = right
-		# the mission book and the splinter pulse (stepped): 2 brightness steps
-		_overlay.modulate = Color(1, 1, 1) if (_anim_t / 12) % 2 == 0 else Color(0.82, 0.86, 1.0)
+
+
+## Where the small book lies once the heap has fallen apart (the "book" point of the defeat frames).
+func book_point() -> Vector2:
+	var pts: Array = _frames.get("defeat", {}).get("points", [])
+	if not pts.is_empty() and pts[-1] is Dictionary and pts[-1].has("book"):
+		var p: Array = pts[-1]["book"]
+		return feet + Vector2(-(float(p[0]) - _anchor.x) * facing, float(p[1]) - _anchor.y)
+	return feet + Vector2(12.0 * -facing, 0)
