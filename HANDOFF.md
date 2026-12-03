@@ -252,3 +252,27 @@ bed) > library (desk talk) > lobby > bar > desk (starter choice) > the new door 
 - He tests and judges by eye; send previews he can see (3x, nearest-neighbour; he often views on an iPad).
 - Report honestly what was and wasn't checked. Get art reviewed by a harsh critic pass before showing him.
 - Convert his supplied art faithfully rather than redrawing it.
+
+## Combat (first region)
+
+Design: `studio/design/combat_and_starter_items_v2.md` and `studio/design/miniboss.md`; every number is in
+`data/combat_tuning.json` (F5 reloads it in the test room).
+- `scripts/combat/combat_arena.gd` (CombatArena): the fight as a child of any side-view room. It steps Inky's
+  CombatComponent, the enemies, projectiles, VFX, rings, HUD and shake in a fixed order, 60 times a second, with
+  per-fighter hitstop. Hit checks are Rect2 overlaps on the tick a box turns on (no Area2D).
+- Controls: J / X / pad X attack, K / C / RB block (a press just before the red ring closes = deflect), L / V / pad Y
+  the item's trick (Nib: riposte in the opening; Hardcover: throw, K recalls). P does not pause in combat rooms
+  (it sits next to L); Esc / Start do.
+- Enemies: `dog_ear.gd` (+ Spitter and damp variants from the tuning file), `overdue.gd` (the mini-boss),
+  `practice_goose.gd`. `combat_shot.gd` = pages and floor waves with a red ring that travels with them.
+- Rooms: `scripts/rooms/combat_region_room.gd` builds the five region-1 rooms from `data/region1_rooms.json` and the
+  environment artist's layouts in `art/rooms/region1/`; `combat_boss_room.gd` adds the Overdue's intro, phases, the
+  book and BOOK RECOVERED. `scripts/starter_choice.gd` is the starter scene in the library (the book is greyed
+  out: not ready yet). `scripts/combat/combat_story.gd` is the only link to Story (flags, talks, barks, checkpoints).
+- Test room: `godot --path . -- --combat` (debug builds). Tests: `tests/combat_tests.tscn` (frame data),
+  `tests/region_tests.tscn` (a bot plays forest -> boss -> home with both items; `-- --tune` runs the boss against
+  bots of different skill), `tests/starter_tests.tscn`. `tests/boss_shots.tscn` dumps frames of each boss attack.
+- Tuning that differs from the design docs on purpose (bot runs showed mashing J beat the boss in about 8 s with
+  the design numbers): the Overdue has 360 HP (phase 2 at 180), takes 25 % damage from light hits unless it is
+  open (stuck after a Slam, recoiling, staggered or tumbling; bash 50 %, thrown cover 60 %), J alone never
+  staggers it, and a riposte takes 4 poise instead of always staggering. All under `overdue` in the tuning file.
