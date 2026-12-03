@@ -644,6 +644,8 @@ func click_ui(p: Vector2) -> void:
 		Input.parse_input_event(b)
 		await frames(2)
 	await frames(4)
+
+
 # --- opening UI hooks (talk "\n", portrait-less lines, line_typed, InputHint) --------------------
 
 func _rows_of(text: String) -> int:
