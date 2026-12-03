@@ -7,7 +7,9 @@ extends Node2D
 const WOOD := Color("562716")
 const WOOD_LIT := Color("8a4a24")
 const WOOD_DARK := Color("361914")
-const NIGHT := [Color("14122a"), Color("1e2148"), Color("2e3a78"), Color("46599a")]
+const NIGHT := [Color("0d0b1c"), Color("141230"), Color("1b1a44"), Color("28306a")]
+const TRUNK := Color("0a1216")
+const GROUND := Color("12201c")
 
 var zone: Rect2
 var is_open := false
@@ -31,22 +33,46 @@ func open() -> void:
 		queue_redraw()
 
 
+func _px(x: float, y: float, w: float, h: float, c: Color) -> void:
+	draw_rect(Rect2(x * Room.S, y * Room.S, w * Room.S, h * Room.S), Color(c, c.a * _step / 6.0))
+
+
 func _draw() -> void:
 	if _step == 0:
 		return
-	var a := _step / 6.0
-	var s := Room.S
-	var r := Rect2(zone.position.x + 2, zone.position.y + 6, zone.size.x - 4, zone.size.y - 6)
-	draw_rect(Rect2((r.position - Vector2(2, 2)) * s, (r.size + Vector2(4, 2)) * s), Color(WOOD_DARK, a))
-	draw_rect(Rect2((r.position - Vector2(1, 1)) * s, (r.size + Vector2(2, 1)) * s), Color(WOOD, a))
-	draw_rect(Rect2((r.position - Vector2(1, 1)) * s, Vector2(1, r.size.y + 1) * s), Color(WOOD_LIT, a))
-	draw_rect(Rect2((r.position - Vector2(1, 1)) * s, Vector2(r.size.x + 2, 1) * s), Color(WOOD_LIT, a))
-	# The night outside: bands getting lighter toward the ground, a few leaf-dark pixels.
+	var x0 := zone.position.x + 2
+	var y0 := zone.position.y + 6
+	var w := zone.size.x - 4
+	var h := zone.size.y - 6
+	# The frame: an arched doorway in the library's wood, lit on its left and top edges.
+	_px(x0 - 2, y0, w + 4, h, WOOD_DARK)
+	_px(x0 - 1, y0 - 2, w + 2, 2, WOOD_DARK)
+	_px(x0 - 1, y0 + 1, w + 2, h - 1, WOOD)
+	_px(x0, y0 - 1, w, 2, WOOD)
+	_px(x0 - 1, y0 + 2, 1, h - 2, WOOD_LIT)
+	_px(x0 + 1, y0 - 1, w - 2, 1, WOOD_LIT)
+	# The night outside, darkest at the top; the bands meet in a checker row so they do not read as stripes.
 	var bands := NIGHT.size()
-	for i in bands:
-		var y0 := r.position.y + floorf(r.size.y * i / bands)
-		var y1 := r.position.y + floorf(r.size.y * (i + 1) / bands)
-		draw_rect(Rect2(Vector2(r.position.x, y0) * s, Vector2(r.size.x, y1 - y0) * s), Color(NIGHT[i], a))
-	for p in [Vector2(2, 30), Vector2(3, 31), Vector2(9, 33), Vector2(11, 28), Vector2(12, 29), Vector2(6, 36)]:
-		draw_rect(Rect2((r.position + p) * s, Vector2(s, s)), Color(NIGHT[0], a))
-	draw_rect(Rect2((r.position + Vector2(10, 6)) * s, Vector2(2, 2) * s), Color("e4ebff", a))  # the moon, far up
+	for yy in int(h) - 1:
+		var k := float(yy) / (h - 1.0) * (bands - 1)
+		for xx in int(w):
+			var arch := (yy == 0 and (xx < 2 or xx >= w - 2)) or (yy == 1 and (xx < 1 or xx >= w - 1))
+			if arch:
+				continue
+			var i := int(k)
+			if k - i > 0.6 and (xx + yy) % 2 == 0:
+				i += 1
+			_px(x0 + xx, y0 + 1 + yy, 1, 1, NIGHT[mini(i, bands - 1)])
+	# Two trunks, a low branch, the ground and the moon far up between them.
+	_px(x0 + 2, y0 + 8, 3, h - 8, TRUNK)
+	_px(x0 + 1, y0 + h - 6, 5, 6, TRUNK)
+	_px(x0 + 11, y0 + 3, 2, h - 3, TRUNK)
+	_px(x0 + 5, y0 + 14, 4, 1, TRUNK)
+	_px(x0 + 8, y0 + 13, 2, 1, TRUNK)
+	_px(x0, y0 + h - 3, w, 3, GROUND)
+	_px(x0 + 6, y0 + h - 4, 4, 1, GROUND)
+	_px(x0 + 7, y0 + 5, 2, 2, Color("e4ebff"))
+	_px(x0 + 8, y0 + 5, 1, 1, Color("a9b8f2"))
+	# Cool light spilling onto the library floor.
+	for i in 3:
+		_px(x0 - 3 - i * 2, zone.end.y + 1 + i, w + 2 + i * 2, 1, Color(NIGHT[3], 0.22 - i * 0.06))
