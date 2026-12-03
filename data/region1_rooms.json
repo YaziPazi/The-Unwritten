@@ -36,7 +36,7 @@
   "east": {"room": "region1_boss", "spawn": "from_west"},
   "clear_flags": [],
   "enemies": [],
-  "lamp": {"x": 210, "flag": "lamp_r1_lit"},
+  "lamp": {"x": 214, "flag": "lamp_r1_lit"},
   "readables": [{"rect": [58, 104, 26, 36], "talk": "read_ruin_note"}, {"rect": [128, 104, 26, 36], "talk": "read_ruin_scrapes"}]
  },
  "region1_boss": {

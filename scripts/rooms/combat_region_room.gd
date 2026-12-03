@@ -36,6 +36,8 @@ var _barks_done := {}
 var _lamp: Node
 var _lamp_sprite: Sprite2D
 var _lamp_lit := false
+var _lamp_frame := Vector2(9, 26)  # the placeholder lamp's cell; the painted lamp sets its own
+var _lamp_flame := Vector2.INF
 var _down := false
 var _leaving := false
 
@@ -184,6 +186,18 @@ func _add_lamp() -> void:
 		_lamp_sprite.position = Vector2(x - 4, floor_y - 26) * S
 		_lamp_sprite.z_index = -1
 		add_child(_lamp_sprite)
+	else:  # (Integrator) the painted room's own lamp: a separate 2-frame sprite (unlit, lit) at place_at
+		var ld: Dictionary = lay["lamp"]
+		_lamp_sprite = Sprite2D.new()
+		_lamp_sprite.texture = load(ART + str(ld["sprite"]))
+		_lamp_sprite.centered = false
+		_lamp_sprite.region_enabled = true
+		_lamp_sprite.scale = Vector2(S, S)
+		_lamp_sprite.position = Vector2(ld["place_at"][0], ld["place_at"][1]) * S
+		_lamp_sprite.z_index = -1
+		_lamp_frame = Vector2(ld["frame_size"][0], ld["frame_size"][1])
+		_lamp_flame = Vector2(ld["flame_at"][0], ld["flame_at"][1])
+		add_child(_lamp_sprite)
 	var zone := Rect2(x - 14, floor_y - 40, 28, 40)
 	if ResourceLoader.exists("res://scripts/reading_lamp.gd"):
 		_lamp = load("res://scripts/reading_lamp.gd").new(zone, str(L.get("flag", "")))
@@ -199,12 +213,12 @@ func _add_lamp() -> void:
 
 func _show_lamp() -> void:
 	if _lamp_sprite:
-		_lamp_sprite.region_rect = Rect2(9 if _lamp_lit else 0, 0, 9, 26)
+		_lamp_sprite.region_rect = Rect2(_lamp_frame.x if _lamp_lit else 0.0, 0, _lamp_frame.x, _lamp_frame.y)
 	if _lamp and "enabled" in _lamp:
 		_lamp.enabled = _lamp_lit
 	if _lamp_lit and not has_node("LampGlowR1"):
 		var x := float(cfg["lamp"]["x"])
-		var g := LampGlow.new([[x, floor_y - 24, 12, "lamp"]])
+		var g := LampGlow.new([[x, floor_y - 24, 12, "lamp"]] if _lamp_flame == Vector2.INF else [[_lamp_flame.x, _lamp_flame.y, 12, "lamp"]])
 		g.name = "LampGlowR1"
 		add_child(g)
 
