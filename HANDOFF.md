@@ -285,3 +285,24 @@ Design: `studio/design/combat_and_starter_items_v2.md` and `studio/design/minibo
   the design numbers): Penance has 360 HP (phase 2 at 180), takes 25 % damage from light hits unless it is
   open (stuck after a Slam, recoiling, staggered or tumbling; bash 50 %, thrown cover 60 %), J alone never
   staggers it, and a riposte takes 4 poise instead of always staggering. All under `overdue` in the tuning file.
+
+## Music (score wired Dec 3 2026)
+
+- Files: `audio/music/` (the composer's original score; `audio/music/MUSIC_MAP.md` = track -> room/event, loop
+  points, volumes, crossfades, film cue times). Loops have `loop=true` in their tracked `.import` files (Penance
+  phase 2: `loop_offset=2.857143`); `scripts/music.gd` sets the same in code. The title keeps Yazzy's
+  `audio/menu_music.ogg`, played by the title itself, unchanged.
+- **Music** autoload (`scripts/music.gd`), every player on the Music bus at -9 dB (the menu music's level; the
+  Settings Music slider sets the bus). `Room._ready()` calls `Music.enter_room(self)`: the room id picks the track
+  (`ROOM_TRACKS`: roof, library + loft, lobby, bar, forest + forest2, ruin + ruin2 + the boss hall). New track:
+  old out 0.8 s, new in 0.6 s (forest <-> ruin 3 s, the roof fades in over 4 s); a shared track never restarts.
+- Film: the film's `music_cue(id)` markers start `film_cue02/03/04` (the cut stops cue 03 as a safety; "pad out"
+  does nothing); when the film hands the roof over, the roof track fades in (a skip fades the cues out).
+- Penance (`combat_boss_room.gd`): `penance_intro()` (ruin out 2 s), `penance_start()` on the name card (straight
+  away on a retry), `penance_phase2()` on `boss.phase_changed` (p2 at full, p1 out 1 s), `penance_defeated()` on
+  `boss.defeated` (0.5 s), `one_shot("book_recovered")` with the banner (the SFX `book_recovered_sting` is no
+  longer played: one, not both). Home: library music; the end card fades it and plays `mus_end_card` once.
+- The reading lamp calls `Music.lamp_phrase()` (room music -8 dB under the phrase, back over 1.5 s). The pause
+  menu ducks all music -10 dB while open (not while Settings is open over it). Fades run on real time.
+- Ambience beds (`Ambience`, SFX bus) are separate and keep playing under the music (only the roof has one).
+- Tests: `tests/music_tests.tscn`; the film and flow tests also check the cues and that every track played.

@@ -18,6 +18,7 @@ Talk="*res://scenes/talk.tscn"
 PauseMenu="*res://scenes/pause_menu.tscn"
 SettingsMenu="*res://scenes/settings_menu.tscn"
 Ambience="*res://scripts/ambience.gd"
+Music="*res://scripts/music.gd"
 Objective="*res://scripts/objective.gd"
 
 [display]

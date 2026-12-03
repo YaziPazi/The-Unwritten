@@ -16,6 +16,7 @@ func _init(r: Rect2 = Rect2(), lamp_flag := "") -> void:
 
 func activate() -> void:
 	Ambience.sfx("res://audio/sfx/combat/lamp_light.ogg", -3.0)
+	Music.lamp_phrase()  # ducks the room music under the save phrase
 	await Story.say("lamp_save")
 	if flag != "":
 		Story.set_flag(flag)

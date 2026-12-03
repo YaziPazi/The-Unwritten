@@ -494,13 +494,23 @@ func _boss_and_home() -> void:
 func _end_and_continue() -> void:
 	var silent := []
 	for n in ["telegraph_tick", "deflect_ting", "dogear_hurt", "dogear_death", "overdue_assemble", "overdue_hurt",
-			"overdue_defeat", "roots_seal", "roots_unseal", "book_freed", "item_pickup", "book_recovered_sting",
+			"overdue_defeat", "roots_seal", "roots_unseal", "book_freed", "item_pickup",
 			"lamp_light", "save_chime", "paper_rustle", "ui_choice_confirm"]:
 		if not Ambience.played.has(n):
 			silent.append(n)
 	ok(silent.is_empty(), "the mission's sounds played (never heard: %s; played: %d kinds)" % [str(silent), Ambience.played.size()])
+	ok(not Ambience.played.has("book_recovered_sting"), "BOOK RECOVERED: the SFX sting is not played on top of the music sting")
+	var unplayed := []
+	for id in ["moon_roof", "library", "lobby", "bar", "forest", "ruin", "save_lamp", "penance_p1", "penance_p2",
+			"book_recovered"]:
+		if not Music.played.has(id):
+			unplayed.append(id)
+	ok(unplayed.is_empty(), "the score played in every room and event (missing: %s; %s)" % [str(unplayed), str(Music.played)])
+	ok(int(Music.played.get("book_recovered", 0)) == 1, "BOOK RECOVERED: the music sting once")
 	ok(await until(func(): return scene() != null and scene().scene_file_path == Story.END_CARD and not SceneManager.busy, 6.0),
 			"then the end card")
+	ok(Music.is_playing("end_card") and Music.count_playing("library") == 0 and Music.current == "",
+			"end card: its own piece plays, the library music is gone")
 	ok(Story.has_flag("mission1_done"), "mission1_done set")
 	await secs(3.6)
 	await shot("flow_end_card")
