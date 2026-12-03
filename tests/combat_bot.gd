@@ -12,6 +12,7 @@ var comp: CombatComponent
 var inky: InkyHkm
 var skill := 0.5
 var miss := 0.0
+var mash := false  # never defends, attacks all the time (the player the design says must not win)
 var rng := RandomNumberGenerator.new()
 var stats := {"deflect": 0, "block": 0, "hurt": 0, "guard_break": 0, "ticks": 0}
 
@@ -77,7 +78,7 @@ func _physics_process(_delta: float) -> void:
 		for r in e.ring_list():
 			var left := int(r.get("left", 99))
 			var d: float = absf(e.feet.x - inky.feet.x)
-			var reach := 30.0 if e is DogEar else 70.0
+			var reach := 30.0 if e is DogEar else 104.0
 			if e is DogEar and e.state == DogEar.St.LUNGE:
 				reach = 80.0
 			if e is DogEar and e.state == DogEar.St.SPIT:
@@ -119,6 +120,12 @@ func _physics_process(_delta: float) -> void:
 					if left == lead:
 						press_block = true
 					_face(s.pos.x)
+	if mash:
+		want_block = false
+		crouch = false
+		jump = false
+		danger = false
+		flee = 0
 	if jump and inky.on_floor() and not _holding:
 		Input.action_press("jump")
 		_move(0)
@@ -164,7 +171,9 @@ func _physics_process(_delta: float) -> void:
 	var dir := 1 if target.feet.x > inky.feet.x else -1
 	var reach := 24.0 if comp.item.id == "nib" else 18.0
 	if target is Overdue:
-		reach += 22.0
+		# its snout is the nearest part: measure to the hurtbox edge, not the anchor
+		var hb: Rect2 = target.hurtbox()
+		best = maxf(0.0, maxf(hb.position.x - inky.feet.x, inky.feet.x - hb.end.x)) + 6.0
 		if target.state == Overdue.St.HEAP:
 			_move(dir)
 			return

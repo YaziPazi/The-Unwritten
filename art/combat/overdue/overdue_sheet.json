@@ -1,62 +1,1774 @@
 {
  "cell": [
-  96,
-  80
+  144,
+  112
  ],
  "anchor": [
-  48,
-  78
+  76,
+  108
  ],
- "faces": "left (flip for right)",
- "source": "PLACEHOLDER, original, art/combat/src/make_overdue_placeholder.py",
+ "faces": "left (flip the whole cell for right; the anchor in a flipped cell is x = 68)",
+ "source": "original, studio/art/boss_overdue/src (overdue.py + anims.py + build.py); no downloaded or reference pixels",
+ "sheet": "overdue_sheet.png",
+ "phase2_overlay_sheet": "overdue_phase2_overlay.png",
+ "phase2_full_sheet": "overdue_sheet_phase2_full.png",
+ "layout": "row r = anim (see anims[..].row), frame c at x = c*144, y = r*112. Same layout in all three sheets",
+ "phase2": "In phase 2 draw the base frame, then the same cell from the overlay sheet on top (anims with phase2_overlay true). Or simply swap the texture to the phase2_full sheet. pulse_*, phase_change (from frame 2) and defeat are already drawn in the phase-2 state.",
+ "ground_line": "cell row 108 is the first floor row: the feet rest on row 107. anchor (76, 108) = the ground point under the body centre",
+ "boxes": {
+  "note": "cell-relative, facing left. Design doc values kept; the art is bigger than the collider on purpose (shaggy edges and limbs do not block)",
+  "collider": {
+   "x": 60,
+   "y": 60,
+   "w": 44,
+   "h": 48
+  },
+  "hurtbox": {
+   "x": 34,
+   "y": 56,
+   "w": 74,
+   "h": 52,
+   "note": "torso + head; suggested, tune in play"
+  },
+  "front_edge_x": 36,
+  "front_edge_note": "x of the claw/snout line the attack boxes in miniboss.md are measured from (40 px in front of the anchor)",
+  "swipe_hitbox": {
+   "x": -4,
+   "y": 80,
+   "w": 40,
+   "h": 24,
+   "note": "front edge to +40, 4..28 above the floor (cell x is negative: it reaches past the cell)"
+  },
+  "slam_hitbox": {
+   "x": 4,
+   "y": 68,
+   "w": 36,
+   "h": 40,
+   "note": "front edge -4 to +32, 0..40 above the floor"
+  }
+ },
+ "rings": {
+  "note": "ring centres per frame are in anims[..].points (cell px): swipe -> \"hand\", slam -> \"head\", spit -> \"mouth\" (also the page spawn point), pulse -> \"heart\". \"splinter\" = the moon splinter in the mission book (phase 2 only), \"book\" = floor book in defeat/pile. v2: the Pulse telegraph art is a floor glow baked into pulse_windup (no ring drawn in the art); \"shard\" is kept for v1 compatibility only",
+  "swipe": "hand",
+  "slam": "head",
+  "spit": "mouth",
+  "pulse": "heart"
+ },
+ "colours_in_use": 41,
+ "colours_note": "counted from overdue_sheet.png itself; the phase-2 sheets add the mission-book cover and moon colours",
  "anims": {
-  "heap": {
-   "row": 0,
-   "frames": 1
-  },
-  "assemble": {
-   "row": 1,
-   "frames": 3
-  },
   "idle": {
-   "row": 2,
-   "frames": 2
+   "row": 0,
+   "frames": 4,
+   "ms": [
+    260,
+    220,
+    320,
+    220
+   ],
+   "loop": true,
+   "phase2_overlay": true,
+   "note": "",
+   "points": [
+    {
+     "heart": [
+      94.0,
+      64.0
+     ],
+     "body": [
+      82.0,
+      66.0
+     ],
+     "shard": [
+      97.0,
+      31.0
+     ],
+     "head": [
+      30.0,
+      67.0
+     ],
+     "mouth": [
+      20.0,
+      69.0
+     ],
+     "hand": [
+      45.0,
+      99.0
+     ]
+    },
+    {
+     "heart": [
+      94.0,
+      64.0
+     ],
+     "body": [
+      82.0,
+      66.0
+     ],
+     "shard": [
+      97.0,
+      31.0
+     ],
+     "head": [
+      30.0,
+      67.0
+     ],
+     "mouth": [
+      20.0,
+      69.0
+     ],
+     "hand": [
+      45.0,
+      99.0
+     ]
+    },
+    {
+     "heart": [
+      94.0,
+      63.0
+     ],
+     "body": [
+      82.0,
+      65.0
+     ],
+     "shard": [
+      97.0,
+      30.0
+     ],
+     "head": [
+      30.0,
+      65.5
+     ],
+     "mouth": [
+      19.9,
+      67.1
+     ],
+     "hand": [
+      45.0,
+      99.0
+     ]
+    },
+    {
+     "heart": [
+      94.0,
+      64.0
+     ],
+     "body": [
+      82.0,
+      66.0
+     ],
+     "shard": [
+      97.0,
+      31.0
+     ],
+     "head": [
+      30.0,
+      67.0
+     ],
+     "mouth": [
+      20.0,
+      69.0
+     ],
+     "hand": [
+      45.0,
+      99.0
+     ]
+    }
+   ]
   },
   "walk": {
+   "row": 1,
+   "frames": 4,
+   "ms": [
+    120,
+    120,
+    120,
+    120
+   ],
+   "loop": true,
+   "phase2_overlay": true,
+   "note": "crab-walk toward its facing; ~10 px per loop (18-21 px/s)",
+   "points": [
+    {
+     "heart": [
+      94.0,
+      64.2
+     ],
+     "body": [
+      82.0,
+      66.0
+     ],
+     "shard": [
+      97.7,
+      31.3
+     ],
+     "head": [
+      30.0,
+      66.0
+     ],
+     "mouth": [
+      20.0,
+      67.8
+     ],
+     "hand": [
+      39.0,
+      99.0
+     ]
+    },
+    {
+     "heart": [
+      94.0,
+      62.8
+     ],
+     "body": [
+      82.0,
+      65.0
+     ],
+     "shard": [
+      96.3,
+      29.7
+     ],
+     "head": [
+      30.0,
+      67.0
+     ],
+     "mouth": [
+      20.1,
+      69.2
+     ],
+     "hand": [
+      44.0,
+      99.0
+     ]
+    },
+    {
+     "heart": [
+      94.0,
+      64.2
+     ],
+     "body": [
+      82.0,
+      66.0
+     ],
+     "shard": [
+      97.7,
+      31.3
+     ],
+     "head": [
+      30.0,
+      66.0
+     ],
+     "mouth": [
+      20.0,
+      67.8
+     ],
+     "hand": [
+      49.0,
+      99.0
+     ]
+    },
+    {
+     "heart": [
+      94.0,
+      62.8
+     ],
+     "body": [
+      82.0,
+      65.0
+     ],
+     "shard": [
+      96.3,
+      29.7
+     ],
+     "head": [
+      30.0,
+      67.0
+     ],
+     "mouth": [
+      20.1,
+      69.2
+     ],
+     "hand": [
+      44.0,
+      93.0
+     ]
+    }
+   ]
+  },
+  "swipe_windup": {
+   "row": 2,
+   "frames": 3,
+   "ms": [
+    120,
+    130,
+    250
+   ],
+   "loop": false,
+   "phase2_overlay": true,
+   "note": "ring 30 f (500 ms) on the claw; hold the last frame",
+   "points": [
+    {
+     "heart": [
+      95.1,
+      64.5
+     ],
+     "body": [
+      83.0,
+      66.0
+     ],
+     "shard": [
+      99.4,
+      31.6
+     ],
+     "head": [
+      31.0,
+      64.9
+     ],
+     "mouth": [
+      20.9,
+      66.5
+     ],
+     "hand": [
+      46.0,
+      87.0
+     ]
+    },
+    {
+     "heart": [
+      97.1,
+      65.2
+     ],
+     "body": [
+      85.0,
+      66.0
+     ],
+     "shard": [
+      103.4,
+      32.7
+     ],
+     "head": [
+      33.3,
+      60.9
+     ],
+     "mouth": [
+      23.1,
+      61.0
+     ],
+     "hand": [
+      44.0,
+      49.0
+     ]
+    },
+    {
+     "heart": [
+      98.2,
+      65.7
+     ],
+     "body": [
+      86.0,
+      66.0
+     ],
+     "shard": [
+      105.7,
+      33.4
+     ],
+     "head": [
+      34.7,
+      58.3
+     ],
+     "mouth": [
+      24.5,
+      57.7
+     ],
+     "hand": [
+      48.0,
+      33.0
+     ]
+    }
+   ]
+  },
+  "swipe_strike": {
    "row": 3,
-   "frames": 2
+   "frames": 2,
+   "ms": [
+    40,
+    43
+   ],
+   "loop": false,
+   "phase2_overlay": true,
+   "note": "active 5 f; contact on frame 0",
+   "points": [
+    {
+     "heart": [
+      89.9,
+      63.3
+     ],
+     "body": [
+      78.0,
+      66.0
+     ],
+     "shard": [
+      90.9,
+      30.2
+     ],
+     "head": [
+      26.2,
+      71.1
+     ],
+     "mouth": [
+      16.6,
+      74.4
+     ],
+     "hand": [
+      21.0,
+      77.0
+     ]
+    },
+    {
+     "heart": [
+      88.7,
+      63.8
+     ],
+     "body": [
+      77.0,
+      67.0
+     ],
+     "shard": [
+      88.4,
+      30.7
+     ],
+     "head": [
+      25.5,
+      74.4
+     ],
+     "mouth": [
+      16.1,
+      78.3
+     ],
+     "hand": [
+      26.0,
+      94.0
+     ]
+    }
+   ]
   },
-  "swipe": {
+  "swipe_recover": {
    "row": 4,
-   "frames": 3
+   "frames": 2,
+   "ms": [
+    300,
+    367
+   ],
+   "loop": false,
+   "phase2_overlay": true,
+   "note": "recovery 40 f",
+   "points": [
+    {
+     "heart": [
+      90.9,
+      64.3
+     ],
+     "body": [
+      79.0,
+      67.0
+     ],
+     "shard": [
+      91.9,
+      31.2
+     ],
+     "head": [
+      27.2,
+      71.1
+     ],
+     "mouth": [
+      17.3,
+      73.7
+     ],
+     "hand": [
+      32.0,
+      99.0
+     ]
+    },
+    {
+     "heart": [
+      93.0,
+      63.8
+     ],
+     "body": [
+      81.0,
+      66.0
+     ],
+     "shard": [
+      95.3,
+      30.7
+     ],
+     "head": [
+      29.0,
+      68.0
+     ],
+     "mouth": [
+      19.1,
+      70.2
+     ],
+     "hand": [
+      40.0,
+      99.0
+     ]
+    }
+   ]
   },
-  "slam": {
+  "slam_rear": {
    "row": 5,
-   "frames": 4
+   "frames": 3,
+   "ms": [
+    180,
+    200,
+    287
+   ],
+   "loop": false,
+   "phase2_overlay": true,
+   "note": "double ring 40 f (667 ms) on the head-book; hold the last frame",
+   "points": [
+    {
+     "heart": [
+      96.2,
+      63.9
+     ],
+     "body": [
+      84.0,
+      64.0
+     ],
+     "shard": [
+      104.4,
+      31.8
+     ],
+     "head": [
+      32.8,
+      55.5
+     ],
+     "mouth": [
+      22.6,
+      54.9
+     ],
+     "hand": [
+      45.0,
+      91.0
+     ]
+    },
+    {
+     "heart": [
+      98.0,
+      63.1
+     ],
+     "body": [
+      86.0,
+      61.0
+     ],
+     "shard": [
+      111.8,
+      33.0
+     ],
+     "head": [
+      37.8,
+      42.2
+     ],
+     "mouth": [
+      28.3,
+      38.6
+     ],
+     "hand": [
+      43.0,
+      75.0
+     ]
+    },
+    {
+     "heart": [
+      98.6,
+      62.5
+     ],
+     "body": [
+      87.0,
+      59.0
+     ],
+     "shard": [
+      116.0,
+      34.3
+     ],
+     "head": [
+      42.2,
+      33.7
+     ],
+     "mouth": [
+      33.7,
+      28.1
+     ],
+     "hand": [
+      42.0,
+      67.0
+     ]
+    }
+   ]
   },
-  "spit": {
+  "slam_slam": {
    "row": 6,
-   "frames": 2
+   "frames": 2,
+   "ms": [
+    33,
+    34
+   ],
+   "loop": false,
+   "phase2_overlay": true,
+   "note": "active 4 f; contact on frame 1 (head hits the floor)",
+   "points": [
+    {
+     "heart": [
+      92.0,
+      64.2
+     ],
+     "body": [
+      80.0,
+      66.0
+     ],
+     "shard": [
+      95.7,
+      31.3
+     ],
+     "head": [
+      28.5,
+      69.5
+     ],
+     "mouth": [
+      19.4,
+      74.2
+     ],
+     "hand": [
+      46.0,
+      89.0
+     ]
+    },
+    {
+     "heart": [
+      88.7,
+      69.2
+     ],
+     "body": [
+      78.0,
+      75.0
+     ],
+     "shard": [
+      80.8,
+      37.0
+     ],
+     "head": [
+      30.0,
+      99.1
+     ],
+     "mouth": [
+      25.2,
+      108.1
+     ],
+     "hand": [
+      52.0,
+      99.0
+     ]
+    }
+   ]
   },
-  "pulse": {
+  "slam_stuck": {
    "row": 7,
-   "frames": 2
+   "frames": 2,
+   "ms": [
+    200,
+    200
+   ],
+   "loop": true,
+   "phase2_overlay": true,
+   "note": "STUCK 50 f, no armour: head-book wedged in the floor, it strains",
+   "points": [
+    {
+     "heart": [
+      88.7,
+      69.2
+     ],
+     "body": [
+      78.0,
+      75.0
+     ],
+     "shard": [
+      80.8,
+      37.0
+     ],
+     "head": [
+      30.0,
+      99.1
+     ],
+     "mouth": [
+      25.2,
+      108.1
+     ],
+     "hand": [
+      52.0,
+      99.0
+     ]
+    },
+    {
+     "heart": [
+      89.9,
+      68.5
+     ],
+     "body": [
+      79.0,
+      74.0
+     ],
+     "shard": [
+      83.0,
+      36.1
+     ],
+     "head": [
+      30.2,
+      97.7
+     ],
+     "mouth": [
+      25.3,
+      106.6
+     ],
+     "hand": [
+      52.0,
+      99.0
+     ]
+    }
+   ]
+  },
+  "slam_pull": {
+   "row": 8,
+   "frames": 2,
+   "ms": [
+    150,
+    150
+   ],
+   "loop": false,
+   "phase2_overlay": true,
+   "note": "pulls free, back to idle",
+   "points": [
+    {
+     "heart": [
+      92.7,
+      65.6
+     ],
+     "body": [
+      81.0,
+      69.0
+     ],
+     "shard": [
+      91.7,
+      32.5
+     ],
+     "head": [
+      30.0,
+      78.6
+     ],
+     "mouth": [
+      21.2,
+      83.6
+     ],
+     "hand": [
+      48.0,
+      99.0
+     ]
+    },
+    {
+     "heart": [
+      95.1,
+      63.7
+     ],
+     "body": [
+      83.0,
+      65.0
+     ],
+     "shard": [
+      100.1,
+      31.0
+     ],
+     "head": [
+      31.2,
+      61.7
+     ],
+     "mouth": [
+      21.0,
+      62.1
+     ],
+     "hand": [
+      45.0,
+      99.0
+     ]
+    }
+   ]
+  },
+  "spit_open": {
+   "row": 9,
+   "frames": 3,
+   "ms": [
+    140,
+    160,
+    200
+   ],
+   "loop": false,
+   "phase2_overlay": true,
+   "note": "ring 30 f on the mouth; hold the last frame",
+   "points": [
+    {
+     "heart": [
+      95.0,
+      64.0
+     ],
+     "body": [
+      83.0,
+      66.0
+     ],
+     "shard": [
+      98.0,
+      31.0
+     ],
+     "head": [
+      31.1,
+      65.8
+     ],
+     "mouth": [
+      20.9,
+      66.8
+     ],
+     "hand": [
+      45.0,
+      99.0
+     ]
+    },
+    {
+     "heart": [
+      97.1,
+      64.6
+     ],
+     "body": [
+      85.0,
+      66.0
+     ],
+     "shard": [
+      101.7,
+      31.8
+     ],
+     "head": [
+      35.4,
+      61.9
+     ],
+     "mouth": [
+      25.3,
+      61.2
+     ],
+     "hand": [
+      45.0,
+      99.0
+     ]
+    },
+    {
+     "heart": [
+      98.1,
+      64.0
+     ],
+     "body": [
+      86.0,
+      65.0
+     ],
+     "shard": [
+      103.7,
+      31.3
+     ],
+     "head": [
+      37.9,
+      58.6
+     ],
+     "mouth": [
+      27.9,
+      56.7
+     ],
+     "hand": [
+      45.0,
+      99.0
+     ]
+    }
+   ]
+  },
+  "spit_spit": {
+   "row": 10,
+   "frames": 2,
+   "ms": [
+    60,
+    120
+   ],
+   "loop": false,
+   "phase2_overlay": true,
+   "note": "play once per page; release the page on frame 0 at the mouth point",
+   "points": [
+    {
+     "heart": [
+      91.9,
+      63.5
+     ],
+     "body": [
+      80.0,
+      66.0
+     ],
+     "shard": [
+      93.6,
+      30.4
+     ],
+     "head": [
+      24.1,
+      69.8
+     ],
+     "mouth": [
+      14.3,
+      72.7
+     ],
+     "hand": [
+      45.0,
+      99.0
+     ]
+    },
+    {
+     "heart": [
+      94.0,
+      64.0
+     ],
+     "body": [
+      82.0,
+      66.0
+     ],
+     "shard": [
+      97.0,
+      31.0
+     ],
+     "head": [
+      29.0,
+      66.4
+     ],
+     "mouth": [
+      18.9,
+      67.9
+     ],
+     "hand": [
+      45.0,
+      99.0
+     ]
+    }
+   ]
   },
   "stagger": {
-   "row": 8,
-   "frames": 1
+   "row": 11,
+   "frames": 2,
+   "ms": [
+    180,
+    180
+   ],
+   "loop": true,
+   "phase2_overlay": true,
+   "note": "poise break, 90 f: reels back, head lolling, pages shaken loose",
+   "points": [
+    {
+     "heart": [
+      99.2,
+      64.9
+     ],
+     "body": [
+      87.0,
+      65.0
+     ],
+     "shard": [
+      107.4,
+      32.8
+     ],
+     "head": [
+      37.7,
+      52.4
+     ],
+     "mouth": [
+      28.5,
+      48.1
+     ],
+     "hand": [
+      41.0,
+      90.0
+     ]
+    },
+    {
+     "heart": [
+      98.1,
+      68.4
+     ],
+     "body": [
+      86.0,
+      70.0
+     ],
+     "shard": [
+      102.0,
+      35.5
+     ],
+     "head": [
+      34.7,
+      74.9
+     ],
+     "mouth": [
+      26.0,
+      80.2
+     ],
+     "hand": [
+      46.0,
+      99.0
+     ]
+    }
+   ]
   },
   "tumble": {
-   "row": 9,
-   "frames": 1
+   "row": 12,
+   "frames": 3,
+   "ms": [
+    150,
+    350,
+    500
+   ],
+   "loop": false,
+   "phase2_overlay": true,
+   "note": "deflected Slam, 60 f: thrown back onto its rump",
+   "points": [
+    {
+     "heart": [
+      99.0,
+      65.2
+     ],
+     "body": [
+      87.0,
+      63.0
+     ],
+     "shard": [
+      113.1,
+      35.3
+     ],
+     "head": [
+      41.2,
+      41.2
+     ],
+     "mouth": [
+      33.1,
+      35.0
+     ],
+     "hand": [
+      40.0,
+      69.0
+     ]
+    },
+    {
+     "heart": [
+      98.5,
+      76.0
+     ],
+     "body": [
+      87.0,
+      72.0
+     ],
+     "shard": [
+      116.9,
+      48.5
+     ],
+     "head": [
+      43.5,
+      44.7
+     ],
+     "mouth": [
+      35.4,
+      38.5
+     ],
+     "hand": [
+      46.0,
+      65.0
+     ]
+    },
+    {
+     "heart": [
+      99.1,
+      70.0
+     ],
+     "body": [
+      87.0,
+      69.0
+     ],
+     "shard": [
+      110.2,
+      38.8
+     ],
+     "head": [
+      36.1,
+      58.3
+     ],
+     "mouth": [
+      25.9,
+      58.8
+     ],
+     "hand": [
+      46.0,
+      95.0
+     ]
+    }
+   ]
   },
-  "phase": {
-   "row": 10,
-   "frames": 2
+  "phase_change": {
+   "row": 13,
+   "frames": 4,
+   "ms": [
+    200,
+    250,
+    300,
+    250
+   ],
+   "loop": false,
+   "phase2_overlay": false,
+   "note": "60 f, armoured. outer books fall, the mission book shows. ends in the phase-2 idle",
+   "points": [
+    {
+     "heart": [
+      94.0,
+      67.0
+     ],
+     "body": [
+      82.0,
+      69.0
+     ],
+     "shard": [
+      97.0,
+      34.0
+     ],
+     "head": [
+      30.2,
+      72.4
+     ],
+     "mouth": [
+      20.8,
+      76.3
+     ],
+     "hand": [
+      45.0,
+      99.0
+     ]
+    },
+    {
+     "heart": [
+      97.1,
+      63.6
+     ],
+     "body": [
+      85.0,
+      62.0
+     ],
+     "shard": [
+      109.7,
+      33.0
+     ],
+     "head": [
+      36.6,
+      44.4
+     ],
+     "mouth": [
+      27.2,
+      40.4
+     ],
+     "hand": [
+      43.0,
+      77.0
+     ]
+    },
+    {
+     "heart": [
+      97.8,
+      63.1
+     ],
+     "body": [
+      86.0,
+      60.0
+     ],
+     "splinter": [
+      93.2,
+      59.3
+     ],
+     "shard": [
+      114.0,
+      34.2
+     ],
+     "head": [
+      40.7,
+      36.0
+     ],
+     "mouth": [
+      32.3,
+      30.2
+     ],
+     "hand": [
+      42.0,
+      69.0
+     ]
+    },
+    {
+     "heart": [
+      94.0,
+      65.0
+     ],
+     "body": [
+      82.0,
+      67.0
+     ],
+     "splinter": [
+      88.3,
+      63.4
+     ],
+     "shard": [
+      97.0,
+      32.0
+     ],
+     "head": [
+      30.0,
+      67.4
+     ],
+     "mouth": [
+      19.9,
+      68.9
+     ],
+     "hand": [
+      45.0,
+      99.0
+     ]
+    }
+   ]
+  },
+  "pulse_windup": {
+   "row": 14,
+   "frames": 3,
+   "ms": [
+    180,
+    200,
+    220
+   ],
+   "loop": false,
+   "phase2_overlay": false,
+   "note": "phase 2 only (drawn in phase-2 state). double ring 36 f centred on the heart point. The art telegraph is the floor glow (wider than the feet) while the body crouches and the head tucks",
+   "points": [
+    {
+     "heart": [
+      94.0,
+      66.0
+     ],
+     "body": [
+      82.0,
+      68.0
+     ],
+     "splinter": [
+      88.3,
+      64.4
+     ],
+     "shard": [
+      97.0,
+      33.0
+     ],
+     "head": [
+      30.1,
+      70.4
+     ],
+     "mouth": [
+      20.4,
+      73.6
+     ],
+     "hand": [
+      45.0,
+      96.0
+     ]
+    },
+    {
+     "heart": [
+      93.9,
+      67.3
+     ],
+     "body": [
+      82.0,
+      70.0
+     ],
+     "splinter": [
+      88.0,
+      66.0
+     ],
+     "shard": [
+      94.9,
+      34.2
+     ],
+     "head": [
+      30.8,
+      77.4
+     ],
+     "mouth": [
+      22.1,
+      82.6
+     ],
+     "hand": [
+      46.0,
+      92.0
+     ]
+    },
+    {
+     "heart": [
+      93.7,
+      67.7
+     ],
+     "body": [
+      82.0,
+      71.0
+     ],
+     "splinter": [
+      87.8,
+      66.7
+     ],
+     "shard": [
+      93.1,
+      34.6
+     ],
+     "head": [
+      32.9,
+      82.1
+     ],
+     "mouth": [
+      25.1,
+      88.8
+     ],
+     "hand": [
+      47.0,
+      88.0
+     ]
+    }
+   ]
+  },
+  "pulse_release": {
+   "row": 15,
+   "frames": 2,
+   "ms": [
+    80,
+    200
+   ],
+   "loop": false,
+   "phase2_overlay": false,
+   "note": "spawn both waves on frame 0",
+   "points": [
+    {
+     "heart": [
+      94.1,
+      61.6
+     ],
+     "body": [
+      82.0,
+      63.0
+     ],
+     "splinter": [
+      88.4,
+      59.7
+     ],
+     "shard": [
+      98.7,
+      28.8
+     ],
+     "head": [
+      30.4,
+      59.0
+     ],
+     "mouth": [
+      20.2,
+      58.5
+     ],
+     "hand": [
+      45.0,
+      99.0
+     ]
+    },
+    {
+     "heart": [
+      94.0,
+      64.0
+     ],
+     "body": [
+      82.0,
+      66.0
+     ],
+     "splinter": [
+      88.3,
+      62.4
+     ],
+     "shard": [
+      97.0,
+      31.0
+     ],
+     "head": [
+      30.0,
+      66.4
+     ],
+     "mouth": [
+      19.9,
+      67.9
+     ],
+     "hand": [
+      45.0,
+      99.0
+     ]
+    }
+   ]
+  },
+  "heap": {
+   "row": 16,
+   "frames": 1,
+   "ms": [
+    1000
+   ],
+   "loop": false,
+   "phase2_overlay": false,
+   "note": "dormant scenery before the intro: a mound of lost books (no face, no glow)",
+   "points": [
+    {}
+   ]
+  },
+  "assemble": {
+   "row": 17,
+   "frames": 6,
+   "ms": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "loop": false,
+   "phase2_overlay": false,
+   "note": "intro, 1.2 s (retry: play at 2.4x = 0.5 s). The mound shifts, heaves, then the body rises out of it and the head-book flaps open",
+   "points": [
+    {},
+    {},
+    {
+     "heart": [
+      93.7,
+      73.8
+     ],
+     "body": [
+      82.0,
+      77.0
+     ],
+     "shard": [
+      93.4,
+      40.7
+     ],
+     "head": [
+      38.2,
+      96.9
+     ],
+     "mouth": [
+      33.4,
+      105.9
+     ],
+     "hand": [
+      53.4,
+      99.0
+     ]
+    },
+    {
+     "heart": [
+      94.1,
+      69.6
+     ],
+     "body": [
+      82.0,
+      70.8
+     ],
+     "shard": [
+      99.1,
+      36.8
+     ],
+     "head": [
+      30.2,
+      71.7
+     ],
+     "mouth": [
+      20.8,
+      75.6
+     ],
+     "hand": [
+      47.2,
+      99.0
+     ]
+    },
+    {
+     "heart": [
+      94.1,
+      62.2
+     ],
+     "body": [
+      82.0,
+      63.0
+     ],
+     "shard": [
+      100.4,
+      29.7
+     ],
+     "head": [
+      31.0,
+      55.3
+     ],
+     "mouth": [
+      21.1,
+      53.3
+     ],
+     "hand": [
+      45.0,
+      99.0
+     ]
+    },
+    {
+     "heart": [
+      94.0,
+      64.0
+     ],
+     "body": [
+      82.0,
+      66.0
+     ],
+     "shard": [
+      97.0,
+      31.0
+     ],
+     "head": [
+      30.0,
+      66.4
+     ],
+     "mouth": [
+      19.9,
+      67.9
+     ],
+     "hand": [
+      45.0,
+      99.0
+     ]
+    }
+   ]
   },
   "defeat": {
-   "row": 11,
-   "frames": 3
+   "row": 18,
+   "frames": 6,
+   "ms": [
+    250,
+    250,
+    200,
+    200,
+    300,
+    400
+   ],
+   "loop": false,
+   "phase2_overlay": false,
+   "note": "after the 20 f hitstop. sag, two waves of books falling away, then the quiet pile with the open mission book",
+   "points": [
+    {
+     "heart": [
+      94.0,
+      68.0
+     ],
+     "body": [
+      82.0,
+      70.0
+     ],
+     "splinter": [
+      88.3,
+      66.4
+     ],
+     "shard": [
+      97.0,
+      35.0
+     ],
+     "head": [
+      30.5,
+      74.5
+     ],
+     "mouth": [
+      21.6,
+      79.4
+     ],
+     "hand": [
+      45.0,
+      99.0
+     ]
+    },
+    {
+     "heart": [
+      93.8,
+      72.9
+     ],
+     "body": [
+      82.0,
+      75.9
+     ],
+     "splinter": [
+      88.0,
+      71.8
+     ],
+     "shard": [
+      94.2,
+      39.8
+     ],
+     "head": [
+      32.2,
+      86.7
+     ],
+     "mouth": [
+      24.9,
+      93.8
+     ],
+     "hand": [
+      47.7,
+      99.0
+     ]
+    },
+    {
+     "heart": [
+      93.9,
+      82.1
+     ],
+     "body": [
+      82.0,
+      84.7
+     ],
+     "splinter": [
+      88.1,
+      80.8
+     ],
+     "shard": [
+      95.2,
+      49.0
+     ],
+     "head": [
+      35.8,
+      97.0
+     ],
+     "mouth": [
+      29.2,
+      104.8
+     ],
+     "hand": [
+      52.2,
+      99.0
+     ]
+    },
+    {
+     "book": [
+      64.0,
+      108.0
+     ]
+    },
+    {
+     "book": [
+      64.0,
+      108.0
+     ]
+    },
+    {
+     "book": [
+      64.0,
+      108.0
+     ]
+    }
+   ]
+  },
+  "pile": {
+   "row": 19,
+   "frames": 1,
+   "ms": [
+    1000
+   ],
+   "loop": false,
+   "phase2_overlay": false,
+   "note": "what stays after the pick-up (no book). The floor book is a separate sprite: props/mission_book_floor.png at the book point",
+   "points": [
+    {}
+   ]
+  }
+ },
+ "props": {
+  "page": {
+   "file": "page_projectile.png",
+   "cell": [
+    7,
+    5
+   ],
+   "frames": 2,
+   "ms": [
+    80,
+    80
+   ],
+   "loop": true,
+   "note": "7x5, flies left (flip for right). hitbox = the cell. mid pages 8..14, high pages 18..24 above the floor (miniboss.md). v3: pure f6ebc9 + 0c0a14 outline, frame 0 flat / frame 1 bent. Critics: give it a 2-image trail and the travelling red ring in engine"
+  },
+  "shockwave": {
+   "file": "shockwave.png",
+   "cell": [
+    16,
+    10
+   ],
+   "frames": 6,
+   "ms": [
+    50,
+    50,
+    60,
+    60,
+    80,
+    80
+   ],
+   "note": "v3: moon ramp only (3b3f86, 6f74c8, a9b8f2, e4ebff), no cream. 16x10, travels LEFT (flip for the right-going wave), bottom row on the floor. frames 0-3 = rise (loop 2-3 while it travels), 4-5 = die out at the wall"
+  },
+  "debris": {
+   "file": "debris_bits.png",
+   "cell": [
+    3,
+    3
+   ],
+   "frames": 8,
+   "note": "3x3 bits x8: page, cover, cover, moss, page corner, spine end, rag, board chip. for Slam / phase change bursts"
+  },
+  "mission_book_item": {
+   "file": "mission_book_item.png",
+   "cell": [
+    10,
+    8
+   ],
+   "frames": 2,
+   "ms": [
+    500,
+    500
+   ],
+   "loop": true,
+   "note": "held item sprite 10x8 for the pick-up pose: cover 8a2f6e, cream fore-edge, splinter standing out of the spine top-left; frame 1 = glow one step dimmer"
+  },
+  "mission_book_floor": {
+   "file": "mission_book_floor.png",
+   "cell": [
+    17,
+    13
+   ],
+   "frames": 2,
+   "ms": [
+    700,
+    700
+   ],
+   "loop": true,
+   "anchor": [
+    8,
+    13
+   ],
+   "note": "17x13, the open book left on the floor after the defeat: put its anchor (8, 13) on the \"book\" point of the pile row; frame 0 bright, frame 1 one step dimmer = the slow soft pulse. v3: front view, page lines, cover edge 8a2f6e, angular splinter"
   }
  }
 }

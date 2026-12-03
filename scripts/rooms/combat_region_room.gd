@@ -11,7 +11,7 @@ extends HkmRoom
 const CFG_PATH := "res://data/region1_rooms.json"
 const ART := "res://art/rooms/region1/"
 const SEAL := preload("res://art/rooms/region1/sprites/r3_roots_seal_4x24x44.png")
-const LAMP_TEX := preload("res://art/combat/props/lamp_placeholder.png")
+const LAMP_TEX := preload("res://art/rooms/region1/sprites/reading_lamp_2x24x44.png")  # frames: unlit, lit
 const MOON_TINT := Color(0.84, 0.9, 1.0)
 
 @export var key := "region1_forest"
@@ -62,7 +62,7 @@ func _build() -> void:
 		for n in lay.get("spawns", {}):
 			layout["spawns"][n] = lay["spawns"][n]
 	if cfg.has("lamp"):
-		layout["spawns"]["lamp"] = [float(cfg["lamp"]["x"]) - 14.0, floor_y]
+		layout["spawns"]["lamp"] = layout["spawns"].get("lamp_respawn", [float(cfg["lamp"]["x"]) - 14.0, floor_y])
 	var fg: Array = _add_art()
 	_add_lamp()
 	_add_readables()
@@ -175,16 +175,23 @@ func _add_lamp() -> void:
 	var x := float(L["x"])
 	var lit_flag := str(L.get("lit_flag", ""))
 	_lamp_lit = lit_flag == "" or CombatStory.has_flag(lit_flag)
-	if lay.get("lamp") == null:  # the painted room has no lamp (yet): the placeholder lamp
-		_lamp_sprite = Sprite2D.new()
-		_lamp_sprite.texture = LAMP_TEX
-		_lamp_sprite.centered = false
-		_lamp_sprite.region_enabled = true
-		_lamp_sprite.scale = Vector2(S, S)
-		_lamp_sprite.position = Vector2(x - 4, floor_y - 26) * S
-		_lamp_sprite.z_index = -1
-		add_child(_lamp_sprite)
-	var zone := Rect2(x - 14, floor_y - 40, 28, 40)
+	var art = lay.get("lamp")
+	var at := Vector2(x - 12, floor_y - 44)
+	var zone := Rect2(x - 14, floor_y - 36, 30, 36)
+	_flame = Vector2(x, floor_y - 29)
+	if art is Dictionary:
+		at = Vector2(art["place_at"][0], art["place_at"][1])
+		var r: Array = art["interact_rect"]
+		zone = Rect2(r[0], r[1], r[2] - r[0], r[3] - r[1])
+		_flame = Vector2(art["flame_at"][0], art["flame_at"][1])
+	_lamp_sprite = Sprite2D.new()
+	_lamp_sprite.texture = LAMP_TEX
+	_lamp_sprite.centered = false
+	_lamp_sprite.region_enabled = true
+	_lamp_sprite.scale = Vector2(S, S)
+	_lamp_sprite.position = at * S
+	_lamp_sprite.z_index = -1
+	add_child(_lamp_sprite)
 	if ResourceLoader.exists("res://scripts/reading_lamp.gd"):
 		_lamp = load("res://scripts/reading_lamp.gd").new(zone, str(L.get("flag", "")))
 		_lamp.rested.connect(_on_lamp_rested)
@@ -197,14 +204,16 @@ func _add_lamp() -> void:
 	_show_lamp()
 
 
+var _flame := Vector2.ZERO
+
+
 func _show_lamp() -> void:
 	if _lamp_sprite:
-		_lamp_sprite.region_rect = Rect2(9 if _lamp_lit else 0, 0, 9, 26)
+		_lamp_sprite.region_rect = Rect2(24 if _lamp_lit else 0, 0, 24, 44)
 	if _lamp and "enabled" in _lamp:
 		_lamp.enabled = _lamp_lit
 	if _lamp_lit and not has_node("LampGlowR1"):
-		var x := float(cfg["lamp"]["x"])
-		var g := LampGlow.new([[x, floor_y - 24, 12, "lamp"]])
+		var g := LampGlow.new([[_flame.x, _flame.y, 12, "lamp"]])
 		g.name = "LampGlowR1"
 		add_child(g)
 

@@ -9,7 +9,8 @@ extends CombatRegionRoom
 ## goes home to the Librarian's desk (spawn desk_return).
 ## Flags: boss1_seen (intro shown), boss1_defeated, mission1_book.
 
-const BOOK_TEX := preload("res://art/combat/props/bea_book.png")
+const BOOK_TEX := preload("res://art/combat/overdue/mission_book_floor.png")  # 17x13 x2, anchor (8, 13)
+const BOOK_ITEM := preload("res://art/combat/overdue/mission_book_item.png")  # 10x8 x2
 
 var boss: Overdue
 var fighting := false
@@ -35,10 +36,10 @@ func _after_build() -> void:
 	_book.texture = BOOK_TEX
 	_book.centered = false
 	_book.region_enabled = true
-	_book.region_rect = Rect2(0, 0, 12, 8)
+	_book.region_rect = Rect2(0, 0, 17, 13)
 	_book.scale = Vector2(S, S)
-	_book.position = Vector2(float(B["x"]) - 6, floor_y - 8) * S
 	_book.visible = false
+	_book.z_index = 1
 	add_child(_book)
 	boss = Overdue.new()
 	boss.setup(arena, float(B["x"]))
@@ -47,6 +48,7 @@ func _after_build() -> void:
 		boss.state = Overdue.St.DEAD
 		arena.add_child(boss)
 		book_ready = not CombatStory.has_flag("mission1_book")
+		_place_book()
 		_book.visible = book_ready
 		_started = true
 	else:
@@ -54,6 +56,10 @@ func _after_build() -> void:
 		boss.phase_changed.connect(_on_phase2)
 		boss.low_hp.connect(func(): CombatStory.bark(arena, "OV-low", boss, 62.0))
 		boss.defeated.connect(_on_defeated)
+
+
+func _place_book() -> void:
+	_book.position = (boss.book_point() - Vector2(8, 13)).round() * S
 
 
 func _door_frames(frames: Array) -> void:
@@ -65,11 +71,11 @@ func _door_frames(frames: Array) -> void:
 func _room_step() -> void:
 	_book_t += 1
 	if _book.visible:
-		_book.region_rect = Rect2(12 if (_book_t / 24) % 2 == 1 else 0, 0, 12, 8)
+		_book.region_rect = Rect2(17 if (_book_t / 42) % 2 == 1 else 0, 0, 17, 13)
 	if not _started and inky.feet.x > float(cfg["boss"]["trigger_x"]):
 		_started = true
 		_intro()
-	elif book_ready and not busy and absf(inky.feet.x - boss.feet.x) < 8.0 and inky.on_floor():
+	elif book_ready and not busy and absf(inky.feet.x - boss.book_point().x) < 7.0 and inky.on_floor():
 		_pick_up()
 	elif fighting and not arena.locked:
 		pass
@@ -117,22 +123,26 @@ func _on_defeated() -> void:
 	CombatStory.set_flag("boss1_defeated")
 	CombatStory.drops = comp.drops
 	await get_tree().create_timer(0.5).timeout
-	CombatStory.bark(arena, "OV-B3", boss, 50.0)
-	# the books fall away in two stepped waves
+	CombatStory.bark(arena, "OV-B3", boss, 56.0)
+	# the heap sags and the books fall away in two waves (the defeat animation), with loose bits
 	for wave in 2:
 		for i in 5:
-			arena.fx.particle("fleck", boss.feet + Vector2(-18 + i * 9, -36 + wave * 12), Vector2((i - 2) * 0.5, -0.6), 40, 0.08)
-		arena.fx.spawn("dust", boss.feet + Vector2(-20 + wave * 40, 0), 1)
-		await get_tree().create_timer(0.5).timeout
+			arena.fx.particle("fleck", boss.feet + Vector2(-24 + i * 12, -40 + wave * 14), Vector2((i - 2) * 0.5, -0.6), 40, 0.08)
+		arena.fx.spawn("dust", boss.feet + Vector2(-24 + wave * 48, 0), 1)
+		await get_tree().create_timer(0.6).timeout
+	while is_inside_tree() and boss.state != Overdue.St.DEAD:
+		await get_tree().physics_frame
+	if not is_inside_tree():
+		return
+	_place_book()
 	_book.visible = true
-	arena.fx.spawn("shard_pop", boss.feet + Vector2(0, -6), 1, 6)
+	arena.fx.spawn("shard_pop", boss.book_point() + Vector2(0, -8), 1, 6)
 	# the lore beat: every loose page in the hall lifts and drifts toward the book, then lies still
 	var n := int(CombatTuning.section("overdue")["lore_drift_f"])
+	var to := boss.book_point() + Vector2(0, -3)
 	for i in 9:
-		var from := Vector2(20.0 + i * 22.0, floor_y - 2.0)
-		var to := boss.feet + Vector2(0, -3)
-		var v := (to - from) / float(n)
-		arena.fx.particle("fleck", from, Vector2(v.x * 0.5, -0.12), n, 0.002)
+		var from := Vector2(16.0 + i * 23.0, floor_y - 2.0)
+		arena.fx.particle("fleck", from, Vector2((to.x - from.x) / float(n) * 0.6, -0.1), n, 0.0016)
 	await get_tree().create_timer(n / 60.0).timeout
 	await _door_frames([2, 1, 0])
 	inky.walk_min = 6.0
@@ -148,8 +158,9 @@ func _pick_up() -> void:
 	await CombatStory.say("boss_book_freed")
 	_book.visible = false
 	var at := AtlasTexture.new()
-	at.atlas = BOOK_TEX
-	at.region = Rect2(0, 0, 12, 8)
+	at.atlas = BOOK_ITEM
+	at.region = Rect2(0, 0, 10, 8)
+	boss.book_taken = true
 	arena.visuals.raise_item = at
 	arena.visuals.raise_frame = 0
 	await get_tree().create_timer(0.2).timeout
