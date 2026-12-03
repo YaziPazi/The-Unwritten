@@ -29,6 +29,8 @@ func _run() -> void:
 	await t9_spacing()
 	await t10_armour()
 	await t11_lunge()
+	await t12_pages()
+	await t13_overdue()
 	if room:
 		room.queue_free()
 	print("COMBAT TESTS DONE: %d checks, %d failed" % [checks, failures])
@@ -347,3 +349,151 @@ func t11_lunge() -> void:
 		step(10)
 		ok(contact_a == 6, "11: Lunge from %d px -> contact on active frame %d" % [dist, contact_a])
 		ok(is_equal_approx(d.feet.x, x0) and d.lunge_stopped, "11: Lunge from %d px stops on contact" % dist)
+
+
+# --- first-region additions (miniboss.md): projectiles and the Overdue -------------------------------
+
+## A page fired at Inky from the right at `height` above the floor (centre), 90 px/s.
+func _page(x: float, height: float) -> CombatShot:
+	var shot := CombatShot.new()
+	shot.setup("page", Vector2(x, CombatProtoRoom.FLOOR_Y - height), Vector2(-1.5, 0), Vector2(7, 5),
+			{"damage": 1, "guard": 15, "kind": "page"}, DogEar.PAGE_TEX, 5, 2)
+	shot.cfg = {"speed_mult": 1.5, "damage": 12, "poise": 2}
+	room.arena.add_shot(shot)
+	return shot
+
+
+func _k_before_shot(shot: CombatShot, before: int) -> void:
+	await step_until(func(): return not shot.ring_list(c).is_empty() and int(shot.ring_list(c)[0]["left"]) <= before)
+	press(&"block")
+	hold(&"block", true)
+
+
+func t12_pages() -> void:
+	# ring: it travels with the page and closes as it arrives
+	var d := await fresh("nib", 3, 60.0, 120.0)
+	d.idle_left = 99999
+	var shot := _page(150.0, 11.0)
+	await step_until(func(): return not shot.ring_list(c).is_empty())
+	var r0: Dictionary = shot.ring_list(c)[0]
+	ok(int(r0["left"]) >= 24 and r0["pos"] == shot.pos, "12: a page carries its own ring for at least 24 f (%d f left when it shows)" % int(r0["left"]))
+	# Nib: a deflect cuts it (+20 ink)
+	await _k_before_shot(shot, 3)
+	c.ink = 50.0
+	c.ink_since_spend = 0  # no regen in the next frames, so the refund is the only change
+	await step_until(func(): return not shot.alive or last("deflected").size() > 0, 60)
+	ok(last("deflected").size() > 0 and not shot.alive and c.ink == 70.0, "12 nib: a deflected page is cut, ink +20 (ink %.1f)" % c.ink)
+	hold(&"block", false)
+	# crouch under a high page
+	d = await fresh("nib", 3, 60.0, 120.0)
+	d.idle_left = 99999
+	shot = _page(150.0, 21.0)
+	Input.action_press("move_down")
+	c.inky.crouching = true
+	var passed := await step_until(func(): c.inky.crouching = true; return shot.pos.x < 40.0, 200)
+	Input.action_release("move_down")
+	ok(passed and c.drops == 5 and last("hurt").is_empty(), "12: a high page (18-24 px up) passes over a crouching Inky")
+	# standing, undefended: it hits
+	d = await fresh("nib", 3, 60.0, 120.0)
+	d.idle_left = 99999
+	shot = _page(150.0, 21.0)
+	await step_until(func(): return not shot.alive or shot.pos.x < 40.0, 200)
+	ok(c.drops == 4, "12: the same page hits him standing (1 drop)")
+	# Hardcover: a deflect sends it back at x1.5 and it hurts the enemy it reaches
+	d = await fresh("hardcover", 3, 60.0, 120.0)
+	d.idle_left = 99999
+	shot = _page(150.0, 11.0)
+	await _k_before_shot(shot, 3)
+	await step_until(func(): return shot.reflected, 60)
+	ok(shot.reflected and is_equal_approx(shot.vel.x, 2.25), "12 hardcover: a deflected page flies back at x1.5")
+	hold(&"block", false)
+	var hp0 := d.hp
+	await step_until(func(): return not shot.alive, 200)
+	ok(d.hp == hp0 - 12, "12 hardcover: the reflected page hits the Dog-Ear for 12")
+	# a floor wave: jumped
+	d = await fresh("nib", 3, 60.0, 120.0)
+	d.idle_left = 99999
+	var wave := CombatShot.new()
+	wave.setup("wave", Vector2(150.0, CombatProtoRoom.FLOOR_Y - 5.0), Vector2(-140.0 / 60.0, 0), Vector2(16, 10),
+			{"damage": 1, "guard": 40, "kind": "wave", "double": true}, Overdue.WAVE_TEX, 6, 2)
+	wave.ring_window = 24.0
+	room.arena.add_shot(wave)
+	await step_until(func(): return not wave.ring_list(c).is_empty() and int(wave.ring_list(c)[0]["left"]) <= 8)
+	Input.action_press("jump")
+	c.use_real_input = false
+	await step(2)
+	await step_until(func(): return wave.pos.x < 40.0, 120)
+	Input.action_release("jump")
+	ok(c.drops == 5, "12: a Shard Pulse wave is jumped (pressed 8 f before it arrives)")
+
+
+func _overdue(item: String, inky_x: float) -> Overdue:
+	var d := await fresh(item, 3, inky_x, 150.0)
+	room.arena.remove_enemies()
+	var o := Overdue.new()
+	o.setup(room.arena, 150.0)
+	room.arena.add_enemy(o)
+	o.wake(true)
+	await step_until(func(): return o.state == Overdue.St.IDLE, 120)
+	return o
+
+
+func t13_overdue() -> void:
+	var D: Dictionary = CombatTuning.section("overdue")
+	# Swipe: single ring 30 f, contact on its close; a deflect recoils it and opens it
+	var o := await _overdue("nib", 150.0 - 40.0 - 20.0)
+	o.forced_next = "swipe"
+	o.idle_left = 1
+	await step_until(func(): return o.state == Overdue.St.SWIPE)
+	ok(o.ring_list().size() == 1 and not o.ring_list()[0]["double"] and int(o.ring_list()[0]["left"]) >= 29, "13: Page Swipe shows a single ring for 30 f")
+	ok(o.armoured(), "13: it is armoured from the ring's first frame")
+	var hp0 := o.hp
+	await step(4)
+	press(&"attack")
+	await step(10)
+	ok(o.hp == hp0 - 3 and o.state == Overdue.St.SWIPE, "13: J during the ring does guarded damage (10 x 0.25 -> 3) and doesn't interrupt")
+	await step_until(func(): return int(o.ring_list()[0]["left"]) <= 3 if not o.ring_list().is_empty() else true)
+	press(&"block")
+	hold(&"block", true)
+	await step_until(func(): return o.state == Overdue.St.RECOIL, 30)
+	ok(o.state == Overdue.St.RECOIL and c.opening_left > 0, "13: a deflected Swipe -> RECOIL and Inky's opening")
+	hold(&"block", false)
+	hp0 = o.hp
+	press(&"counter")
+	await step_until(func(): return o.hp < hp0, 40)
+	ok(hp0 - o.hp == 30, "13: the riposte lands in full on an open Overdue (30)")
+	# Slam: double ring 40 f; stepping back gets out; then it is stuck 50 f with no armour and takes full damage
+	o = await _overdue("nib", 150.0 - 40.0 - 30.0)
+	o.forced_next = "slam"
+	o.idle_left = 1
+	await step_until(func(): return o.state == Overdue.St.SLAM)
+	ok(o.ring_list()[0]["double"] and int(o.ring_list()[0]["left"]) >= 39, "13: Spine Slam shows a double ring for 40 f")
+	Input.action_press("move_left")
+	await step_until(func(): return o.ring_list().is_empty(), 60)
+	Input.action_release("move_left")
+	await step(6)
+	ok(c.drops == 5 and last("hurt").is_empty() and last("blocked").is_empty(), "13: walking back from the ring's start gets out of the Slam")
+	ok(o.is_open() and not o.armoured(), "13: after the Slam it is stuck: open, no armour")
+	# phase 2 at half HP: armoured change, then the Pulse is every 3rd pick
+	o = await _overdue("nib", 60.0)
+	o.hp = int(D["phase2_at"]) + 2
+	o.take_hit({"damage": 50, "poise": 1, "weight": "riposte", "dir": 1, "push_px": 0, "move": "riposte", "bonus": false})
+	ok(o.phase == 2 and o.state == Overdue.St.PHASE and o.hp == int(D["phase2_at"]), "13: phase 2 starts at half HP")
+	var r := o.take_hit({"damage": 50, "poise": 1, "weight": "riposte", "dir": 1, "push_px": 0, "move": "riposte", "bonus": false})
+	ok(r == "armour" and o.hp == int(D["phase2_at"]), "13: no damage during the phase change")
+	var kinds := []
+	o.ring_started.connect(func(k, _f): if k != "swipe2": kinds.append(k))
+	c.harmless = true
+	await step_until(func(): return kinds.size() >= 6, 60 * 40)
+	ok(kinds.size() >= 6 and kinds[2] == "pulse" and kinds[5] == "pulse", "13: in phase 2 every 3rd attack is the Shard Pulse %s" % str(kinds))
+	var same3 := false
+	for i in range(2, kinds.size()):
+		if kinds[i] == kinds[i - 1] and kinds[i] == kinds[i - 2]:
+			same3 = true
+	ok(not same3, "13: never the same attack 3 times in a row")
+	# defeat
+	o.hp = 5
+	o.state = Overdue.St.RECOIL
+	o.stun_left = 30
+	r = o.take_hit({"damage": 30, "poise": 1, "weight": "riposte", "dir": 1, "push_px": 0, "move": "riposte", "bonus": false})
+	ok(r == "freed" and o.is_freed() and o.freeze == int(D["defeat_hitstop_f"]), "13: at 0 HP it is defeated with a 20 f hitstop")

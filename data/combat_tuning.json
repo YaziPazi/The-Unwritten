@@ -339,7 +339,9 @@
    }
   },
   "damp": {
-   "poise": 6
+   "hp": 60,
+   "poise": 6,
+   "_doc": "Damp Dog-Ear (miniboss.md 11): heavier. Used for the second of the pair in F2 and the one beside the Spitter in R1 so those rooms are more than four thrusts long."
   }
  },
  "overdue": {
