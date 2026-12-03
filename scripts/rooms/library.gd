@@ -97,7 +97,19 @@ func _region_door() -> void:
 	if not Story.has_flag("region1_door_open"):
 		return  # no door there yet
 	Story.set_flag("r1_entered")
-	SceneManager.goto("region1_f1", "from_west")
+	SceneManager.goto(first_region_room(), "from_west")
+
+
+## The forest edge: the combat build's room when it is in the build (its first entry in
+## data/region1_rooms.json), else the flow's own stand-in room.
+static func first_region_room() -> String:
+	if FileAccess.file_exists("res://data/region1_rooms.json"):
+		var cfg = JSON.parse_string(FileAccess.get_file_as_string("res://data/region1_rooms.json"))
+		if cfg is Dictionary:
+			for k in cfg:
+				if not str(k).begins_with("_") and SceneManager.ROOMS.has(k):
+					return k
+	return "region1_f1"
 
 
 func _desk() -> void:
