@@ -34,6 +34,7 @@ func _ready() -> void:
 	player.place(feet)
 	_update_camera()
 	Ambience.play(ambience, ambience_db)
+	Music.enter_room(self)  # the room's track (scripts/music.gd); a shared track keeps playing
 	_arrived.call_deferred()
 
 

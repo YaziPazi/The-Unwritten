@@ -56,8 +56,16 @@ func _run() -> void:
 	Engine.time_scale = 12.0
 	var shots := {}
 	var captions := {}
+	var music := get_node_or_null("/root/Music")
+	var m0: Dictionary = music.played.duplicate() if music else {}
+	var cue03_after_cut := [-1]
+	var roof_during_film := [false]
 	while not ended[0] and film.t < 80.0:
 		shots[film.shot] = true
+		if music:
+			roof_during_film[0] = roof_during_film[0] or music.is_playing("moon_roof")
+			if cue03_after_cut[0] < 0 and cues.any(func(c): return c[1] == "CUE-03 cut"):
+				cue03_after_cut[0] = music.count_playing("film_cue03")
 		if film._caption.visible:
 			captions[film._caption.text] = true
 		await get_tree().process_frame
@@ -66,6 +74,13 @@ func _run() -> void:
 	ok(shots.size() == 10, "film: all 10 shots of the cut were on screen (%s)" % str(shots.keys()))
 	ok(captions.size() == 7, "film: all 7 captions were shown (%d)" % captions.size())
 	ok(cues.size() == 5, "film: 5 silent music markers fired %s" % str(cues.map(func(c): return c[1])))
+	if music:
+		for id in ["film_cue02", "film_cue03", "film_cue04"]:
+			ok(int(music.played.get(id, 0)) - int(m0.get(id, 0)) == 1, "music: %s played once on its marker" % id)
+		ok(cue03_after_cut[0] == 0, "music: the melody is stopped on the blink (CUE-03 cut)")
+		ok(not roof_during_film[0], "music: no Moon Roof track while the film plays")
+		ok(music.current == "moon_roof" and music.count_playing("moon_roof") == 1, "music: the Moon Roof track starts when the film hands over")
+		ok(music.gain("moon_roof") < 0.9, "music: ...fading in (gain %.2f right after the hand-over)" % music.gain("moon_roof"))
 	var room := get_tree().current_scene
 	ok(room != null and room.get("room_id") == "moon_roof", "film: ends inside the Moon Roof (current scene)")
 	ok(not room.film_mode and not room.input_blocked(), "roof: the player has control in the same frame")
@@ -94,6 +109,12 @@ func _run() -> void:
 	ok(room != null and room.get("room_id") == "moon_roof" and not room.film_mode, "skip: holding F 1 s lands in the Moon Roof")
 	if story:
 		ok(story.has_flag("film_skipped"), "skip: film_skipped set")
+	if music:
+		ok(music.current == "moon_roof" and music.count_playing("moon_roof") == 1, "music: after a skip, one Moon Roof track")
+		var film_left := 0
+		for id in ["film_cue02", "film_cue03", "film_cue04"]:
+			film_left += music.count_playing(id)
+		ok(film_left == 0, "music: a skip fades the film cues out")
 	ok(await until(func(): return Talk.active, 3.0), "skip: the task line is shown once as a box")
 	print("OPENING FILM TESTS DONE: %d checks, %d failed" % [checks, failures])
 	room.queue_free()

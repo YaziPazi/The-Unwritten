@@ -61,6 +61,8 @@ func _after_build() -> void:
 		boss.phase_changed.connect(_on_phase2)
 		boss.low_hp.connect(func(): CombatStory.bark(arena, "OV-low", boss, 62.0))
 		boss.defeated.connect(_on_defeated)
+		boss.phase_changed.connect(Music.penance_phase2)  # (Music) phase 2 crossfade
+		boss.defeated.connect(Music.penance_defeated)  # (Music) the fight music fades out
 
 
 func _place_book() -> void:
@@ -99,9 +101,11 @@ func _intro() -> void:
 		_door_seal.region_rect = Rect2(72, 0, 24, 44)
 		boss.wake(true)
 		bar.ink_in()
+		Music.penance_start()  # (Music) a retry has no name card: phase 1 straight away
 		Ambience.sfx("res://audio/sfx/combat/overdue_assemble.ogg", -2.0, 1.0, 1.0, 1.6)  # SFX map: the retry starts 1.6 s in
 		return
 	CombatStory.set_flag("boss1_seen")
+	Music.penance_intro()  # (Music) the ruin fades out before the name card
 	busy = true
 	arena.locked = true
 	overlay.bars(true)
@@ -112,6 +116,7 @@ func _intro() -> void:
 	await get_tree().create_timer(0.7).timeout
 	CombatStory.bark(arena, "OV-B1", boss, 62.0)
 	await get_tree().create_timer(0.9).timeout
+	Music.penance_start()  # (Music) phase 1 opens on the name card
 	await overlay.card("PENANCE", 1.5, 178.0)
 	overlay.bars(false)
 	arena.locked = false
@@ -206,7 +211,7 @@ func _pick_up() -> void:
 	arena.visuals.raise_frame = 1
 	CombatStory.bark(arena, "OV-B4", inky, 44.0)
 	await get_tree().create_timer(1.4).timeout
-	Ambience.sfx("res://audio/sfx/combat/book_recovered_sting.ogg", -3.0)
+	Music.one_shot("book_recovered")  # (Music) the score's sting; the SFX sting is not played too (one, not both)
 	await overlay.card(CombatStory.card_title("book_recovered", "BOOK RECOVERED"), 2.0, 60.0)
 	arena.visuals.raise_frame = -1
 	arena.visuals.raise_item = null
