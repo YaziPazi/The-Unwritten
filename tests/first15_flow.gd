@@ -350,6 +350,14 @@ func _forest_and_ruin() -> void:
 
 func _boss_and_home() -> void:
 	await until(free_to_move, 3.0)
+	# The hall's ledges are 36 px above the floor: a held jump (80 px) must land on one.
+	await place(28)
+	await hold("jump", 0.5)
+	ok(await until(func(): return scene().inky.on_floor() and feet().y == 104.0, 2.0),
+			"hall: a held jump lands on the west ledge (top y 104) %s" % feet())
+	await hold("move_right", 0.4)
+	ok(await until(func(): return feet().y == 140.0, 2.0), "hall: walking off the ledge drops back to the floor")
+	await place(24)
 	await hold("move_right", 1.2)
 	ok(await until(func(): return scene().cutscene, 3.0), "hall: passing x 70 starts the Overdue's intro")
 	await secs(2.2)

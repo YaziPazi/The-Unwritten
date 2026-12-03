@@ -149,9 +149,9 @@
  "moon": {
   "centre": [
    150,
-   17
+   14
   ],
-  "radius": 12,
+  "radius": 10,
   "note": "straight above the sliver"
  },
  "light": "cool moonlight; the sliver adds a cold pool at the room centre"

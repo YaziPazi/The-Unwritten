@@ -154,14 +154,14 @@ func ring_list() -> Array:
 			var S: Dictionary = D["swipe"]
 			var r1 := int(S["ring_f"])
 			if state_f <= r1:
-				return [{"pos": ring_point(), "t": float(state_f - 1) / r1, "double": false}]
+				return [{"pos": ring_point(), "t": float(state_f - 1) / r1, "double": false, "left": r1 - state_f + 1}]
 			var s2 := _swipe2_start()
 			if phase == 2 and state_f >= s2 and state_f < s2 + int(S["ring2_f"]):
-				return [{"pos": ring_point(), "t": float(state_f - s2) / float(S["ring2_f"]), "double": false}]
+				return [{"pos": ring_point(), "t": float(state_f - s2) / float(S["ring2_f"]), "double": false, "left": s2 + int(S["ring2_f"]) - state_f}]
 		St.SLAM:
 			var r := int(D["slam"]["ring_f"])
 			if state_f <= r:
-				return [{"pos": ring_point(), "t": float(state_f - 1) / r, "double": true}]
+				return [{"pos": ring_point(), "t": float(state_f - 1) / r, "double": true, "left": r - state_f + 1, "kind": "slam"}]
 		St.SPIT:
 			var r := int(D["spit"]["ring_f"])
 			if state_f <= r:
@@ -578,7 +578,7 @@ func _sync() -> void:
 	var right := facing > 0
 	_sprite.flip_h = right  # the art faces left
 	_sprite.show_frame(_sheet, rect)
-	_sprite.set_light(Room.CHARACTER_TINT, 1.0, false)
+	_sprite.set_light(room.tint if room != null else Room.CHARACTER_TINT, 1.0, room != null and room.rim_top)
 	# 1 px shake while the outer books fall (phase change)
 	_sprite.position.x = (3 if (state == St.PHASE and (_anim_t / 2) % 2 == 0) else 0)
 	var reduce: bool = room != null and room.reduce_flashes

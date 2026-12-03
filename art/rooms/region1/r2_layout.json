@@ -17,7 +17,6 @@
   "east": null
  },
  "composite": "r2_native_284x160.png",
- "composite_lamp_lit": "r2_native_284x160_lit.png",
  "layers_back_to_front": [
   {
    "file": "layers/r2/00_sky.png",
@@ -26,12 +25,10 @@
   },
   {
    "file": "layers/r2/01_back.png",
-   "lit": "layers/r2/01_back_lit.png",
    "parallax": 1.0
   },
   {
    "file": "layers/r2/02_main.png",
-   "lit": "layers/r2/02_main_lit.png",
    "parallax": 1.0
   },
   "reading lamp sprite",
@@ -131,7 +128,7 @@
    214,
    111
   ],
-  "note": "when lit, swap 01_back/02_main for their _lit versions (warm pool baked, about 58x46 around 218,118), or keep the unlit layers and use the engine's lamp glow"
+  "note": "when lit, switch the sprite to frame 1 and use the engine lamp glow at flame_at; there is no baked lit variant (dropped after the critique)"
  },
  "moon": {
   "centre": [

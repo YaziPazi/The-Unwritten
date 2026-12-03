@@ -115,9 +115,9 @@
  "moon": {
   "centre": [
    148,
-   20
+   14
   ],
-  "radius": 13,
+  "radius": 10,
   "note": "in 00_sky; high in a canopy gap"
  },
  "light": "cool moonlight from above (shaft x 127-173 on the floor); no warm light in this room",

@@ -129,9 +129,9 @@
  "moon": {
   "centre": [
    68,
-   20
+   14
   ],
-  "radius": 12
+  "radius": 10
  },
  "light": "cool moonlight from the west (upper left); no warm light"
 }

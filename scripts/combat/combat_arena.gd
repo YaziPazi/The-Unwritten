@@ -37,6 +37,8 @@ var show_boxes := false
 var reduce_flashes := false
 var screen_shake := true
 var world_tick := 0
+var tint := Room.CHARACTER_TINT  # the room's light on fighters and items (cool in moonlit rooms)
+var rim_top := false
 var token_owner: Node = null  # only one enemy may be in its ring at a time (design miniboss 11, F2)
 var use_token := false
 
@@ -539,7 +541,7 @@ func _tick_shield_sprite() -> void:
 	_shield_sprite.texture = t
 	_shield_sprite.visible = true
 	_shield_sprite.position = (hc.shield_pos - Vector2(floor(t.get_width() / 2.0), 6)).round() * S
-	_shield_sprite.set_light(Room.CHARACTER_TINT, 1.0, false)
+	_shield_sprite.set_light(tint, 1.0, false)
 	# flecks going out, ink drops coming back (V11 / V12)
 	if hc.shield_spin_f % 6 == 0:
 		if hc.shield == ItemHardcover.Shield.OUT:

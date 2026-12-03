@@ -75,6 +75,8 @@ func finish() -> void:
 		add_lamp(Vector2(lamp_data["place_at"][0], lamp_data["place_at"][1]), "lamp_r1_lit", true)
 		layout["spawns"]["lamp"] = layout["spawns"].get("lamp_respawn", [lamp_data["feet"][0] - 14, floor_y])
 	add_inky(floor_y, layout["walk_x"])
+	for pl in layout.get("platforms", []):  # one-way ledges: the top edge is the standing line
+		inky.platforms.append(Rect2(pl["x"][0], pl["top_y"], pl["x"][1] - pl["x"][0], 4))
 	inky.walk_min = maxf(inky.walk_min, 2.0)
 	inky.walk_max = minf(inky.walk_max, width - 2.0)
 	_fx = Node2D.new()

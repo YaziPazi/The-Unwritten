@@ -14,6 +14,7 @@ const DARK := Color8(0x0c, 0x0a, 0x14)
 const GOLD := Color8(0xff, 0xe9, 0xa6)
 
 var room: Node
+var origin := Vector2(6, 6)  # UI px; region rooms move it below the objective line
 var _c: Node2D
 
 
@@ -35,10 +36,10 @@ func _draw_hud() -> void:
 	var comp: CombatComponent = room.comp
 	var max_d := int(comp.T["drops"])
 	for i in max_d:
-		_c.draw_texture(DROP_FULL if i < comp.drops else DROP_EMPTY, Vector2(6 + i * 9, 6))
+		_c.draw_texture(DROP_FULL if i < comp.drops else DROP_EMPTY, origin + Vector2(i * 9, 0))
 	# ink meter: 52 x 4 inside a 1 px frame
-	var x := 6.0
-	var y := 18.0
+	var x := origin.x
+	var y := origin.y + 12.0
 	_c.draw_rect(Rect2(x - 1, y - 1, 54, 6), FRAME)
 	_c.draw_rect(Rect2(x, y, 52, 4), DARK)
 	var w := floorf(52.0 * comp.ink_frac())
@@ -49,11 +50,12 @@ func _draw_hud() -> void:
 		_c.draw_rect(Rect2(x - 1, y - 1, 54, 6), GOLD, false)
 	if comp.item is ItemHardcover:
 		var hc: ItemHardcover = comp.item
-		_c.draw_texture(COVER, Vector2(64, 13))
+		var cp := origin + Vector2(58, 7)
+		_c.draw_texture(COVER, cp)
 		var total := roundi(float(hc.cfg["cooldown_s"]) * 60.0)
 		var steps := ceili(8.0 * float(hc.cooldown) / float(total)) if hc.cooldown > 0 else 0
 		if hc.shield != ItemHardcover.Shield.HAND and steps == 0:
 			steps = 8
 		# 8-step shutter over the icon (covers from the top)
 		if steps > 0:
-			_c.draw_rect(Rect2(64, 13, 7, steps), Color(0.02, 0.016, 0.035, 0.75))
+			_c.draw_rect(Rect2(cp.x, cp.y, 7, steps), Color(0.02, 0.016, 0.035, 0.75))
