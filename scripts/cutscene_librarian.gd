@@ -68,6 +68,16 @@ func play(seq: String, loop := false, then := "") -> void:
 	_show()
 
 
+## Holds one frame of a sequence (no playback).
+func hold(seq: String, index: int) -> void:
+	if not _seqs.has(seq):
+		return
+	sequence = seq
+	frame = clampi(index, 0, _seqs[seq]["frames"].size() - 1)
+	_playing = false
+	_show()
+
+
 func length(seq: String) -> float:
 	var total := 0.0
 	for ms in _seqs.get(seq, {}).get("ms", []):

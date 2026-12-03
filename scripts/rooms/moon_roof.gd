@@ -15,9 +15,9 @@ const SHEET := preload("res://art/characters/inky/hkm/inky_hkm_sheet.png")
 ## [file, parallax]: 0 = moves with the roof, 1 = fixed to the screen. The view pans 71 px at most.
 const LAYERS := [["01_sky", 0.25], ["02_moon", 0.2], ["03_far_spires_clouds", 0.15], ["04_mid_rooftops", 0.08],
 		["05_roof", 0.0]]
-## The v4 moon as painted, moved 106 px left in this room so it hangs high over the dead spires and never sits
-## behind the Librarian (Yazzy: the moon is small, high and far, never looming behind anyone).
-const MOON_SHIFT := -106.0
+## The v4 moon as painted, moved 92 px right in this room so it hangs high over the observatory end of the roof and is
+## never behind the Librarian: out of frame during the film's roof shots, found as Inky walks after the page (Yazzy: the moon is small, high and far, never looming behind anyone).
+const MOON_SHIFT := 92.0
 const MOON_TINT := Color(0.80, 0.86, 1.0)
 const MOON_RIM := Color(0.714, 0.863, 0.965, 0.6)  # b6dcf6, Inky's own glint colour
 const BAR_ROWS := 24  # the film's letterbox bars, native rows
@@ -41,6 +41,7 @@ var _pane: Sprite2D
 var _glow: LampGlow
 var _t := 0.0
 var _lock := false  # a scripted beat is running (the skylight event, the drop)
+var _settle := 0  # native rows the picture still sits above the game framing (after the film)
 var _ledge_seen := false
 var _task_given := false
 var _short_jumps := 0
@@ -79,6 +80,12 @@ func _build() -> void:
 	_pane.position = Vector2(8, 92) * S
 	_pane.visible = false
 	add_child(_pane)
+	var well := Sprite2D.new()  # the inkwell and the goose scrap on the rail, where the Librarian dips the pen
+	well.texture = load(DIR + "inkwell_and_scrap.png")
+	well.centered = false
+	well.scale = Vector2(S, S)
+	well.position = Vector2(34, 118) * S
+	add_child(well)
 	librarian = CutsceneLibrarian.new()
 	add_child(librarian)
 	librarian.setup(layout["librarian"]["canvas_left_x"])
@@ -225,6 +232,10 @@ func _update_camera() -> void:
 		position = Vector2(-film_crop.x, BAR_ROWS - film_crop.y) * S
 	else:
 		super._update_camera()
+		position.y -= _settle * S  # the film's framing easing down to the game's as the bars open
+	_moon.visible = not film_mode  # the film's roof shots keep the moon out of frame
+	for c in _chips:
+		(c[0] as Node2D).visible = not film_mode
 	var cam_native := cam.x / S
 	for l in _layers:
 		(l[0] as Node2D).position.x = floorf(cam_native * float(l[1])) * S
@@ -310,13 +321,21 @@ func _start_ambience() -> void:
 
 ## The film hands the room over: same frame, same picture. Input is on from here.
 func begin_play(skipped: bool) -> void:
+	_settle = int(film_crop.y) - BAR_ROWS
 	film_mode = false
+	_settle_down()
 	inky.release_pose()
 	librarian.play("idle", true)
 	_start_ambience()
 	_hint_move.arm()
 	if skipped:
 		_after_spawn.call_deferred()
+
+
+func _settle_down() -> void:
+	while _settle > 0:
+		await get_tree().create_timer(0.05).timeout
+		_settle -= 1
 
 
 func _after_spawn() -> void:
@@ -488,7 +507,6 @@ func _give_task() -> void:
 ## The skylight event (hard input lock, about 1.6 s): the Librarian lifts the pane, warm light comes up.
 func _open_skylight() -> void:
 	_lock = true
-	librarian.play("sky", false, "idle")
 	await get_tree().create_timer(0.3).timeout
 	sfx("skylight_open")
 	_pane.visible = true

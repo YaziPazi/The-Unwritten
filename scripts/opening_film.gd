@@ -1,14 +1,19 @@
 extends Node2D
-## The opening film (script v3, 11 shots, 0:00-1:06): the Librarian draws Inky to life on the Moon Roof.
-## A non-interactive animated short: letterbox bars, cuts, stepped camera moves (1 native px = 3 screen px
-## per step), painted plates, whole-pose character animation, timed captions in the bottom bar. The only
-## input is hold F / Enter for 1 s to skip.
+## The opening film (about 54 s): the Librarian draws Inky to life on the Moon Roof.
+## A non-interactive animated short after script v3, re-cut (producer, Dec 3) around the Librarian motions that
+## exist as real whole-pose frames: black; the dead world below and a tilt up the Library's flank; the roof
+## edge and the high moon (the goose is thrown away); the pen found in their antlers; one touch and the ink
+## running on by itself; the eye dab; the blink, silence, the drop and the catch; hello in the palm; the palm
+## lowered, the page taken by the gust. Cut from v3: the pat-down / shake / fumble, Insert A (inkwell),
+## Insert C (face), the spectacles push, the page drawn out and the flinch (no frames exist for them).
+## Letterbox bars, cuts, stepped camera moves (1 native px = 3 screen px per step), painted plates, timed
+## captions in the bottom bar. The only input is hold F / Enter for 1 s to skip.
 ## It is driven by one AnimationPlayer timeline ("film"): a method track fires the numbered events of
 ## `_build_timeline()` (cuts, animation starts, sounds, captions, music-cue markers); everything that moves
 ## continuously (camera, the ink line, Inky riding the palm) is a function of the timeline position.
 ## The roof shots are played in the real Moon Roof room (instanced here in `film_mode`), so the film ends
-## inside the game: at 1:06 the room becomes the tree's current scene in the same frame and this node frees
-## itself, leaving only the bars to slide away over the live game.
+## inside the game: at its end the room becomes the tree's current scene in the same frame and this node
+## frees itself, leaving only the bars to slide away over the live game.
 ## Music: Yazzy writes it. The cues are silent markers: `music_cue(id)` fires at CUE-02 (moon note),
 ## CUE-03 (melody in), CUE-03-cut (dead stop on the blink) and CUE-04 (soft pad in / out).
 
@@ -27,7 +32,6 @@ const SHEET: Texture2D = preload("res://art/characters/inky/hkm/inky_hkm_sheet.p
 const S := 3
 const PIC := Rect2(0, 72, 640, 336)  # the picture between the bars: 213x112 native at 3x
 const BAR := 72
-const LENGTH := 66.0
 const SKIP_HOLD := 1.0
 const TYPE_CPS := 40.0
 const IVORY := Color("f3e7c9")
@@ -50,6 +54,9 @@ var t := 0.0  # timeline position, seconds
 var shot := 0
 var cues: Array = []  # [time, id] of the music markers fired so far (for tests and the composer)
 var done := false
+var length := 0.0  # set by the timeline (about 54 s)
+var _line_t0 := 0.0
+var _fill_t0 := 0.0
 
 var _player := AnimationPlayer.new()
 var _events: Array = []
@@ -90,6 +97,7 @@ var _twig := Sprite2D.new()
 var _pen := Node2D.new()
 var _page := Sprite2D.new()
 var _ball := Node2D.new()
+var _page_from := Vector2.INF
 var _ride := false  # Inky sits in the palm and follows it
 var _ride_anim := "idle"
 var _tremble := false
@@ -240,86 +248,86 @@ func _at(time: float, action: Callable) -> void:
 
 func _build_timeline() -> void:
 	var cap := _captions()
-	# SHOT 1: black, the wind rises out of nothing.
+	# SHOT 1 (0:00): black, the wind rises out of nothing.
 	_at(1.0, func(): _wind_target = -3.0)
-	# SHOT 2: the world below. A slow tilt up from the dead city, through the cloud gap, to the Library.
+	# SHOT 2 (0:02): the world below. A slow tilt up from the dead city, through the cloud gap, to the Library.
 	_at(2.0, func(): _cut(2))
-	# SHOT 3: the roof edge from below, the moon high. The goose is thrown away.
+	# SHOT 3 (0:08): the roof edge from below, the moon high. The goose is thrown away.
 	_at(8.0, func(): _cut(3))
 	_at(8.5, func(): _cue("CUE-02 moon note"))
-	_at(cap["film_goose"]["at"], func(): _say(cap["film_goose"]))
+	_at(9.5, func(): _say(cap["film_goose"]))
 	_at(11.0, func(): _sfx("paper_skitter", -3.0))
 	_at(11.2, func(): _track(_ball, _ball_path, 1.7))
-	# SHOT 4: the Librarian, patting themselves down for the pen.
+	# SHOT 4 (0:13): the Librarian. The pen was in their antlers all along.
 	_at(13.0, func(): _cut(4))
-	_at(13.3, func(): _lib.play("pat", false, "idle"))
-	_at(15.0, func(): _lib.play("shake", false, "idle"))
-	_at(15.05, func(): _track(_twig, _twig_path, 0.5))
-	_at(15.3, func(): _sfx("twig_tick_slate", -2.0))
-	_at(16.2, func(): _track(_pen, _pen_path, 0.62))
-	_at(16.5, func(): _lib.play("trap"))
-	_at(16.6, func(): _sfx("pen_clink", -4.0))
-	_at(18.0, func(): _pen.visible = false; _lib.play("pick"))
-	# SHOT 5: insert A, the inkwell.
-	_at(20.0, func(): _cut(5))
-	_at(21.0, func(): _sfx("inkwell_dip", -2.0); _cue("CUE-03 melody in"); _wind_target = -10.0)
-	# SHOT 6: one touch. The ink runs on by itself.
-	_at(25.0, func(): _cut(6); _wind_target = -8.0)
-	_at(25.5, func(): _lib.play("reach"))
-	_at(26.0, func(): _burst(FLECK, 9, [60, 70, 80, 90], HANG + Vector2(0, -27)); _sfx("pen_scratch_short_01", -6.0))
-	_at(26.5, func(): _outline.visible = true; _sfx("pen_scratch_long", -1.0))
-	for k in 5:
-		_at(27.6 + k * 0.5, func(): _sfx("pen_scratch_short_0%d" % (1 + k % 3), -4.0 - k % 3 * 1.5))
-	_at(30.0, func(): _lib.play("back"))
-	_at(32.0, func(): _ink.visible = true)
+	_at(13.7, func(): _lib.play("pen_find"))
+	_at(13.7 + 1.5, func(): _sfx("pen_clink", -6.0))
+	# SHOT 6 (0:17.4): one touch. The ink runs on by itself.
+	var s6 := 17.4
+	var touch := s6 + 0.3 + 1.08
+	_at(s6, func(): _cut(6); _wind_target = -8.0)
+	_at(s6 + 0.3, func(): _lib.play("reach_touch"))
+	_at(touch, func(): _burst(FLECK, 9, [60, 70, 80, 90], HANG + Vector2(0, -27)); _sfx("pen_scratch_short_01", -6.0); \
+			_cue("CUE-03 melody in"); _line_t0 = t + 0.5)
+	_at(touch + 0.5, func(): _outline.visible = true; _sfx("pen_scratch_long", -1.0))
+	_at(touch + 0.8, func(): _lib.play("draw_back_watch"))
 	for k in 4:
-		_at(33.2 + k * 0.9, func(): _burst(DRIP, 8, [90, 90, 80, 80], HANG + Vector2(-4 + k % 2 * 5, -2), true))
-	# SHOT 7: insert C, the face. They weren't sure that would work.
-	_at(38.0, func(): _cut(7))
-	_at(38.5, func(): _blip(0.62))
+		_at(touch + 1.6 + k * 0.6, func(): _sfx("pen_scratch_short_0%d" % (1 + k % 3), -4.0 - k % 3 * 1.5))
+	_at(touch + 4.2, func(): _ink.visible = true; _fill_t0 = t)
+	for k in 3:
+		_at(touch + 5.4 + k * 0.8, func(): _burst(DRIP, 8, [90, 90, 80, 80], HANG + Vector2(-4 + k % 2 * 5, -2), true))
+	# SHOT 7: close on what they made. No eye yet; the ink still drips.
+	var s7 := touch + 7.2
+	_at(s7, func(): _cut(7))
+	_at(s7 + 0.5, func(): _blip(0.62))
+	_at(s7 + 0.7, func(): _burst(DRIP, 8, [90, 90, 80, 80], HANG + Vector2(1, -2), true))
 	# SHOT 8: the eye. One dab.
-	_at(40.5, func(): _cut(8))
-	_at(41.7, func(): _lib.play("dab"))
-	_at(42.0, func(): _eye_on())
-	_at(44.0, func(): _inky.pose_at(HANG, "idle", 3); _cue("CUE-03 cut"); _wind_target = -60.0; _wind_db = -60.0)
-	# SHOT 9: the catch. Silence, then the wet ink lets go.
-	_at(44.0, func(): _cut(9))
-	_at(44.12, func(): _inky.pose_at(HANG, "idle", 0))
-	_at(44.4, func(): _sfx("blink_tick", -9.0))
-	_at(45.6, func(): _tremble = true)
-	_at(46.45, func(): _lib.play("catch"))
-	_at(46.5, func(): _tremble = false; _track(_inky, _drop_path, 0.3))
-	_at(46.8, func(): _ride = true; _ride_anim = "land"; _sfx("ink_plip", 0.0); _wind_target = -3.0; _wind_db = -14.0)
+	var s8 := s7 + 1.7
+	_at(s8, func(): _cut(8))
+	_at(s8 + 0.3, func(): _lib.play("eye_dab"))
+	_at(s8 + 1.0, func(): _eye_on())
+	# SHOT 9: the blink, dead silence, then the wet ink lets go. The cut hides where the pen went.
+	var s9 := s8 + 2.3
+	_at(s9 - 0.12, func(): _inky.pose_at(HANG, "idle", 3))
+	_at(s9, func(): _cut(9); _inky.pose_at(HANG, "idle", 0); _cue("CUE-03 cut"); _wind_target = -60.0; _wind_db = -60.0)
+	_at(s9 + 0.4, func(): _sfx("blink_tick", -9.0))
+	_at(s9 + 1.3, func(): _tremble = true)
+	_at(s9 + 2.0, func(): _tremble = false; _ride = true; _ride_anim = "meta"; _lib.play("catch"))
+	_at(s9 + 2.0 + 0.56, func(): _sfx("ink_plip", 0.0); _wind_target = -3.0; _wind_db = -14.0)
 	# SHOT 10: hello.
-	_at(47.0, func(): _cut(10); _ride_anim = "crouch"; _tremble = true; _lib.play("lift", false, "hold"))
-	_at(cap["film_wet"]["at"], func(): _say(cap["film_wet"]))
-	_at(49.0, func(): _cue("CUE-04 pad in"))
-	_at(51.2, func(): _lib.play("peer"); _burst(FLECK, 9, [60, 70, 80, 90], _lib.point("eye") + Vector2(-1, 2)))
-	_at(cap["film_legs_q"]["at"], func(): _say(cap["film_legs_q"]))
-	_at(54.8, func(): _lib.play("hold", true))
-	_at(cap["film_inky"]["at"], func(): _say(cap["film_inky"]))
-	_at(56.0, func(): _cue("CUE-04 pad out"))
-	_at(57.6, func(): _tremble = false; _ride_anim = "idle")
-	_at(cap["film_legs"]["at"], func(): _say(cap["film_legs"]))
+	var s10 := s9 + 3.7
+	_at(s10, func(): _cut(10); _tremble = true; _lib.play("lift", false, "hold"))
+	_at(s10 + 1.0, func(): _say(cap["film_wet"]))
+	_at(s10 + 1.8, func(): _cue("CUE-04 pad in"))
+	_at(s10 + 4.6, func(): _say(cap["film_legs_q"]))
+	_at(s10 + 7.6, func(): _say(cap["film_inky"]))
+	_at(s10 + 8.2, func(): _cue("CUE-04 pad out"))
+	_at(s10 + 9.7, func(): _tremble = false; _ride_anim = "idle")
+	_at(s10 + 10.2, func(): _say(cap["film_legs"]))
 	# SHOT 11: the page. The gameplay framing; the film ends on this frame.
-	_at(59.5, func(): _cut(11); _lib.play("lower"))
-	_at(60.4, func(): _ride = false; _inky.release_pose(); _inky.hop(-45.0, 150.0); _sfx("inky_hop", -3.0))
-	_at(60.85, func(): _sfx("ink_plip", -6.0))
-	_at(61.2, func(): _inky.facing = "right")
-	_at(cap["film_need"]["at"], func(): _say(cap["film_need"]); _lib.play("pageout"))
-	_at(62.3, func(): _page.visible = true)
-	_at(62.8, func(): _sfx("wind_gust", -1.0); _lib.play("flinch", false, "idle"); _track(_page, _page_path, 1.5))
-	_at(63.0, func(): _sfx("page_flutter", -2.0))
-	_at(cap["film_grab"]["at"], func(): _say(cap["film_grab"]))
-	_at(65.4, func(): _pan(Vector2(0, 36), Vector2(0, 24), 0.55))
-	_at(LENGTH, func(): _finish(false))
+	var s11 := s10 + 12.2
+	_at(s11, func(): _cut(11); _lib.play("lower"))
+	_at(s11 + 1.0, func(): _ride = false; _inky.release_pose(); _inky.hop(-12.0, 150.0); _sfx("inky_hop", -3.0))
+	_at(s11 + 1.2, func(): _lib.play("withdraw", false, "idle"))
+	_at(s11 + 1.45, func(): _sfx("ink_plip", -6.0))
+	_at(s11 + 1.9, func(): _inky.facing = "right")
+	_at(s11 + 2.2, func(): _say(cap["film_need"], 1.3))
+	_at(s11 + 3.5, func(): _sfx("wind_gust", -1.0); _track(_page, _page_path, 1.4))
+	_at(s11 + 3.7, func(): _sfx("page_flutter", -2.0))
+	_at(s11 + 4.9, func(): _say(cap["film_grab"]))
+	length = s11 + 7.3
+	_at(length, func(): _finish(false))
 	_events.sort_custom(func(a, b): return a[0] < b[0])
 	var anim := Animation.new()
-	anim.length = LENGTH + 1.0
+	anim.length = length + 1.0
 	var track := anim.add_track(Animation.TYPE_METHOD)
 	anim.track_set_path(track, NodePath("."))
+	var last := -1.0
 	for i in _events.size():
-		anim.track_insert_key(track, _events[i][0], {"method": &"_fire", "args": [i]})
+		# Two keys at the same time would replace each other on the track: keep them 1 ms apart.
+		var at: float = maxf(_events[i][0], last + 0.001)
+		last = at
+		anim.track_insert_key(track, at, {"method": &"_fire", "args": [i]})
 	var lib := AnimationLibrary.new()
 	lib.add_animation(&"film", anim)
 	_player.add_animation_library(&"", lib)
@@ -357,27 +365,25 @@ func _cut(n: int) -> void:
 	_low.visible = n == 3
 	_ball.visible = false
 	_insert.visible = false
-	_room.visible = n in [4, 6, 8, 9, 10, 11]
+	_room.visible = n >= 4
 	_crop_t1 = 0.0
 	match n:
 		4:
-			_room.film_crop = Vector2(10, 22)
+			_room.film_crop = Vector2(8, 18)
 			_lib.play("idle", true)
-		5:
-			_show_insert("insert_a", [700, 300, 500, 900, 700, 1900])
 		6:
-			_pan(Vector2(16, 30), Vector2(0, 30), 1.3)
+			_pan(Vector2(14, 30), Vector2(0, 30), 1.2)
 			_inky.visible = false
 		7:
-			_show_insert("insert_c", [500, 300, 500, 1200])
+			_room.film_crop = Vector2(0, 48)
 		8:
-			_room.film_crop = Vector2(0, 44)
+			_room.film_crop = Vector2(0, 42)
 			_outline.visible = false
 			_ink.visible = true
 		9:
 			_room.film_crop = Vector2(0, 46)
 		10:
-			_room.film_crop = Vector2(14, 22)
+			_room.film_crop = Vector2(10, 32)
 		11:
 			_room.film_crop = Vector2(0, 36)
 	_room._update_camera()
@@ -393,7 +399,7 @@ func _show_insert(name: String, ms: Array) -> void:
 			_insert_frames.append([load(p), ms[i]])
 	if _insert_frames.is_empty():
 		_room.visible = true
-		_room.film_crop = Vector2(0, 40) if name == "insert_a" else Vector2(24, 26)
+		_room.film_crop = Vector2(0, 46) if name == "insert_a" else Vector2(26, 24)
 		return
 	_insert_t0 = t
 	_insert.texture = _insert_frames[0][0]
@@ -420,33 +426,11 @@ func _ball_path(u: float) -> Vector2:  # the crumpled goose: up over the rail, a
 	return Vector2(118.0 + 34.0 * k, 96.0 - 62.0 * sin(k * PI * 0.92) + maxf(k - 0.6, 0.0) * 190.0)
 
 
-func _twig_path(u: float) -> Vector2:
-	var k := clampf(u / 0.3, 0.0, 1.0)
-	_twig.region_rect = Rect2(int(u / 0.07) % 4 * 8, 0, 8, 8) if k < 1.0 else Rect2(0, 0, 8, 8)
-	var bounce := -3.0 * sin(clampf((u - 0.3) / 0.14, 0.0, 1.0) * PI)
-	return Vector2(66.0 - 6.0 * k, 52.0 + 73.0 * k * k + bounce)
-
-
-func _pen_path(u: float) -> Vector2:  # out of the antlers, off the rail, and trapped
-	if u < 0.4:
-		var k := u / 0.4
-		return Vector2(70.0 - 10.0 * k, 50.0 + 75.0 * k * k)
-	var k2 := clampf((u - 0.4) / 0.22, 0.0, 1.0)
-	return Vector2(60.0 - 10.0 * k2, 125.0 - 9.0 * sin(k2 * PI))
-
-
-func _drop_path(u: float) -> Vector2:
-	var palm := _lib.point("palm")
-	var land_y := (palm.y - 6.0) if palm != Vector2.INF else 126.0
-	var y := minf(HANG.y + 450.0 * u * u, land_y)
-	_inky.pose_at(Vector2(HANG.x, y), "jump_fall", int(u / 0.1) % 2)
-	return Vector2.INF  # pose_at placed him
-
-
 func _page_path(u: float) -> Vector2:  # torn out of their fingers: three arcs to the right, out of frame
 	var k := u / 1.5
-	var from := _lib.position / S + Vector2(46, 104)
-	return from + Vector2(250.0 * k * k + 30.0 * k, -26.0 * k - 9.0 * absf(sin(k * PI * 3.0)))
+	if _page_from == Vector2.INF:
+		_page_from = _lib.position / S + Vector2(96, 66)  # out of the moss behind their shoulder
+	return _page_from + Vector2(250.0 * k * k + 24.0 * k, -22.0 * sin(k * PI * 0.7) - 8.0 * absf(sin(k * PI * 3.0)))
 
 
 func _eye_on() -> void:
@@ -523,16 +507,17 @@ func _process(delta: float) -> void:
 
 
 func _update_ink() -> void:
-	if shot != 6 and shot != 8:
+	if shot < 6 or shot > 8:
 		return
 	_room.light_sprite(_ink, HANG)
 	_ink.position = (HANG - Vector2(12, 31)) * S
 	_outline.position = _ink.position
 	# The line: spike, head, body, legs, in four strokes with a breath between (26.5 - 30.0).
-	var strokes := [[26.5, 27.3, 0, 8], [27.6, 28.5, 8, 18], [28.7, 29.3, 18, 25], [29.5, 30.0, 25, 32]]
+	var l := _line_t0
+	var strokes := [[l, l + 0.8, 0, 8], [l + 1.1, l + 2.0, 8, 18], [l + 2.2, l + 2.8, 18, 25], [l + 3.0, l + 3.5, 25, 32]]
 	var rows := 0.0
 	for s in strokes:
-		if t >= s[0]:
+		if l > 0.0 and t >= s[0]:
 			rows = lerpf(s[2], s[3], clampf((t - s[0]) / (s[1] - s[0]), 0.0, 1.0))
 	var n := 0
 	for p in _outline_px:
@@ -542,9 +527,7 @@ func _update_ink() -> void:
 		_outline_n = n
 		_outline.queue_redraw()
 	# The fill floods down from the top: the ink-in sheet, 22 steps of 110 ms, then the eye held back.
-	var f := clampi(int((t - 32.0) / 0.11), 0, 22)
-	if shot == 8:
-		f = 22
+	var f := clampi(int((t - _fill_t0) / 0.11), 0, 22) if _fill_t0 > 0.0 else 0
 	_ink.show_frame(INK_IN, Rect2(f * 24, 0, 24, 32))
 	if _ink.visible and f >= 21:
 		_outline.visible = false
@@ -563,22 +546,36 @@ func _draw_outline() -> void:
 
 func _update_inky() -> void:
 	if _ride:
-		var palm := _lib.point("palm")
-		if palm != Vector2.INF:
-			var feet := (palm + Vector2(0, -6)).round()
-			if _tremble and int(t / 0.12) % 2 == 1:
-				feet.x += 1.0
-			match _ride_anim:
-				"crouch":
-					_inky.pose_at(feet, "crouch_hold", int(t) % 2, true)
-				"land":
-					_inky.pose_at(feet, "land", 1, true)
-				_:
-					var ph := fmod(t, 1.12)
-					_inky.pose_at(feet, "idle", 0 if ph < 0.35 else 1 if ph < 0.65 else 2 if ph < 1.0 else 3, true)
-			_inky.facing = "right"
+		# The artist's frames say where Inky is in each one (his cell on the Librarian's canvas) and in
+		# which pose; the palm point is the fallback.
+		var meta = _lib.points.get(_lib.frame_name(), {}).get("inky")
+		var feet := HANG
+		var state := "idle"
+		if meta is Dictionary:
+			feet = Vector2(meta["cell"][0] + 12, meta["cell"][1] + 31) + _lib.position / S
+			state = str(meta["state"])
+		else:
+			var palm := _lib.point("palm")
+			if palm == Vector2.INF:
+				return
+			feet = palm + Vector2(0, -5)
+		if _tremble and int(t / 0.12) % 2 == 1:
+			feet.x += 1.0
+		var on_palm := state != "jump_fall" and state != "idle" or shot >= 10
+		if _ride_anim == "idle" and on_palm:
+			var ph := fmod(t, 1.12)
+			_inky.pose_at(feet, "idle", 0 if ph < 0.35 else 1 if ph < 0.65 else 2 if ph < 1.0 else 3, true)
+		elif state == "crouch_hold" or (shot >= 10 and state == "idle"):
+			_inky.pose_at(feet, "crouch_hold", int(t) % 2, true)
+		elif state == "jump_fall":
+			_inky.pose_at(feet, "jump_fall", int(t / 0.1) % 2)
+		elif state == "land":
+			_inky.pose_at(feet, "land", 1, true)
+		else:
+			_inky.pose_at(feet, "idle", 0)
+		_inky.facing = "right"
 	elif _tremble and shot == 9:
-		_inky.pose_at(HANG + Vector2(1.0 if int(t / 0.09) % 2 == 1 else 0.0, 0), "jump_fall", int(t / 0.18) % 2)
+		_inky.pose_at(HANG + Vector2(1.0 if int(t / 0.09) % 2 == 1 else 0.0, 0), "idle", 0)
 
 
 func _update_fx() -> void:
@@ -619,16 +616,16 @@ func _draw_ball() -> void:  # a crumpled paper ball, 6 tumbling frames, drawn in
 
 # --- captions ----------------------------------------------------------------------------------------
 
-func _say(c: Dictionary) -> void:
+func _say(c: Dictionary, cut_after := 0.0) -> void:
 	var inky := str(c.get("speaker", "")) == "inky"
-	_caption.text = PixelText.smart(str(c["text"]).to_lower() if inky else str(c["text"]))  # curly quotes: the font has no straight ones
+	_caption.text = (str(c["text"]).to_lower() if inky else str(c["text"])).replace("'", "\u2019")
 	_caption.colour = INK_BLUE if inky else IVORY
 	_caption.shown = 0
 	_caption.visible = true
 	_cap_voice = "inky" if inky else "librarian"
 	_cap_letters = 0
 	_cap_t0 = t
-	_cap_end = float(c.get("cut_at", t + 1.2 + 0.055 * _caption.text.length()))
+	_cap_end = t + (cut_after if cut_after > 0.0 else 1.2 + 0.055 * _caption.text.length())
 
 
 func _update_caption() -> void:
@@ -723,7 +720,7 @@ func _finish(skipped: bool) -> void:
 	_inky.auto_vx = 0.0
 	_inky.place(_room.spawn_point("after_film"))
 	_inky.facing = "right"
-	_room.film_crop = Vector2(0, 24)
+	_room.film_crop = Vector2(0, 24 if skipped else 36)
 	var st := get_node_or_null("/root/Story")
 	if st:
 		st.set_flag("film_seen")
