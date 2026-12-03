@@ -255,39 +255,38 @@ func _starter_and_door() -> void:
 	await tap("interact")
 	ok(await until(func(): return Talk.active, 2.0), "desk: the starter scene starts")
 	if ResourceLoader.exists(scene().STARTER_SCENE):
-		# The combat build's starter scene: the intro talk, then the stands; walk into the Nib's stand,
-		# go back to the desk, F, confirm, and the Librarian gives the mission.
-		var lib := scene()
+		# The combat build's starter scene: the intro boxes, the stands and the goose are drawn, then Inky is
+		# free to try the items; the book is greyed out; Up / F at the desk with an item asks to confirm.
+		var intro := await read_talk(0, 60.0)
+		ok(intro.has("librarian:S01"), "starter: the intro plays %s" % str(intro).left(60))
 		var chooser: Node = null
-		var t := 0.0
-		while t < 30.0 and (chooser == null or not chooser.running):
-			if Talk.active:
-				await read_talk()
-			for c in lib.get_children():
-				if c is StarterChoice:
-					chooser = c
-			await frames(4)
-			t += 4.0 / 60.0
-		ok(chooser != null and chooser.running, "starter: the stands are out and Inky is free to try them")
+		for c in scene().get_children():
+			if c is StarterChoice:
+				chooser = c
+		ok(chooser != null and await until(func(): return chooser.running and free_to_move(), 12.0),
+				"starter: the stands and the goose are drawn, then Inky is free")
 		await shot("flow_starter_stands")
-		lib.inky.place(Vector2(246, lib.inky.floor_y))
-		await frames(8)
-		ok(chooser.held == "", "starter: the book is not ready yet (greyed out)")
-		lib.inky.place(Vector2(210, lib.inky.floor_y))
-		await frames(8)
+		await place(246)
+		await frames(10)
+		ok(chooser.held == "" and not Story.has_flag("starter_item"), "starter: the book is not ready yet (greyed out)")
+		await place(210)
+		await frames(10)
 		ok(chooser.held == "nib", "starter: walking into the Nib's stand picks it up")
-		lib.inky.place(Vector2(280, lib.inky.floor_y))
-		await frames(8)
+		await place(300)
 		await tap("interact")
-		t = 0.0
-		while t < 40.0 and not Story.has_flag("starter_item"):
-			if Talk.active:
-				await read_talk()
-			await frames(4)
-			t += 4.0 / 60.0
-		ok(Story.has_flag("starter_item"), "starter: F at the desk with the Nib, yes, and it is chosen")
-		if Talk.active:
-			await read_talk()
+		ok(await until(func(): return Talk.active, 2.0), "starter: F at the desk with the Nib asks to confirm")
+		await read_talk(1, 60.0)  # not yet
+		await frames(10)
+		ok(not Story.has_flag("starter_item") and chooser.running, "starter: 'not yet' goes back to trying")
+		await tap("interact")
+		await until(func(): return Talk.active, 2.0)
+		await read_talk(0, 60.0, true)
+		await tap("move_up")
+		await tap("interact")  # ...yes.
+		await until(func(): return Talk.active or Story.has_flag("starter_item"), 3.0)
+		var seen := await read_talk()
+		ok(seen.has("inky:S14f"), "starter: the Librarian gives the mission (to S14f) %s" % str(seen).left(60))
+		ok(await until(func(): return Story.has_flag("starter_item"), 10.0), "starter chosen")
 	else:
 		var intro := await read_talk(0, 60.0, true)  # the intro; then the options
 		ok(intro.has("librarian:S01") and Talk._options.size() == 4, "starter: the intro plays, then four options show")
@@ -466,12 +465,14 @@ func _boss_and_home() -> void:
 	ok(not Story.has_flag("mission1_book"), "the book is not Inky's until he picks it up")
 	ok(Objective.current() == "Pick up the freed book.", "objective: %s" % Objective.current())
 	# Walk onto the book (it lies where the heap fell) once the defeat beat is over.
-	var book_x: float = r.boss.book_point().x
+	var book_x: float = (r.boss.book_point().x if r.boss.has_method("book_point") else r.boss.feet.x) if "boss" in r else r.BOSS_X
 	if "book_ready" in r:
 		await until(func(): return r.book_ready, 20.0)
 	else:
 		await secs(2.0)
 	await until(free_to_move, 10.0)
+	if r.boss.has_method("book_point"):
+		book_x = r.boss.book_point().x  # where the heap fell apart
 	r.inky.place(Vector2(book_x, r.inky.floor_y))
 	var seen := await expect_talk("hall: touching the book reads it", "FP1")
 	ok(seen.size() >= 4, "the freed book's four lines play (%d boxes)" % seen.size())

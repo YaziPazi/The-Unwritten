@@ -36,6 +36,23 @@ func _ready() -> void:
 	_run.call_deferred()
 
 
+## Talks open on their own once the story layer is in the build (room entry lines, lamps, the book):
+## this keeps pressing F so they never hold a test up.
+var _skip_t := 0
+var skip_talks := true
+
+
+func _physics_process(_delta: float) -> void:
+	_skip_t += 1
+	if not skip_talks or not Talk.active or _skip_t % 8 != 0:
+		return
+	for pressed in [true, false]:
+		var ev := InputEventAction.new()
+		ev.action = "interact"
+		ev.pressed = pressed
+		Input.parse_input_event(ev)
+
+
 func check(ok: bool, what: String) -> void:
 	checks += 1
 	if not ok:

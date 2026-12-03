@@ -38,17 +38,7 @@
     "id": "FO-moon"
    }
   ],
-  "readables": [
-   {
-    "rect": [
-     62,
-     104,
-     40,
-     36
-    ],
-    "talk": "read_forest_board"
-   }
-  ]
+  "readables": []
  },
  "region1_forest2": {
   "art": "f2",
@@ -85,17 +75,7 @@
     "id": "CB-pair"
    }
   ],
-  "readables": [
-   {
-    "rect": [
-     132,
-     104,
-     36,
-     36
-    ],
-    "talk": "read_forest_shard"
-   }
-  ]
+  "readables": []
  },
  "region1_ruin": {
   "art": "r1",
@@ -134,17 +114,7 @@
     "id": "RU-windows"
    }
   ],
-  "readables": [
-   {
-    "rect": [
-     40,
-     104,
-     30,
-     36
-    ],
-    "talk": "read_ruin_notice"
-   }
-  ]
+  "readables": []
  },
  "region1_ruin2": {
   "art": "r2",
@@ -167,18 +137,9 @@
   "readables": [
    {
     "rect": [
-     58,
+     236,
      104,
-     26,
-     36
-    ],
-    "talk": "read_ruin_note"
-   },
-   {
-    "rect": [
-     60,
-     104,
-     36,
+     28,
      36
     ],
     "talk": "read_ruin_scrapes"
@@ -207,17 +168,7 @@
    "flag": "",
    "lit_flag": "mission1_book"
   },
-  "readables": [
-   {
-    "rect": [
-     28,
-     104,
-     24,
-     36
-    ],
-    "talk": "boss_loose_page"
-   }
-  ],
+  "readables": [],
   "home": {
    "room": "library",
    "spawn": "desk_return"

@@ -610,8 +610,8 @@ func sync_inky_visuals() -> void:
 func bark(text: String, at: Variant, frames := 110, up := 40.0, color := Color8(0xf6, 0xf0, 0xe0)) -> void:
 	if text == "":
 		return
-	for b in _barks:
-		if b["at"] is Object and at is Object and b["at"] == at:
+	for b in _barks:  # one line per speaker / spot: a new one replaces the old
+		if typeof(b["at"]) == typeof(at) and b["at"] == at:
 			_barks.erase(b)
 			break
 	_barks.append({"text": text, "at": at, "left": frames, "up": up, "color": color})

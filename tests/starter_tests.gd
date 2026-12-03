@@ -17,6 +17,23 @@ func _ready() -> void:
 	_run.call_deferred()
 
 
+## Talks open on their own once the story layer is in the build (room entry lines, lamps, the book):
+## this keeps pressing F so they never hold a test up.
+var _skip_t := 0
+var skip_talks := true
+
+
+func _physics_process(_delta: float) -> void:
+	_skip_t += 1
+	if not skip_talks or not Talk.active or _skip_t % 8 != 0:
+		return
+	for pressed in [true, false]:
+		var ev := InputEventAction.new()
+		ev.action = "interact"
+		ev.pressed = pressed
+		Input.parse_input_event(ev)
+
+
 func check(ok: bool, what: String) -> void:
 	checks += 1
 	if not ok:
@@ -61,10 +78,11 @@ func _run() -> void:
 	room.add_child(s)
 	s.chosen.connect(func(item): got = item)
 	s.begin(room)
+	# Stand-alone run: the library itself is not driving the scene, so a stray F at the desk must not make it
+	# start a second chooser (with the flag set it only says its "after the starter" line).
+	CombatStory.set_flag("starter_item", "nib")
 	var t := 0
-	while not s.running and t < 1800:
-		if Talk.active and t % 12 == 0:
-			await press("interact")  # (Integrator) with Story in the build the intro talk plays first
+	while not s.running and t < 3000:
 		await get_tree().physics_frame
 		t += 1
 	check(s.running and s.goose != null and s._stand_nodes.size() == 3, "the goose and three stands are drawn in, then Inky is free")
@@ -136,6 +154,12 @@ func _run() -> void:
 	check(got == "nib", "Up / F at the desk while holding an item chooses it (got '%s')" % got)
 	await frames(5)
 	check(room.inky.combat == null and not room.inky.external_step, "Inky is handed back to the room (no combat hook left)")
+	if "cutscene" in room:
+		room.cutscene = false  # the library does this itself after `chosen`
+	t = 0
+	while (Talk.active or room.input_blocked()) and t < 900:
+		await get_tree().physics_frame
+		t += 1
 	var x0: float = room.inky.feet.x
 	Input.action_press("move_left")
 	await frames(20)
