@@ -1,0 +1,506 @@
+{
+ "_doc": "Combat prototype 1 tuning. Units: frames (f) at 60 fps, native px (1 native px = 3x3 screen px). Every number of /home/claude/studio/design/combat_and_starter_items_v2.md sections 2, 4 and 6. Boxes are [x, y, w, h] relative to the fighter's feet point, facing right (x is mirrored when facing left; y is negative upward). Ink costs use ceil(). Reloaded with F5 in the test room.",
+ "inky": {
+  "drops": 5,
+  "ink_max": 100,
+  "ink_regen_per_s": 40,
+  "ink_regen_held_per_s": 10,
+  "ink_regen_delay_f": 30,
+  "guard_break_stagger_f": 45,
+  "guard_break_refill": 30,
+  "buffer_f": 8,
+  "hitstun_f": 20,
+  "knockback_px": 8,
+  "knockback_f": 10,
+  "iframes_f": 60,
+  "flicker_f": 4,
+  "opening_f": 30,
+  "opening_blink_f": 8,
+  "opening_l_grace_f": 6,
+  "spam_reset_f": 30,
+  "spam_steps": [
+   1.0,
+   0.6,
+   0.3
+  ],
+  "block_cancel_from_recovery_f": 4,
+  "string_reset_f": 20,
+  "block_skid_px": 4,
+  "block_skid_f": 4,
+  "folded_bounce_px": 4,
+  "late_log_f": 15,
+  "hurtbox": [
+   -5,
+   -23,
+   10,
+   23
+  ],
+  "hurtbox_crouch": [
+   -5,
+   -16,
+   10,
+   16
+  ],
+  "body_contact_px": 13,
+  "body_height_px": 16
+ },
+ "opening_bonus": {
+  "damage": 1.5,
+  "poise": 2
+ },
+ "items": {
+  "nib": {
+   "guard_mult": 1.5,
+   "deflect_window_f": 8,
+   "deflect_refund": 20,
+   "block_walk_px_s": 30,
+   "recoil_px": 3,
+   "string_buffer_from_f": 6,
+   "string_earliest_f": 9,
+   "moves": {
+    "j1": {
+     "startup": 5,
+     "active": 3,
+     "recovery": 12,
+     "damage": 10,
+     "poise": 1,
+     "box": [
+      2,
+      -18,
+      22,
+      6
+     ],
+     "step_px": 3,
+     "weight": "light"
+    },
+    "j2": {
+     "startup": 4,
+     "active": 3,
+     "recovery": 12,
+     "damage": 10,
+     "poise": 1,
+     "box": [
+      2,
+      -19,
+      22,
+      6
+     ],
+     "step_px": 3,
+     "weight": "light"
+    },
+    "riposte": {
+     "startup": 3,
+     "active": 3,
+     "recovery": 14,
+     "damage": 30,
+     "poise": 99,
+     "box": [
+      2,
+      -19,
+      22,
+      8
+     ],
+     "step_px": 3,
+     "weight": "riposte"
+    }
+   }
+  },
+  "hardcover": {
+   "guard_mult": 0.6,
+   "deflect_window_f": 12,
+   "deflect_refund": 10,
+   "block_walk_px_s": 40,
+   "recoil_px": 0,
+   "cooldown_s": 3.0,
+   "moves": {
+    "bash": {
+     "startup": 6,
+     "active": 4,
+     "recovery": 14,
+     "damage": 10,
+     "poise": 2,
+     "box": [
+      2,
+      -20,
+      14,
+      20
+     ],
+     "push_px": 16,
+     "weight": "heavy"
+    },
+    "throw": {
+     "startup": 8,
+     "recovery": 10,
+     "damage_out": 12,
+     "damage_back": 16,
+     "poise": 1,
+     "speed_out_px_s": 180,
+     "speed_back_px_s": 240,
+     "range_px": 96,
+     "box": [
+      -6,
+      -6,
+      12,
+      12
+     ],
+     "hand": [
+      6,
+      -14
+     ],
+     "low_hand": [
+      6,
+      -8
+     ]
+    }
+   }
+  }
+ },
+ "hitstop": {
+  "light": 3,
+  "heavy": 5,
+  "throw": 2,
+  "block": 2,
+  "deflect": 8,
+  "riposte": 10,
+  "inky_hit": 6,
+  "freed": 6,
+  "folded_tick": 2
+ },
+ "enemy_hit": {
+  "light": {
+   "hitstun": 14,
+   "knockback_px": 3
+  },
+  "heavy": {
+   "hitstun": 30,
+   "knockback_px": 10
+  },
+  "riposte": {
+   "stagger": 60,
+   "knockback_px": 10
+  },
+  "knockback_f": 6
+ },
+ "dog_ear": {
+  "hp": 40,
+  "poise": 4,
+  "poise_regen_delay_f": 90,
+  "poise_regen_every_f": 60,
+  "light_stagger_cap_f": 180,
+  "hurtbox": [
+   -8,
+   -16,
+   16,
+   16
+  ],
+  "walk_px_s": 30,
+  "stop_distance": 22,
+  "idle_between_f": 60,
+  "recoil_f": 24,
+  "stagger_f": 60,
+  "tumble_f": 60,
+  "spawn_x": 160,
+  "flap": {
+   "max_distance": 24,
+   "ring_f": 30,
+   "active_f": 4,
+   "recovery_f": 36,
+   "damage": 1,
+   "guard": 25,
+   "box": [
+    0,
+    -14,
+    20,
+    14
+   ],
+   "ring_start": 23,
+   "ring_end": 5
+  },
+  "lunge": {
+   "min_distance": 40,
+   "max_distance": 56,
+   "ring_f": 36,
+   "active_f": 8,
+   "contact_f": 6,
+   "recovery_f": 40,
+   "damage": 1,
+   "guard": 50,
+   "contact_distance": 13,
+   "box": [
+    6,
+    -12,
+    4,
+    10
+   ],
+   "ring_start": 27,
+   "ring_end": 5,
+   "outer_extra": 6
+  },
+  "folded_assist_after_blocks": 4,
+  "folded_assist_ring_mult": 2,
+  "folded_unfold_after_assists": 3,
+  "j_glyph_delay_s": 3.0,
+  "ring_anchor": [
+   7,
+   -13
+  ],
+  "freed_remove_f": 150,
+  "hang_back_distance": 44
+ },
+ "shake": {
+  "step_f": 2,
+  "heavy": [
+   1,
+   -1,
+   0
+  ],
+  "inky_hit": [
+   2,
+   -2,
+   1,
+   -1
+  ],
+  "riposte": [
+   2,
+   -1,
+   1,
+   -1
+  ],
+  "guard_break": [
+   2,
+   -2,
+   1,
+   -1,
+   1,
+   0
+  ],
+  "freed": [
+   1,
+   -1,
+   1
+  ],
+  "slam": [
+   2,
+   -2,
+   1,
+   -1
+  ],
+  "pulse": [
+   1,
+   -1,
+   1
+  ],
+  "phase": [
+   1,
+   -1,
+   1,
+   -1,
+   1,
+   -1,
+   1,
+   -1,
+   0
+  ],
+  "defeat": [
+   2,
+   -2,
+   2,
+   -1,
+   1,
+   -1,
+   1,
+   0
+  ]
+ },
+ "vfx": {
+  "fps_step_f": 4,
+  "whiff_first_f": 3
+ },
+ "dog_ear_variants": {
+  "spitter": {
+   "hp": 30,
+   "spit": {
+    "min_distance": 48,
+    "max_distance": 84,
+    "ring_f": 30,
+    "recovery_f": 50,
+    "page_speed": 90,
+    "y": [
+     8,
+     14
+    ],
+    "damage": 1,
+    "guard": 15,
+    "reflected": {
+     "speed_mult": 1.5,
+     "damage": 12,
+     "poise": 2
+    }
+   }
+  },
+  "damp": {
+   "poise": 6
+  }
+ },
+ "overdue": {
+  "_doc": "The Overdue, region 1 mini-boss (design/miniboss.md section 10). Boxes [x, y, w, h] from its feet, facing right. riposte_poise: a riposte takes this much poise instead of always staggering (a 90 f stagger after every deflect made the fight trivial).",
+  "hp": 200,
+  "phase2_at": 100,
+  "low_hp_bark_at": 40,
+  "poise": 8,
+  "stagger_f": 90,
+  "walk_px_s": 18,
+  "keep_dist": [
+   30,
+   60
+  ],
+  "idle_f": [
+   50,
+   36
+  ],
+  "turn_delay_f": 20,
+  "recoil_on_deflect_f": 30,
+  "tumble_f": 60,
+  "poise_regen_delay_f": 90,
+  "poise_regen_every_f": 60,
+  "light_stagger_cap_f": 180,
+  "riposte_poise": 4,
+  "hurtbox": [
+   -22,
+   -48,
+   44,
+   48
+  ],
+  "body_half_w": 27,
+  "body_h": 48,
+  "assemble_f": 72,
+  "assemble_retry_f": 30,
+  "phase_change_f": 60,
+  "ledge_spit_after_f": 120,
+  "swipe": {
+   "ring_f": 30,
+   "active_f": 5,
+   "recovery_f": 40,
+   "box": [
+    22,
+    -28,
+    40,
+    24
+   ],
+   "guard": 30,
+   "damage": 1,
+   "use_dist": 48,
+   "chance": 0.6,
+   "gap_f": 0,
+   "ring2_f": 24,
+   "recovery2_f": 44,
+   "ring_point": [
+    30,
+    -18
+   ]
+  },
+  "slam": {
+   "ring_f": 40,
+   "active_f": 4,
+   "stuck_f": 50,
+   "box": [
+    18,
+    -40,
+    36,
+    40
+   ],
+   "guard": 60,
+   "damage": 1,
+   "use_dist": [
+    24,
+    64
+   ],
+   "ring_point": [
+    16,
+    -46
+   ]
+  },
+  "spit": {
+   "ring_f": 30,
+   "page_speed": 90,
+   "pages": [
+    [
+     "mid",
+     "high"
+    ],
+    [
+     "mid",
+     "high",
+     "mid"
+    ]
+   ],
+   "gap_f": [
+    20,
+    16
+   ],
+   "mid_y": [
+    8,
+    14
+   ],
+   "high_y": [
+    18,
+    24
+   ],
+   "guard": 15,
+   "damage": 1,
+   "min_release_dist": 40,
+   "recovery_f": 30,
+   "use_dist": 64,
+   "ring_point": [
+    20,
+    -34
+   ],
+   "reflected": {
+    "speed_mult": 1.5,
+    "damage": 12,
+    "poise": 2
+   }
+  },
+  "pulse": {
+   "ring_f": 36,
+   "speed": 140,
+   "box": [
+    16,
+    10
+   ],
+   "guard": 40,
+   "damage": 1,
+   "recovery_f": 36,
+   "every": 3,
+   "ring_point": [
+    0,
+    -24
+   ]
+  },
+  "defeat_hitstop_f": 20,
+  "banner_f": 120,
+  "lore_drift_f": 120,
+  "shake": {
+   "slam": [
+    2,
+    -2,
+    1,
+    -1
+   ],
+   "pulse": [
+    1,
+    -1,
+    1
+   ],
+   "phase": [
+    1,
+    -1,
+    1,
+    -1,
+    1,
+    -1,
+    0
+   ]
+  }
+ }
+}

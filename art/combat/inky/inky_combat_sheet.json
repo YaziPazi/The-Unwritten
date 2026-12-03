@@ -1,0 +1,870 @@
+{
+ "file": "inky_combat_sheet.png",
+ "cell": [
+  24,
+  32
+ ],
+ "faces": "right (mirror the whole cell for left, like inky_hkm)",
+ "anchor": {
+  "feet_line_row": 30,
+  "feet_centre_x": 11.5
+ },
+ "source": "head = inky_hkm idle frame 0 rows 0-18 pasted pixel for pixel (verified in code: 0 changed head pixels in all 26 frames); torsos and legs are row cuts of existing HKM frames (idle, walk, jump_anticipation, land, crouch_hold, jump_apex); arms are 1 px strokes + the 2x2 hand, the same build and colours as the arms in jump_rise / jump_fall. Built by studio/art/combat_anim/src/build_inky.py.",
+ "timing": "ms per frame are a suggestion at 60 fps (startup / active+hold / recovery from combat_tuning.json). ms 0 + hold=true = shown while the state lasts.",
+ "hand": "hand[i] = cell px of the TOP-LEFT pixel of the drawn 2x2 hand. Put the item sprite so its grip px (items/items.json) is on this point; draw it behind the body when item.behind; redraw items/nub.png at the hand when item.nub (fingers in front of the grip). item.sprite carry / carry_low / held / held_up are resolved per starter item by the \"carry\" table in inky_hkm_hand_points.json; \"\" = empty hand (shield in the air).",
+ "pose_map": {
+  "note": "combat-proto visual_pose() key -> [anim, frame] in this sheet",
+  "nib": {
+   "nib_windup": [
+    "nib_j1",
+    0
+   ],
+   "nib_thrust": [
+    "nib_j1",
+    1
+   ],
+   "nib_follow": [
+    "nib_j1",
+    2
+   ],
+   "nib_guard": [
+    "nib_guard",
+    0
+   ],
+   "riposte_windup": [
+    "nib_riposte",
+    0
+   ],
+   "riposte_thrust": [
+    "nib_riposte",
+    1
+   ],
+   "hurt": [
+    "hurt",
+    0
+   ],
+   "guard_break": [
+    "guard_break",
+    0
+   ],
+   "j2": "use nib_j2 0-2 for the second thrust (hand 1 px higher, matching the j2 box)"
+  },
+  "hardcover": {
+   "bash_windup": [
+    "cover_bash",
+    0
+   ],
+   "bash": [
+    "cover_bash",
+    1
+   ],
+   "cover_follow": [
+    "cover_bash",
+    2
+   ],
+   "cover_guard": [
+    "cover_guard",
+    0
+   ],
+   "throw_windup": [
+    "cover_throw",
+    0
+   ],
+   "throw_release": [
+    "cover_throw",
+    1
+   ],
+   "catch": [
+    "cover_catch",
+    0
+   ],
+   "hurt": [
+    "hurt",
+    0
+   ],
+   "guard_break": [
+    "guard_break",
+    0
+   ],
+   "empty": "existing unarmed HKM frames"
+  }
+ },
+ "hitbox_notes": {
+  "note": "boxes are code-side (combat_tuning.json, relative to the feet point, facing right). Converted to cell px [x, y, w, h] here so the art can be checked against them; the 3 px thrust step is game movement, not in the frames.",
+  "nib_j1": [
+   13.5,
+   12,
+   22,
+   6
+  ],
+  "nib_j2": [
+   13.5,
+   11,
+   22,
+   6
+  ],
+  "nib_riposte": [
+   13.5,
+   11,
+   22,
+   8
+  ],
+  "cover_bash": [
+   13.5,
+   10,
+   14,
+   20
+  ],
+  "throw_release_hand_code": [
+   6,
+   -14
+  ],
+  "throw_release_hand_art": [
+   8.5,
+   -10
+  ],
+  "hurtbox": [
+   6.5,
+   7,
+   10,
+   23
+  ],
+  "hurtbox_crouch": [
+   6.5,
+   14,
+   10,
+   16
+  ],
+  "guard_point": "the item at the hand in nib_guard / cover_guard: x 17-21 in the cell, in front of the hurtbox front edge (x 16.5)"
+ },
+ "anims": {
+  "nib_guard": {
+   "row": 0,
+   "frames": 1,
+   "ms": [
+    0
+   ],
+   "hand": [
+    [
+     18,
+     21
+    ]
+   ],
+   "item": [
+    {
+     "sprite": "nib_guard",
+     "behind": false,
+     "nub": true
+    }
+   ],
+   "head_offset": [
+    [
+     0,
+     3
+    ]
+   ],
+   "loop": false,
+   "hold": true,
+   "rects": [
+    [
+     0,
+     0,
+     24,
+     32
+    ]
+   ]
+  },
+  "nib_crouch_guard": {
+   "row": 1,
+   "frames": 1,
+   "ms": [
+    0
+   ],
+   "hand": [
+    [
+     20,
+     25
+    ]
+   ],
+   "item": [
+    {
+     "sprite": "nib_guard",
+     "behind": false,
+     "nub": true
+    }
+   ],
+   "head_offset": [
+    [
+     0,
+     7
+    ]
+   ],
+   "loop": false,
+   "hold": true,
+   "rects": [
+    [
+     0,
+     32,
+     24,
+     32
+    ]
+   ]
+  },
+  "nib_j1": {
+   "row": 2,
+   "frames": 3,
+   "ms": [
+    83,
+    117,
+    133
+   ],
+   "hand": [
+    [
+     15,
+     24
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     18,
+     21
+    ]
+   ],
+   "item": [
+    {
+     "sprite": "nib_h",
+     "behind": false,
+     "nub": true
+    },
+    {
+     "sprite": "nib_thrust",
+     "behind": false,
+     "nub": true
+    },
+    {
+     "sprite": "nib_h",
+     "behind": false,
+     "nub": true
+    }
+   ],
+   "head_offset": [
+    [
+     -1,
+     3
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "loop": false,
+   "hold": false,
+   "rects": [
+    [
+     0,
+     64,
+     24,
+     32
+    ],
+    [
+     24,
+     64,
+     24,
+     32
+    ],
+    [
+     48,
+     64,
+     24,
+     32
+    ]
+   ]
+  },
+  "nib_j2": {
+   "row": 3,
+   "frames": 3,
+   "ms": [
+    67,
+    117,
+    133
+   ],
+   "hand": [
+    [
+     15,
+     23
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     18,
+     21
+    ]
+   ],
+   "item": [
+    {
+     "sprite": "nib_h",
+     "behind": false,
+     "nub": true
+    },
+    {
+     "sprite": "nib_thrust",
+     "behind": false,
+     "nub": true
+    },
+    {
+     "sprite": "nib_h",
+     "behind": false,
+     "nub": true
+    }
+   ],
+   "head_offset": [
+    [
+     -1,
+     3
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "loop": false,
+   "hold": false,
+   "rects": [
+    [
+     0,
+     96,
+     24,
+     32
+    ],
+    [
+     24,
+     96,
+     24,
+     32
+    ],
+    [
+     48,
+     96,
+     24,
+     32
+    ]
+   ]
+  },
+  "nib_riposte": {
+   "row": 4,
+   "frames": 2,
+   "ms": [
+    50,
+    150
+   ],
+   "hand": [
+    [
+     11,
+     25
+    ],
+    [
+     21,
+     21
+    ]
+   ],
+   "item": [
+    {
+     "sprite": "nib_h",
+     "behind": false,
+     "nub": true
+    },
+    {
+     "sprite": "nib_thrust",
+     "behind": false,
+     "nub": true
+    }
+   ],
+   "head_offset": [
+    [
+     -2,
+     4
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "loop": false,
+   "hold": false,
+   "rects": [
+    [
+     0,
+     128,
+     24,
+     32
+    ],
+    [
+     24,
+     128,
+     24,
+     32
+    ]
+   ]
+  },
+  "cover_guard": {
+   "row": 5,
+   "frames": 1,
+   "ms": [
+    0
+   ],
+   "hand": [
+    [
+     17,
+     22
+    ]
+   ],
+   "item": [
+    {
+     "sprite": "cover_34",
+     "behind": false,
+     "nub": false
+    }
+   ],
+   "head_offset": [
+    [
+     0,
+     3
+    ]
+   ],
+   "loop": false,
+   "hold": true,
+   "rects": [
+    [
+     0,
+     160,
+     24,
+     32
+    ]
+   ]
+  },
+  "cover_crouch_guard": {
+   "row": 6,
+   "frames": 1,
+   "ms": [
+    0
+   ],
+   "hand": [
+    [
+     19,
+     25
+    ]
+   ],
+   "item": [
+    {
+     "sprite": "cover_34",
+     "behind": false,
+     "nub": false
+    }
+   ],
+   "head_offset": [
+    [
+     0,
+     7
+    ]
+   ],
+   "loop": false,
+   "hold": true,
+   "rects": [
+    [
+     0,
+     192,
+     24,
+     32
+    ]
+   ]
+  },
+  "cover_bash": {
+   "row": 7,
+   "frames": 3,
+   "ms": [
+    100,
+    133,
+    167
+   ],
+   "hand": [
+    [
+     14,
+     24
+    ],
+    [
+     19,
+     22
+    ],
+    [
+     17,
+     22
+    ]
+   ],
+   "item": [
+    {
+     "sprite": "cover_34",
+     "behind": false,
+     "nub": false
+    },
+    {
+     "sprite": "cover_34",
+     "behind": false,
+     "nub": false
+    },
+    {
+     "sprite": "cover_34",
+     "behind": false,
+     "nub": false
+    }
+   ],
+   "head_offset": [
+    [
+     -1,
+     3
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "loop": false,
+   "hold": false,
+   "rects": [
+    [
+     0,
+     224,
+     24,
+     32
+    ],
+    [
+     24,
+     224,
+     24,
+     32
+    ],
+    [
+     48,
+     224,
+     24,
+     32
+    ]
+   ]
+  },
+  "cover_throw": {
+   "row": 8,
+   "frames": 3,
+   "ms": [
+    133,
+    100,
+    67
+   ],
+   "hand": [
+    [
+     6,
+     22
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     18,
+     24
+    ]
+   ],
+   "item": [
+    {
+     "sprite": "cover_34_back",
+     "behind": true,
+     "nub": false
+    },
+    {
+     "sprite": "",
+     "behind": false,
+     "nub": false
+    },
+    {
+     "sprite": "",
+     "behind": false,
+     "nub": false
+    }
+   ],
+   "head_offset": [
+    [
+     -1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "loop": false,
+   "hold": false,
+   "rects": [
+    [
+     0,
+     256,
+     24,
+     32
+    ],
+    [
+     24,
+     256,
+     24,
+     32
+    ],
+    [
+     48,
+     256,
+     24,
+     32
+    ]
+   ]
+  },
+  "cover_catch": {
+   "row": 9,
+   "frames": 2,
+   "ms": [
+    67,
+    100
+   ],
+   "hand": [
+    [
+     19,
+     19
+    ],
+    [
+     17,
+     24
+    ]
+   ],
+   "item": [
+    {
+     "sprite": "cover_34",
+     "behind": false,
+     "nub": false
+    },
+    {
+     "sprite": "cover_34",
+     "behind": false,
+     "nub": false
+    }
+   ],
+   "head_offset": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "loop": false,
+   "hold": false,
+   "rects": [
+    [
+     0,
+     288,
+     24,
+     32
+    ],
+    [
+     24,
+     288,
+     24,
+     32
+    ]
+   ]
+  },
+  "hurt": {
+   "row": 10,
+   "frames": 2,
+   "ms": [
+    167,
+    167
+   ],
+   "hand": [
+    [
+     18,
+     20
+    ],
+    [
+     17,
+     25
+    ]
+   ],
+   "item": [
+    {
+     "sprite": "carry",
+     "behind": true,
+     "nub": true
+    },
+    {
+     "sprite": "carry_low",
+     "behind": true,
+     "nub": true
+    }
+   ],
+   "head_offset": [
+    [
+     -2,
+     2
+    ],
+    [
+     -1,
+     4
+    ]
+   ],
+   "loop": false,
+   "hold": false,
+   "rects": [
+    [
+     0,
+     320,
+     24,
+     32
+    ],
+    [
+     24,
+     320,
+     24,
+     32
+    ]
+   ]
+  },
+  "guard_break": {
+   "row": 11,
+   "frames": 2,
+   "ms": [
+    250,
+    250
+   ],
+   "hand": [
+    [
+     16,
+     26
+    ],
+    [
+     17,
+     26
+    ]
+   ],
+   "item": [
+    {
+     "sprite": "carry_low",
+     "behind": true,
+     "nub": true
+    },
+    {
+     "sprite": "carry_low",
+     "behind": true,
+     "nub": true
+    }
+   ],
+   "head_offset": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "loop": true,
+   "hold": false,
+   "rects": [
+    [
+     0,
+     352,
+     24,
+     32
+    ],
+    [
+     24,
+     352,
+     24,
+     32
+    ]
+   ]
+  },
+  "raise": {
+   "row": 12,
+   "frames": 2,
+   "ms": [
+    120,
+    400
+   ],
+   "hand": [
+    [
+     17,
+     21
+    ],
+    [
+     18,
+     17
+    ]
+   ],
+   "item": [
+    {
+     "sprite": "held",
+     "behind": false,
+     "nub": true
+    },
+    {
+     "sprite": "held_up",
+     "behind": false,
+     "nub": true
+    }
+   ],
+   "head_offset": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "loop": false,
+   "hold": false,
+   "rects": [
+    [
+     0,
+     384,
+     24,
+     32
+    ],
+    [
+     24,
+     384,
+     24,
+     32
+    ]
+   ]
+  }
+ }
+}

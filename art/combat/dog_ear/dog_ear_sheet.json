@@ -1,0 +1,501 @@
+{
+ "cell": [
+  24,
+  24
+ ],
+ "anchor": [
+  12,
+  21
+ ],
+ "faces": "left (flip for right)",
+ "file": "dog_ear_sheet.png",
+ "source": "original team art: combat-proto art/combat/src/make_dog_ear.py text maps, re-shaded and extended by studio/art/combat_anim/src/build_dog_ear.py",
+ "anims": {
+  "idle": {
+   "row": 0,
+   "frames": 2,
+   "ms": [
+    200,
+    200
+   ],
+   "loop": true,
+   "rects": [
+    [
+     0,
+     0,
+     24,
+     24
+    ],
+    [
+     24,
+     0,
+     24,
+     24
+    ]
+   ]
+  },
+  "hop": {
+   "row": 1,
+   "frames": 4,
+   "ms": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "loop": true,
+   "rects": [
+    [
+     0,
+     24,
+     24,
+     24
+    ],
+    [
+     24,
+     24,
+     24,
+     24
+    ],
+    [
+     48,
+     24,
+     24,
+     24
+    ],
+    [
+     72,
+     24,
+     24,
+     24
+    ]
+   ]
+  },
+  "flap": {
+   "row": 2,
+   "frames": 4,
+   "ms": [
+    250,
+    250,
+    67,
+    200
+   ],
+   "loop": false,
+   "rects": [
+    [
+     0,
+     48,
+     24,
+     24
+    ],
+    [
+     24,
+     48,
+     24,
+     24
+    ],
+    [
+     48,
+     48,
+     24,
+     24
+    ],
+    [
+     72,
+     48,
+     24,
+     24
+    ]
+   ]
+  },
+  "lunge_windup": {
+   "row": 3,
+   "frames": 2,
+   "ms": [
+    300,
+    300
+   ],
+   "loop": false,
+   "rects": [
+    [
+     0,
+     72,
+     24,
+     24
+    ],
+    [
+     24,
+     72,
+     24,
+     24
+    ]
+   ]
+  },
+  "lunge": {
+   "row": 4,
+   "frames": 1,
+   "ms": [
+    133
+   ],
+   "loop": false,
+   "rects": [
+    [
+     0,
+     96,
+     24,
+     24
+    ]
+   ]
+  },
+  "hurt": {
+   "row": 5,
+   "frames": 1,
+   "ms": [
+    233
+   ],
+   "loop": false,
+   "rects": [
+    [
+     0,
+     120,
+     24,
+     24
+    ]
+   ]
+  },
+  "stagger": {
+   "row": 6,
+   "frames": 2,
+   "ms": [
+    133,
+    133
+   ],
+   "loop": true,
+   "rects": [
+    [
+     0,
+     144,
+     24,
+     24
+    ],
+    [
+     24,
+     144,
+     24,
+     24
+    ]
+   ]
+  },
+  "tumble": {
+   "row": 7,
+   "frames": 2,
+   "ms": [
+    100,
+    100
+   ],
+   "loop": true,
+   "rects": [
+    [
+     0,
+     168,
+     24,
+     24
+    ],
+    [
+     24,
+     168,
+     24,
+     24
+    ]
+   ]
+  },
+  "asleep": {
+   "row": 8,
+   "frames": 2,
+   "ms": [
+    500,
+    500
+   ],
+   "loop": true,
+   "rects": [
+    [
+     0,
+     192,
+     24,
+     24
+    ],
+    [
+     24,
+     192,
+     24,
+     24
+    ]
+   ]
+  },
+  "folded": {
+   "row": 9,
+   "frames": 2,
+   "ms": [
+    200,
+    200
+   ],
+   "loop": true,
+   "rects": [
+    [
+     0,
+     216,
+     24,
+     24
+    ],
+    [
+     24,
+     216,
+     24,
+     24
+    ]
+   ]
+  },
+  "folded_hop": {
+   "row": 10,
+   "frames": 4,
+   "ms": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "loop": true,
+   "rects": [
+    [
+     0,
+     240,
+     24,
+     24
+    ],
+    [
+     24,
+     240,
+     24,
+     24
+    ],
+    [
+     48,
+     240,
+     24,
+     24
+    ],
+    [
+     72,
+     240,
+     24,
+     24
+    ]
+   ]
+  },
+  "folded_flap": {
+   "row": 11,
+   "frames": 4,
+   "ms": [
+    250,
+    250,
+    67,
+    200
+   ],
+   "loop": false,
+   "rects": [
+    [
+     0,
+     264,
+     24,
+     24
+    ],
+    [
+     24,
+     264,
+     24,
+     24
+    ],
+    [
+     48,
+     264,
+     24,
+     24
+    ],
+    [
+     72,
+     264,
+     24,
+     24
+    ]
+   ]
+  },
+  "freed": {
+   "row": 12,
+   "frames": 4,
+   "ms": [
+    67,
+    67,
+    67,
+    67
+   ],
+   "loop": false,
+   "rects": [
+    [
+     0,
+     288,
+     24,
+     24
+    ],
+    [
+     24,
+     288,
+     24,
+     24
+    ],
+    [
+     48,
+     288,
+     24,
+     24
+    ],
+    [
+     72,
+     288,
+     24,
+     24
+    ]
+   ]
+  },
+  "recoil": {
+   "row": 13,
+   "frames": 2,
+   "ms": [
+    200,
+    200
+   ],
+   "loop": false,
+   "rects": [
+    [
+     0,
+     312,
+     24,
+     24
+    ],
+    [
+     24,
+     312,
+     24,
+     24
+    ]
+   ]
+  },
+  "wake": {
+   "row": 14,
+   "frames": 2,
+   "ms": [
+    100,
+    100
+   ],
+   "loop": false,
+   "rects": [
+    [
+     0,
+     336,
+     24,
+     24
+    ],
+    [
+     24,
+     336,
+     24,
+     24
+    ]
+   ]
+  },
+  "spit": {
+   "row": 15,
+   "frames": 4,
+   "ms": [
+    250,
+    250,
+    67,
+    200
+   ],
+   "loop": false,
+   "rects": [
+    [
+     0,
+     360,
+     24,
+     24
+    ],
+    [
+     24,
+     360,
+     24,
+     24
+    ],
+    [
+     48,
+     360,
+     24,
+     24
+    ],
+    [
+     72,
+     360,
+     24,
+     24
+    ]
+   ]
+  },
+  "freed_drift": {
+   "row": 16,
+   "frames": 4,
+   "ms": [
+    133,
+    133,
+    133,
+    133
+   ],
+   "loop": true,
+   "rects": [
+    [
+     0,
+     384,
+     24,
+     24
+    ],
+    [
+     24,
+     384,
+     24,
+     24
+    ],
+    [
+     48,
+     384,
+     24,
+     24
+    ],
+    [
+     72,
+     384,
+     24,
+     24
+    ]
+   ]
+  }
+ },
+ "timing_note": "ms are suggestions; combat-proto drives frames from state timers (idle 12 f/image, hop 6, flap per attack phase, stagger 8, tumble 6, freed 4)",
+ "notes": {
+  "hurtbox": "16x16 in every state: cell px [4, 6, 16, 16] (feet-relative [-8, -16, 16, 16])",
+  "flap": "strike box (feet-relative, facing) [0, -14, 20, 14]; contact = flap frame 2 (the ear slaps down in front). Ring anchor = the fold corner, feet-relative [7, -13] toward the facing side",
+  "lunge": "box [6, -12, 4, 10]; lunge frame 0 is the travel dart; on stop show lunge_windup 1",
+  "spit": "Spitter only: frames 0-1 wind-up while the ring closes (ear lifts), frame 2 = release (spawn the page at the fold, feet-relative [-8, -13] on the facing side), 3 = follow",
+  "recoil": "deflected (24 f): 2 frames, the page is thrown back with the ear flung open. hurt stays the light-hit frame",
+  "freed": "freed 0-3 = drops flat, smooths out (4 f each); then loop freed_drift while the game moves it up 1 px / 4 f and dithers it out. No shard in these frames: the warp is gone.",
+  "wake": "asleep -> wake 0, 1 -> idle (first J hit)",
+  "folded": "folded-shut guard = folded / folded_hop / folded_flap rows (unchanged layout)"
+ }
+}

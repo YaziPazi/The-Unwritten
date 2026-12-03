@@ -33,6 +33,13 @@ var climbing := false  # the room moves him along the ladder; input and gravity 
 var room: Room
 var landed_now := false  # true for the physics frame he touches down
 var scripted_move := 0.0  # -1 / 1: a room script walks him while input is locked (cutscenes)
+## Combat rooms only (null everywhere else): a CombatComponent that can freeze him (hitstop), root
+## him, slow his walk, lock his facing, push him and override his pose. See scripts/combat/.
+var combat: Node = null
+## When true the room calls step() itself (the combat room steps every fighter in a fixed order).
+var external_step := false
+## One-way platforms (native Rect2, top edge = the standing line); combat rooms only.
+var platforms: Array[Rect2] = []
 
 var _vy := 0.0
 var _on_floor := true
@@ -99,8 +106,19 @@ func place(p: Vector2) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if not external_step:
+		step(delta)
+
+
+func on_floor() -> bool:
+	return _on_floor
+
+
+func step(delta: float) -> void:
 	if climbing:
 		return  # climb() drives him
+	if combat != null and combat.frozen():
+		return  # hitstop: no movement, no animation
 	var locked := room.input_blocked()
 	var move := 0.0
 	var want_crouch := false
@@ -117,13 +135,26 @@ func _physics_process(delta: float) -> void:
 	_coyote = _coyote_time if _on_floor else maxf(_coyote - delta, 0.0)
 	_buffer = _buffer_time if jump_pressed else maxf(_buffer - delta, 0.0)
 
+	var speed := _walk_speed
+	if combat != null:
+		speed = combat.walk_speed(_walk_speed, _on_floor)
+		if not combat.can_jump():
+			jump_pressed = false
+			_buffer = 0.0
+		if not combat.can_crouch():
+			want_crouch = false
+
 	# Crouch only on the floor; he stands still while crouched.
 	crouching = _on_floor and want_crouch
 	if crouching:
 		move = 0.0
-	if move != 0.0:
+	if move != 0.0 and (combat == null or not combat.facing_locked()):
 		facing = "right" if move > 0 else "left"
-	feet.x = clampf(feet.x + move * _walk_speed * delta, walk_min, walk_max)
+	if speed == 0.0:
+		move = 0.0
+	feet.x = clampf(feet.x + move * speed * delta, walk_min, walk_max)
+	if combat != null:
+		feet.x = clampf(feet.x + combat.take_push(), walk_min, walk_max)
 
 	if _buffer > 0.0 and _coyote > 0.0:
 		crouching = false
@@ -139,14 +170,20 @@ func _physics_process(delta: float) -> void:
 			_vy *= _jump_cut
 
 	var landed := false
+	if _on_floor and feet.y < floor_y and not _on_platform():
+		_on_floor = false  # walked off a ledge
+		_vy = 0.0
+		_air_time = 0.1
 	if not _on_floor:
 		# Half the gravity before the move and half after, so the held jump peaks at 80 px.
 		_vy = minf(_vy + _gravity * delta * 0.5, _terminal)
+		var was_y := feet.y
 		feet.y += _vy * delta
 		_vy = minf(_vy + _gravity * delta * 0.5, _terminal)
 		_air_time += delta
-		if feet.y >= floor_y:
-			feet.y = floor_y
+		var land_y := _platform_landing(was_y, feet.y)
+		if feet.y >= floor_y or land_y < INF:
+			feet.y = minf(floor_y, land_y)
 			_vy = 0.0
 			_on_floor = true
 			_jump_held = false
@@ -154,7 +191,7 @@ func _physics_process(delta: float) -> void:
 			_spawn_land_splat()
 	landed_now = landed
 	_update_anim(delta, landed, move)
-	_update_fidget(delta, _anim == "idle" and not locked and not jump_down and not want_crouch)
+	_update_fidget(delta, combat == null and _anim == "idle" and not locked and not jump_down and not want_crouch)
 	_sync()
 
 
@@ -179,8 +216,30 @@ func _update_fidget(delta: float, still: bool) -> void:
 			_still_t = 0.0
 
 
+## The platform top he lands on when falling from `y0` to `y1` (INF if none).
+func _platform_landing(y0: float, y1: float) -> float:
+	if _vy < 0.0:
+		return INF
+	for r in platforms:
+		if feet.x >= r.position.x and feet.x <= r.end.x and y0 <= r.position.y and y1 >= r.position.y:
+			return r.position.y
+	return INF
+
+
+func _on_platform() -> bool:
+	for r in platforms:
+		if feet.x >= r.position.x and feet.x <= r.end.x and absf(feet.y - r.position.y) < 0.5:
+			return true
+	return false
+
+
 func _update_anim(delta: float, landed: bool, move: float) -> void:
 	_advance(delta)
+	if combat != null:
+		var pose: Array = combat.pose()
+		if not pose.is_empty():
+			_hold(pose[0], pose[1])
+			return
 	if not _on_floor:
 		if _air_time < 0.05 and _vy < 0.0:
 			_play("jump_anticipation")
@@ -259,6 +318,8 @@ func _sync() -> void:
 		_sprite.show_frame(SHEET, Rect2(_label_px + _frame * _cell.x, row * _cell.y, _cell.x, _cell.y))
 	if room:
 		room.light_sprite(_sprite, feet)
+	if combat != null:
+		combat.sync_visuals()  # may swap in a combat pose frame, and places the held item
 
 
 func _spawn_land_splat() -> void:

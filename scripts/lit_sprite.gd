@@ -42,3 +42,9 @@ func _update() -> void:
 			r.size.x / size.x, r.size.y / size.y))
 	# flip_h mirrors the picture but not the texture, so the rim side flips in texture space.
 	material.set_shader_parameter("rim_side", rim_toward * (-1.0 if flip_h else 1.0))
+
+
+## Combat flash (shaders/character_light.gdshader): 0 none, 1 white-out, 2 inked, 3 eyes only.
+func set_flash(mode: int, amount := 1.0) -> void:
+	material.set_shader_parameter("flash_mode", mode)
+	material.set_shader_parameter("flash_amount", amount)

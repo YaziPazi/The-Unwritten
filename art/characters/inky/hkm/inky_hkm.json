@@ -165,5 +165,112 @@
   "walk": "chr_protagonist walk_right (row 2) frames 0-3, unchanged",
   "others": "head = idle_right rows 0-17 pixel for pixel, moved in the cell only; torso/legs/arms in the sheet's own letters and widths"
  },
- "note_head": "the head is never redrawn, so the spike cannot lean or flutter on its own; the rise/fall read comes from the arms and legs"
+ "note_head": "the head is never redrawn, so the spike cannot lean or flutter on its own; the rise/fall read comes from the arms and legs",
+ "hand_anchor": {
+  "idle": [
+   [
+    15,
+    21
+   ],
+   [
+    15,
+    23
+   ],
+   [
+    15,
+    21
+   ],
+   [
+    15,
+    21
+   ]
+  ],
+  "walk": [
+   [
+    16,
+    22
+   ],
+   [
+    15,
+    21
+   ],
+   [
+    15,
+    22
+   ],
+   [
+    15,
+    21
+   ]
+  ],
+  "jump_anticipation": [
+   [
+    16,
+    24
+   ]
+  ],
+  "jump_rise": [
+   [
+    18,
+    17
+   ],
+   [
+    18,
+    18
+   ]
+  ],
+  "jump_apex": [
+   [
+    16,
+    21
+   ]
+  ],
+  "jump_fall": [
+   [
+    18,
+    17
+   ],
+   [
+    18,
+    18
+   ]
+  ],
+  "land": [
+   [
+    16,
+    25
+   ],
+   [
+    15,
+    20
+   ],
+   [
+    15,
+    22
+   ]
+  ],
+  "crouch_enter": [
+   [
+    16,
+    24
+   ]
+  ],
+  "crouch_hold": [
+   [
+    17,
+    25
+   ],
+   [
+    19,
+    24
+   ]
+  ],
+  "crouch_exit": [
+   [
+    16,
+    24
+   ]
+  ]
+ },
+ "hand_anchor_note": "cell px of the front hand (facing right) for every frame, for the combat items: the 2x2 hand nub (art/combat/items/nub.png) is centred here and the held item hangs from it. Measured from the torso front edge (or the drawn arm nub in the jump frames) by art/combat/src/measure_hand_anchors.py; jump_apex set by hand to its arm row 21 (combat prototype 1)."
 }
