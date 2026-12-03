@@ -333,6 +333,7 @@ func start_move(id: String, s := State.ATTACK) -> void:
 	move_bonus = opening_left > 0 and s == State.ATTACK
 	hit_targets.clear()
 	_enter(s)
+	events.move_started.emit(id)
 
 
 func start_throw() -> void:
@@ -340,6 +341,7 @@ func start_throw() -> void:
 	move = item.cfg["moves"]["throw"]
 	hit_targets.clear()
 	_enter(State.THROW)
+	events.shield_event.emit("throw")
 
 
 func phase() -> String:

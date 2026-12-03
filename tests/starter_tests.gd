@@ -154,6 +154,11 @@ func _run() -> void:
 	check(got == "nib", "Up / F at the desk while holding an item chooses it (got '%s')" % got)
 	await frames(5)
 	check(room.inky.combat == null and not room.inky.external_step, "Inky is handed back to the room (no combat hook left)")
+	var hints := 0
+	for ch in room.inky.get_children():
+		if ch is InputHint and not ch.is_queued_for_deletion():
+			hints += 1
+	check(hints == 0, "no J / K / L hint is left over Inky after the choice (%d)" % hints)
 	if "cutscene" in room:
 		room.cutscene = false  # the library does this itself after `chosen`
 	t = 0

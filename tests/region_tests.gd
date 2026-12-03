@@ -168,6 +168,9 @@ func tune() -> void:
 	for item in items:
 		for cfg in [[0.0, 0.0, true], [0.2, 0.3, false], [0.5, 0.15, false], [0.8, 0.05, false], [1.0, 0.0, false]]:
 			CombatStory.reset_local()
+			var st := CombatStory.story()
+			if st != null and st.has_method("new_game"):
+				st.new_game()
 			CombatStory.item_override = item
 			await goto("region1_ruin2")
 			CombatStory.set_flag("boss1_seen")

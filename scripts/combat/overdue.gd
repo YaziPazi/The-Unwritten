@@ -308,6 +308,8 @@ func _walk(v: float) -> void:
 	var nx := clampf(feet.x + v * facing, lo, hi)
 	walking = absf(nx - feet.x) > 0.001
 	feet.x = nx
+	if walking and now % 22 == 0 and events:
+		events.boss_step.emit()
 
 
 var walking := false
@@ -524,6 +526,8 @@ func _stagger() -> void:
 
 
 func _stun(s: St, frames: int) -> void:
+	if (s == St.STAGGER or s == St.TUMBLE) and events:
+		events.enemy_staggered.emit(self)
 	state = s
 	state_f = 1
 	stun_left = frames

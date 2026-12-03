@@ -99,6 +99,7 @@ func _intro() -> void:
 		_door_seal.region_rect = Rect2(72, 0, 24, 44)
 		boss.wake(true)
 		bar.ink_in()
+		Ambience.sfx("res://audio/sfx/combat/overdue_assemble.ogg", -2.0, 1.0, 1.0, 1.6)  # SFX map: the retry starts 1.6 s in
 		return
 	CombatStory.set_flag("boss1_seen")
 	busy = true
@@ -122,6 +123,7 @@ func _intro() -> void:
 ## Phase 2: the hall goes colder in three steps as the splinter shows (the fighters' light and the room
 ## layers shift toward the moon's blue), then its line, then Inky's.
 func _on_phase2() -> void:
+	_phase_heal()
 	_cool_room()
 	await get_tree().create_timer(0.35).timeout
 	CombatStory.bark(arena, "OV-B2", boss, 62.0)
@@ -238,3 +240,24 @@ func _go_home() -> void:
 	_leaving = true
 	CombatStory.drops = -1
 	SceneManager.goto(str(h["room"]), str(h["spawn"]))
+
+
+## The burst of the phase change shakes loose ink out of the old books: drops of it fly to Inky and he
+## gets some of his own back (tuning: overdue.phase2_heal_drops). It keeps a long fight fair.
+func _phase_heal() -> void:
+	var n := int(CombatTuning.section("overdue").get("phase2_heal_drops", 0))
+	var mx := int(comp.T["drops"])
+	n = mini(n, mx - comp.drops)
+	if n <= 0:
+		return
+	var from := boss.shard_point()
+	for i in n * 3:
+		var to := inky.feet + Vector2(0, -14)
+		var life := 34 + i * 3
+		arena.fx.particle("drop", from + Vector2((i % 3 - 1) * 4, 0), (to - from) / float(life) + Vector2(0, -0.6), life, 0.035)
+	await get_tree().create_timer(0.6).timeout
+	if is_inside_tree() and fighting:
+		comp.drops = mini(mx, comp.drops + n)
+		arena.fx.spawn("catch", inky.feet + Vector2(0, -16), 1)
+		if ResourceLoader.exists("res://audio/sfx/combat/drop_refill.ogg"):
+			Ambience.sfx("res://audio/sfx/combat/drop_refill.ogg", -6.0)

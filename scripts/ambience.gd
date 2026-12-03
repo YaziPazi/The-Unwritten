@@ -64,7 +64,8 @@ func _run() -> void:
 
 ## A one-shot on the SFX bus that keeps playing through a room change. Missing files are skipped.
 ## Each call gets its own player, so a sound is never cut off by the next one (ring ticks, hits).
-func sfx(path: String, db := 0.0, pitch_lo := 1.0, pitch_hi := 1.0) -> void:
+## `from`: seconds into the file to start at (the boss's quick re-assemble uses the end of its long sound).
+func sfx(path: String, db := 0.0, pitch_lo := 1.0, pitch_hi := 1.0, from := 0.0) -> void:
 	if not ResourceLoader.exists(path):
 		return
 	played[path.get_file().get_basename()] = int(played.get(path.get_file().get_basename(), 0)) + 1
@@ -78,4 +79,4 @@ func sfx(path: String, db := 0.0, pitch_lo := 1.0, pitch_hi := 1.0) -> void:
 	p.bus = &"SFX"
 	add_child(p)
 	p.finished.connect(p.queue_free)
-	p.play()
+	p.play(from)

@@ -345,10 +345,10 @@
   }
  },
  "overdue": {
-  "_doc": "Penance, region 1 mini-boss (design/miniboss.md section 10). Boxes [x, y, w, h] from its ground anchor, facing right; the art (144x112 cell) is long: its snout/claw line (front edge) is front_edge px ahead of the anchor, and every range is a GAP measured from that front edge to Inky (critics' note), not from the anchor. Attack boxes reach back under the chin so there is no safe spot in front. riposte_poise: a riposte takes this much poise instead of always staggering. guarded_mult: damage it takes while it is not open (open = STUCK after a Slam, RECOIL, STAGGER, TUMBLE): without it mashing J through the rings killed it in about 8 s. hp 360 / phase 2 at 180 (design: 200 / 100) and light_can_stagger false (J alone never topples it; a deflect or riposte must have contributed) came out of bot runs: with the design numbers a perfect player won in 9 s and a player who never defended still won. Phase 2 (tempo and mixes): idle 30 f (design 36), a Double Swipe that wasn't deflected chains into a Slam and a Spit into a walk-in Swipe after p2_chain_idle_f; the Pulse keeps every 3rd pick.",
-  "hp": 360,
-  "phase2_at": 180,
-  "low_hp_bark_at": 70,
+  "_doc": "Penance, region 1 mini-boss (design/miniboss.md section 10). Boxes [x, y, w, h] from its ground anchor, facing right; the art (144x112 cell) is long: its snout/claw line (front edge) is front_edge px ahead of the anchor, and every range is a GAP measured from that front edge to Inky (critics' note), not from the anchor. Attack boxes reach back under the chin so there is no safe spot in front. riposte_poise: a riposte takes this much poise instead of always staggering. guarded_mult: damage it takes while it is not open (open = STUCK after a Slam, RECOIL, STAGGER, TUMBLE): without it mashing J through the rings killed it in about 8 s. hp 360 / phase 2 at 180 (design: 200 / 100) and light_can_stagger false (J alone never topples it; a deflect or riposte must have contributed) came out of bot runs: with the design numbers a perfect player won in 9 s and a player who never defended still won. Phase 2 (tempo and mixes): idle 30 f (design 36), a Double Swipe that wasn't deflected chains into a Slam and a Spit into a walk-in Swipe after p2_chain_idle_f; the Pulse keeps every 3rd pick. Second retune (Yazzy's build): hp 640 / 320 so a good human fight runs about a minute, and phase2_heal_drops: Inky gets 2 drops back at the phase change, so the longer fight stays fair.",
+  "hp": 640,
+  "phase2_at": 320,
+  "low_hp_bark_at": 110,
   "poise": 8,
   "stagger_f": 90,
   "walk_px_s": 18,
@@ -491,12 +491,13 @@
   "guarded_mult": 0.25,
   "light_can_stagger": false,
   "guarded_mult_by_weight": {
-   "heavy": 0.5,
-   "throw": 0.6
+   "heavy": 0.6,
+   "throw": 0.8
   },
   "corner_gap": 60,
   "p2_chains": true,
-  "p2_chain_idle_f": 16
+  "p2_chain_idle_f": 16,
+  "phase2_heal_drops": 2
  },
  "juice": {
   "_doc": "Feel values. perfect_deflect_f: a deflect on press frame <= this gets a short slow motion (perfect_slowmo_f real frames at half speed). last_enemy_slowmo_f: the same when a room's last small enemy is freed. deflect_push_px: the attacker is knocked back off the guard.",

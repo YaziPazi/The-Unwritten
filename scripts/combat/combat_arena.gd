@@ -130,6 +130,9 @@ func detach() -> void:
 		comp.item.drop()
 	inky.combat = null
 	inky.external_step = false
+	for g in [_glyph_j, _glyph_k, _glyph_l]:
+		if is_instance_valid(g):
+			g.queue_free()  # no J / K / L hint may stay over him once the practice is over
 	if is_instance_valid(visuals):
 		visuals.queue_free()
 	var sprite: LitSprite = inky._sprite
@@ -384,6 +387,7 @@ func _resolve_hits() -> void:
 			continue
 		_defence_fx(res, sb, null)
 		s.on_result(res, comp)
+		events.shot_result.emit(s.kind, res)
 	# Inky -> enemies
 	var ab := comp.attack_box()
 	if ab.has_area():
@@ -593,6 +597,7 @@ func shield_turned(_p: Vector2) -> void:
 
 func shield_caught(p: Vector2) -> void:
 	fx.spawn("catch", p, 1)
+	events.shield_event.emit("catch")
 
 
 func _tick_sleep_z() -> void:

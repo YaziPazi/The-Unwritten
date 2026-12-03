@@ -5,8 +5,8 @@ extends Node
 ## the tree; it only listens (arena.events, each enemy's own ring_started / phase / defeat signals) and
 ## never changes the fight. Attack sounds that have no event of their own (flap, lunge, swipe, slam,
 ## spit, pulse, peck) are timed from the ring: the ring's length is the time to contact.
-## Not wired (no event to hang them on): thrust whiffs, the Hardcover throw / catch, steps, stagger,
-## the low-drop pulse, the shard hum bed.
+## The combat build added events for the swings themselves (thrust whiffs), the Hardcover throw / catch,
+## pages meeting Inky, the boss's steps and stagger, and the low-drop pulse. Not wired: the shard hum bed.
 
 const DIR := "res://audio/sfx/combat/"
 const TICK := 1.0 / 60.0
@@ -15,6 +15,7 @@ var arena: Node
 var _known := {}  # enemy instance id -> true (its own signals are connected)
 var _scan := 0
 var _alt := 0
+var _attack_of := {}  # enemy instance id -> [state, start tick] of the attack whose sounds are queued
 
 
 func _ready() -> void:
@@ -35,6 +36,22 @@ func _hook() -> void:
 	ev.hit_landed.connect(_on_hit)
 	ev.countered.connect(func(_t, _d): play("nib_riposte", 0.0, 0.98, 1.02))
 	ev.enemy_freed.connect(func(e): if e is DogEar: play("dogear_death", -4.0, 0.97, 1.04))
+	# (Combat) the events with no hit attached
+	ev.move_started.connect(_on_move)
+	ev.shield_event.connect(func(kind): play("hc_throw_whirr", -7.0, 0.97, 1.05) if kind == "throw" else play("hc_catch", 0.0, 0.96, 1.04))
+	ev.shot_result.connect(func(_kind, _res): play("page_hit", 0.0, 0.92, 1.10))
+	ev.enemy_staggered.connect(func(e): if e is Overdue: play("overdue_stagger", -3.0, 0.97, 1.03))
+	ev.boss_step.connect(func():
+		_alt += 1
+		play("overdue_step_01" if _alt % 2 == 0 else "overdue_step_02", -6.0, 0.92, 1.06))
+
+
+## The swing itself (it also sounds on a whiff). The riposte has its own in-draw in its hit sound.
+func _on_move(id: String) -> void:
+	match id:
+		"j1": play("nib_thrust_01", -8.0, 0.95, 1.08)
+		"j2": play("nib_thrust_02", -8.0, 0.95, 1.08)
+		"bash": play("nib_thrust_02", -12.0, 0.7, 0.7)
 
 
 func _item() -> String:
@@ -44,6 +61,11 @@ func _item() -> String:
 
 func _physics_process(_delta: float) -> void:
 	_scan += 1
+	# one lub-dub every 1.2 s while Inky is on his last drop (not in cutscenes, not once he is down)
+	var comp = arena.get("comp") if arena != null else null
+	if comp != null and comp.drops == 1 and not comp.down and not comp.harmless and _scan % 72 == 0 \
+			and not arena.input_blocked():
+		play("inky_low_pulse", -10.0)
 	if _scan % 10 != 0 or arena == null:
 		return
 	for e in arena.get("enemies"):
@@ -71,6 +93,9 @@ func _on_ring(enemy: Node, kind: String) -> void:
 ## The same ring from the enemy itself, with its length in frames: the attack's own sound at contact.
 func _on_enemy_ring(kind: String, ring_f: int, e: Node) -> void:
 	var t := ring_f * TICK
+	# The contact sound is dropped if the attack was interrupted before the ring closed (a stagger, the
+	# phase change, a defeat): it only plays while the enemy is still in the attack it started.
+	_attack_of[e.get_instance_id()] = [e.state, int(e.get("now")) - int(e.get("state_f"))]
 	if e is Overdue:
 		match kind:
 			"swipe", "swipe2": play_in(t - 0.2, "overdue_swipe", -3.0, 0.95, 1.05, e)
@@ -120,4 +145,8 @@ func play_in(delay: float, file: String, db := 0.0, pitch_lo := 1.0, pitch_hi :=
 		await get_tree().create_timer(delay, false).timeout
 	if owner_node != null and not is_instance_valid(owner_node):
 		return
+	if owner_node != null and _attack_of.has(owner_node.get_instance_id()) and "now" in owner_node:
+		var a: Array = _attack_of[owner_node.get_instance_id()]
+		if owner_node.state != a[0] or int(owner_node.now) - int(owner_node.state_f) != int(a[1]):
+			return  # that attack is over or was broken off
 	play(file, db, pitch_lo, pitch_hi)
