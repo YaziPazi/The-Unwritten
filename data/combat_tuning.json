@@ -397,9 +397,9 @@
    "stuck_f": 50,
    "box": [
     20,
-    -40,
+    -34,
     52,
-    40
+    34
    ],
    "guard": 60,
    "damage": 1,
@@ -491,6 +491,7 @@
   "guarded_mult_by_weight": {
    "heavy": 0.5,
    "throw": 0.6
-  }
+  },
+  "corner_gap": 60
  }
 }

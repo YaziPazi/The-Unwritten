@@ -177,7 +177,12 @@ func _pick_up() -> void:
 
 
 func _lamp_used() -> void:
-	_go_home()
+	# let the lamp finish its save and its "Saved." line first
+	await get_tree().process_frame
+	while is_inside_tree() and Talk.active:
+		await get_tree().process_frame
+	if is_inside_tree():
+		_go_home()
 
 
 func _exit(to: Dictionary) -> void:

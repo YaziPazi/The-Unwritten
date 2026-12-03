@@ -287,8 +287,11 @@ func _tick_idle() -> void:
 
 ## Keeps the whole creature inside the hall (its rear is long).
 func _walk(v: float) -> void:
-	var lo: float = room.wall_min + (float(D["rear_px"]) if facing > 0 else float(D["front_edge"]) + 4.0)
-	var hi: float = room.wall_max - (float(D["rear_px"]) if facing < 0 else float(D["front_edge"]) + 4.0)
+	# Its snout never comes closer than corner_gap to the wall it faces: Inky always has a pocket to step
+	# back into, out of the Slam.
+	var fwd := float(D["front_edge"]) + float(D.get("corner_gap", 60))
+	var lo: float = room.wall_min + (float(D["rear_px"]) if facing > 0 else fwd)
+	var hi: float = room.wall_max - (float(D["rear_px"]) if facing < 0 else fwd)
 	var nx := clampf(feet.x + v * facing, lo, hi)
 	walking = absf(nx - feet.x) > 0.001
 	feet.x = nx
