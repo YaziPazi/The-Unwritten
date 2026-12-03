@@ -97,7 +97,7 @@ func _region_door() -> void:
 	if not Story.has_flag("region1_door_open"):
 		return  # no door there yet
 	Story.set_flag("r1_entered")
-	SceneManager.goto("region1_forest", "from_west")
+	SceneManager.goto("region1_f1", "from_west")
 
 
 func _desk() -> void:

@@ -1,0 +1,137 @@
+{
+ "room": "region1_r1",
+ "title": "The ruin's front (Dog-Ear Spitter + Dog-Ear, the notice)",
+ "room_native_size": [
+  284,
+  160
+ ],
+ "pixel_scale": 3,
+ "movement": "HKM side view",
+ "floor_y": 140,
+ "walk_x": [
+  0,
+  284
+ ],
+ "walls": {
+  "west": null,
+  "east": null
+ },
+ "composite": "r1_native_284x160.png",
+ "layers_back_to_front": [
+  {
+   "file": "layers/r1/00_sky.png",
+   "parallax": 0.05
+  },
+  {
+   "file": "layers/r1/01_far.png",
+   "parallax": 0.3
+  },
+  {
+   "file": "layers/r1/02_facade.png",
+   "parallax": 1.0,
+   "note": "the building front stands on the floor, so it must not slide"
+  },
+  {
+   "file": "layers/r1/03_main.png",
+   "parallax": 1.0
+  },
+  "enemies, Inky, effects",
+  {
+   "file": "layers/r1/04_fg.png",
+   "parallax": 1.0
+  }
+ ],
+ "platforms": [],
+ "doors": {},
+ "exits": {
+  "to_f2": {
+   "rect": [
+    0,
+    96,
+    6,
+    140
+   ],
+   "target": "region1_f2",
+   "spawn": "from_east"
+  },
+  "to_r2": {
+   "rect": [
+    278,
+    96,
+    284,
+    140
+   ],
+   "target": "region1_r2",
+   "spawn": "from_west",
+   "alt": {
+    "rect": [
+     186,
+     100,
+     216,
+     140
+    ],
+    "input": "Up or F",
+    "note": "optional: use the open door arch instead of the edge"
+   }
+  }
+ },
+ "spawns": {
+  "from_west": [
+   16,
+   140
+  ],
+  "from_east": [
+   268,
+   140
+  ]
+ },
+ "enemies": [
+  {
+   "type": "dog_ear",
+   "pos": [
+    130,
+    140
+   ],
+   "facing": "left"
+  },
+  {
+   "type": "dog_ear_spitter",
+   "pos": [
+    252,
+    140
+   ],
+   "facing": "left",
+   "note": "about 120 px of clear flagstones between it and the forest edge"
+  }
+ ],
+ "readables": {
+  "read_ruin_notice": {
+   "rect": [
+    216,
+    104,
+    250,
+    140
+   ],
+   "object_rect": [
+    227,
+    99,
+    240,
+    114
+   ],
+   "input": "F",
+   "prompt_at": [
+    233,
+    94
+   ]
+  }
+ },
+ "lamp": null,
+ "moon": {
+  "centre": [
+   68,
+   20
+  ],
+  "radius": 12
+ },
+ "light": "cool moonlight from the west (upper left); no warm light"
+}

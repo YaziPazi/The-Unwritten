@@ -54,6 +54,13 @@
    ],
    "until": "mission1_book",
    "text": "Pick up the freed book."
+  },
+  {
+   "need": [
+    "mission1_book"
+   ],
+   "until": "mission1_done",
+   "text": "Rest at the reading lamp."
   }
  ]
 }

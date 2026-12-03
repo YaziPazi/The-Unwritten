@@ -1,0 +1,104 @@
+{
+ "room": "region1_r3",
+ "title": "Collapsed reading hall (arena of the Overdue)",
+ "room_native_size": [
+  213,
+  160
+ ],
+ "pixel_scale": 3,
+ "movement": "HKM side view",
+ "camera": "locked, one screen",
+ "floor_y": 140,
+ "walls": {
+  "west": 4,
+  "east": 209
+ },
+ "walk_x": [
+  4,
+  209
+ ],
+ "composite": "r3_native_213x160.png",
+ "layers_back_to_front": [
+  "layers/r3/00_sky.png",
+  "layers/r3/01_back.png",
+  "layers/r3/02_main.png",
+  "sprites/r3_roots_seal_4x24x44.png (door seal, at 2,96)",
+  "boss, Inky, effects",
+  "layers/r3/03_fg.png"
+ ],
+ "platforms": [
+  {
+   "name": "ledge_west",
+   "x": [
+    12,
+    44
+   ],
+   "top_y": 104,
+   "one_way": true,
+   "note": "art runs to the wall (x 4-44), 7 px thick"
+  },
+  {
+   "name": "ledge_east",
+   "x": [
+    169,
+    201
+   ],
+   "top_y": 104,
+   "one_way": true,
+   "note": "art runs to the wall (x 169-208)"
+  }
+ ],
+ "doors": {
+  "entrance": {
+   "rect": [
+    4,
+    112,
+    20,
+    140
+   ],
+   "target": "region1_r2",
+   "spawn": "from_east",
+   "seal_sprite": {
+    "file": "sprites/r3_roots_seal_4x24x44.png",
+    "frame_size": [
+     24,
+     44
+    ],
+    "frames": 4,
+    "place_at": [
+     2,
+     96
+    ],
+    "order": "0 open (empty), 1-2 growing, 3 sealed",
+    "ms_per_frame": 110
+   }
+  }
+ },
+ "spawns": {
+  "from_west": [
+   24,
+   140
+  ]
+ },
+ "boss": {
+  "start": [
+   140,
+   140
+  ],
+  "intro_trigger_x": 70,
+  "note": "the dormant heap is the boss sprite; the background heaps along the wall are scenery"
+ },
+ "enemies": [],
+ "readables": {},
+ "lamp": null,
+ "moon": {
+  "centre": [
+   112,
+   21
+  ],
+  "radius": 13,
+  "note": "seen through the roof breach, in 00_sky"
+ },
+ "light": "one cool moon shaft from the breach, floor pool about x 60-156; no warm light",
+ "fg_note": "03_fg only touches the top corners and the bottom corners below y 140"
+}

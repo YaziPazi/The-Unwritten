@@ -1,0 +1,145 @@
+{
+ "room": "region1_r2",
+ "title": "The long hall (the note on the door, the reading lamp; no enemies)",
+ "room_native_size": [
+  284,
+  160
+ ],
+ "pixel_scale": 3,
+ "movement": "HKM side view",
+ "floor_y": 140,
+ "walk_x": [
+  8,
+  284
+ ],
+ "walls": {
+  "west": 8,
+  "east": null
+ },
+ "composite": "r2_native_284x160.png",
+ "composite_lamp_lit": "r2_native_284x160_lit.png",
+ "layers_back_to_front": [
+  {
+   "file": "layers/r2/00_sky.png",
+   "parallax": 0.1,
+   "note": "seen through the window holes and broken panes"
+  },
+  {
+   "file": "layers/r2/01_back.png",
+   "lit": "layers/r2/01_back_lit.png",
+   "parallax": 1.0
+  },
+  {
+   "file": "layers/r2/02_main.png",
+   "lit": "layers/r2/02_main_lit.png",
+   "parallax": 1.0
+  },
+  "reading lamp sprite",
+  "Inky, effects",
+  {
+   "file": "layers/r2/03_fg.png",
+   "parallax": 1.0
+  }
+ ],
+ "platforms": [],
+ "doors": {},
+ "exits": {
+  "to_r1": {
+   "rect": [
+    0,
+    96,
+    10,
+    140
+   ],
+   "target": "region1_r1",
+   "spawn": "from_east",
+   "note": "west edge (dark pier in 03_fg)"
+  },
+  "to_r3": {
+   "rect": [
+    268,
+    96,
+    284,
+    140
+   ],
+   "target": "region1_r3",
+   "spawn": "from_west",
+   "note": "the arena arch; walk into it"
+  }
+ },
+ "spawns": {
+  "from_west": [
+   20,
+   140
+  ],
+  "from_east": [
+   258,
+   140
+  ],
+  "lamp_respawn": [
+   200,
+   140
+  ]
+ },
+ "enemies": [],
+ "readables": {
+  "read_ruin_note": {
+   "rect": [
+    146,
+    104,
+    180,
+    140
+   ],
+   "object_rect": [
+    156,
+    88,
+    165,
+    96
+   ],
+   "input": "F",
+   "prompt_at": [
+    161,
+    82
+   ]
+  }
+ },
+ "lamp": {
+  "feet": [
+   214,
+   140
+  ],
+  "sprite": "sprites/reading_lamp_2x24x44.png",
+  "frame_size": [
+   24,
+   44
+  ],
+  "frames": [
+   "unlit",
+   "lit"
+  ],
+  "place_at": [
+   202,
+   96
+  ],
+  "interact_rect": [
+   200,
+   104,
+   230,
+   140
+  ],
+  "flame_at": [
+   214,
+   111
+  ],
+  "note": "when lit, swap 01_back/02_main for their _lit versions (warm pool baked, about 58x46 around 218,118), or keep the unlit layers and use the engine's lamp glow"
+ },
+ "moon": {
+  "centre": [
+   118,
+   40
+  ],
+  "radius": 9,
+  "note": "small, through the middle window"
+ },
+ "light": "cool moon shafts through three windows, slanting east; warm only from the lamp once lit"
+}
