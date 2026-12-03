@@ -13,6 +13,9 @@ const LIGHTS := [[37, 44, 8, "lamp"], [84, 44, 8, "lamp"], [223, 44, 8, "lamp"],
 		[160, 107, 7, "candle"], [183, 107, 7, "candle"], [152, 115, 7, "candle"], [191, 115, 7, "candle"],
 		[161, 122, 7, "candle"], [183, 122, 7, "candle"]]
 
+const BAR_HINT_AT := Vector2(249, 100)  # just below the bar door
+const BAR_HINT_RADIUS := 34.0
+
 var _inky: InkyUdlr
 var _on_stairs := false  # the message shows once per touch
 
@@ -60,8 +63,21 @@ func _build() -> void:
 	add_child(LampGlow.new(LIGHTS))
 
 
+func _arrived() -> void:
+	# The opening ends the first time Inky steps into the lobby (script v3, Part 5): saving is allowed from here.
+	if Story.has_flag("met_librarian") and not Story.has_flag("opening_done"):
+		Story.set_flag("opening_done")
+		await faded_in()
+		Story.say("lobby_first_enter")
+
+
 func _physics_process(_delta: float) -> void:
 	if input_blocked():
+		return
+	if not Story.has_flag("met_bartender") and not Story.has_flag("bar_hint_seen") \
+			and _inky.feet.distance_to(BAR_HINT_AT) < BAR_HINT_RADIUS:
+		Story.set_flag("bar_hint_seen")
+		Story.say("lobby_bar_door_hint")
 		return
 	var doors: Dictionary = layout["doors"]
 	for name in doors:

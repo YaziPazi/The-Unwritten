@@ -60,6 +60,7 @@ var _music: AudioStreamPlayer
 
 
 func _ready() -> void:
+	Ambience.play("")
 	_data = LAYOUT.data
 	_menu = _data["menu"]
 	var order: Array = _data["protagonist"]["strip_order"]
@@ -152,7 +153,7 @@ func _confirm() -> void:
 func _activate(index: int) -> void:
 	match index:
 		0:  # New Game
-			SceneManager.goto("lobby", "start")
+			Story.start_new_game()
 		1:  # Continue
 			if not SaveGame.continue_game():
 				print("Continue: no save yet.")
