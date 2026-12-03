@@ -150,6 +150,11 @@ func poll_input() -> void:
 
 # --- the tick ------------------------------------------------------------------------------------
 
+## True while the arena holds Inky still (a scripted beat, or he is down).
+func input_locked() -> bool:
+	return room != null and (room.locked or not room.active)
+
+
 func frozen() -> bool:
 	return freeze > 0
 

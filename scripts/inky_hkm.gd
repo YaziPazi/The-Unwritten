@@ -110,7 +110,7 @@ func step(delta: float) -> void:
 		return  # climb() drives him
 	if combat != null and combat.frozen():
 		return  # hitstop: no movement, no animation
-	var locked := room.input_blocked()
+	var locked: bool = room.input_blocked() or (combat != null and combat.input_locked())
 	var move := 0.0
 	var want_crouch := false
 	var jump_pressed := false

@@ -173,7 +173,7 @@ func sync() -> void:
 		_item_sprite.flip_h = flip
 		_item_sprite.position = _cell_to_local(topleft, tex.get_width(), flip)
 		_item_sprite.z_index = -1 if behind else 1
-		_item_sprite.set_light(Room.CHARACTER_TINT, 1.0, false)
+		_item_sprite.set_light(comp.room.tint, 1.0, false)
 		if item_name != _item_name:
 			_item_name = item_name
 			_item_px = _opaque_px(tex)
@@ -181,7 +181,7 @@ func sync() -> void:
 	_nub.position = _cell_to_local(hand, 2, flip)
 	_nub.z_index = 2
 	_nub.visible = nub and not eyes_only
-	_nub.set_light(Room.CHARACTER_TINT, 1.0, false)
+	_nub.set_light(comp.room.tint, 1.0, false)
 
 	# V7 opening shine: a 1 px glint sweeps along the item every 8 f; the last 8 f it blinks 2 on, 2 off.
 	_glint.visible = false

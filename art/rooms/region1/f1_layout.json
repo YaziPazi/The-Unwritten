@@ -1,0 +1,125 @@
+{
+ "room": "region1_f1",
+ "title": "Forest edge (Dog-Ear tutorial)",
+ "room_native_size": [
+  284,
+  160
+ ],
+ "pixel_scale": 3,
+ "movement": "HKM side view",
+ "floor_y": 140,
+ "walk_x": [
+  8,
+  278
+ ],
+ "walls": {
+  "west": 8,
+  "east": null
+ },
+ "composite": "f1_native_284x160.png",
+ "layers_back_to_front": [
+  {
+   "file": "layers/f1/00_sky.png",
+   "parallax": 0.05
+  },
+  {
+   "file": "layers/f1/01_far.png",
+   "parallax": 0.3
+  },
+  {
+   "file": "layers/f1/02_mid.png",
+   "parallax": 0.6
+  },
+  {
+   "file": "layers/f1/03_main.png",
+   "parallax": 1.0
+  },
+  "enemies, Inky, effects",
+  {
+   "file": "layers/f1/04_fg.png",
+   "parallax": 1.0
+  }
+ ],
+ "platforms": [],
+ "doors": {
+  "to_library": {
+   "rect": [
+    6,
+    94,
+    30,
+    140
+   ],
+   "input": "Up or F",
+   "target": "library",
+   "spawn": "from_region1",
+   "note": "wooden door set in the bole of the west tree"
+  }
+ },
+ "exits": {
+  "to_f2": {
+   "rect": [
+    278,
+    96,
+    284,
+    140
+   ],
+   "target": "region1_f2",
+   "spawn": "from_west",
+   "note": "walk off the east edge"
+  }
+ },
+ "spawns": {
+  "from_west": [
+   40,
+   140
+  ],
+  "from_east": [
+   268,
+   140
+  ]
+ },
+ "enemies": [
+  {
+   "type": "dog_ear",
+   "pos": [
+    186,
+    140
+   ],
+   "state": "asleep",
+   "facing": "left",
+   "note": "tutorial Dog-Ear in the moonlit clearing (x 150-215 is open floor)"
+  }
+ ],
+ "readables": {
+  "read_forest_board": {
+   "rect": [
+    62,
+    104,
+    102,
+    140
+   ],
+   "object_rect": [
+    70,
+    112,
+    92,
+    125
+   ],
+   "input": "F",
+   "prompt_at": [
+    81,
+    106
+   ]
+  }
+ },
+ "lamp": null,
+ "moon": {
+  "centre": [
+   148,
+   20
+  ],
+  "radius": 13,
+  "note": "in 00_sky; high in a canopy gap"
+ },
+ "light": "cool moonlight from above (shaft x 127-173 on the floor); no warm light in this room",
+ "not_walkable": "the fallen giant book at x 120-166 is scenery behind the floor line, not a platform"
+}

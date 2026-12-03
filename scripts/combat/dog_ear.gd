@@ -112,7 +112,7 @@ func ring_list() -> Array:
 	var rf := ring_frame()
 	if rf <= 0:
 		return []
-	return [{"pos": ring_point(), "t": float(rf - 1) / float(ring_f), "double": state == St.LUNGE}]
+	return [{"pos": ring_point(), "t": float(rf - 1) / float(ring_f), "double": state == St.LUNGE, "left": ring_f - rf + 1}]
 
 
 func setup(p_room: Node, p_events: CombatEvents, p_target: Node, x: float, floor_y: float, p_step := 1) -> void:
@@ -671,7 +671,7 @@ func _sync() -> void:
 	var f := mini(int(af[1]), n - 1)
 	_sprite.flip_h = facing > 0  # the art faces left
 	_sprite.show_frame(SHEETS.get(variant, SHEETS[""]), Rect2(f * _cell.x, row * _cell.y, _cell.x, _cell.y))
-	_sprite.set_light(Room.CHARACTER_TINT, 1.0, false)
+	_sprite.set_light(room.tint if room != null else Room.CHARACTER_TINT, 1.0, room != null and room.rim_top)
 	var reduce: bool = room != null and room.reduce_flashes
 	if flash > 0:
 		_sprite.set_flash(2, 0.5 if reduce else 1.0)

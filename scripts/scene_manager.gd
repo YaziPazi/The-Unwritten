@@ -7,6 +7,11 @@ const ROOMS := {
 	"bar": "res://scenes/rooms/bar.tscn",
 	"library": "res://scenes/rooms/library.tscn",
 	"loft": "res://scenes/rooms/loft.tscn",
+	"region1_forest": "res://scenes/rooms/region1_forest.tscn",
+	"region1_forest2": "res://scenes/rooms/region1_forest2.tscn",
+	"region1_ruin": "res://scenes/rooms/region1_ruin.tscn",
+	"region1_ruin2": "res://scenes/rooms/region1_ruin2.tscn",
+	"region1_boss": "res://scenes/rooms/region1_boss.tscn",
 }
 const FADE_STEPS := 6
 const STEP_TIME := 0.05  # 6 steps x 50 ms = 0.3 s each way

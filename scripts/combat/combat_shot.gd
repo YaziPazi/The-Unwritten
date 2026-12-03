@@ -84,7 +84,8 @@ func ring_list(comp: CombatComponent) -> Array:
 	var left := gap / absf(vel.x)
 	if left > ring_window:
 		return []
-	return [{"pos": pos, "t": 1.0 - left / ring_window, "double": info.get("double", false)}]
+	return [{"pos": pos, "t": 1.0 - left / ring_window, "double": info.get("double", false), "left": int(ceil(left)), "kind": kind,
+			"high": pos.y < comp.inky.feet.y - 17.0}]
 
 
 func on_result(res: String, comp: CombatComponent) -> void:

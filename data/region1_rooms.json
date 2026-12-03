@@ -1,0 +1,53 @@
+{
+ "_doc": "Region 1 combat rooms (design/miniboss.md section 11). Art and geometry come from art/rooms/region1/<art>_layout.json (the environment artist's format) when it exists; without it the room is a clearly marked code-drawn placeholder using the numbers here. enemies: type dog_ear, step 1 = the asleep tutorial Dog-Ear, 3 = open; variant spitter / damp. barks: a line over Inky the first time he passes x.",
+ "region1_forest": {
+  "art": "f1", "width": 284, "theme": "forest",
+  "west": {"room": "library", "spawn": "from_region1", "door": [6, 94, 30, 140]},
+  "east": {"room": "region1_forest2", "spawn": "from_west"},
+  "clear_flags": ["r1_f1_cleared", "r1_room1_cleared", "r1_forest_done"],
+  "enter_talk": "forest_enter", "tutorial": true,
+  "enemies": [{"type": "dog_ear", "x": 186, "step": 1}],
+  "barks": [{"x": 120, "id": "FO-moon"}],
+  "readables": [{"rect": [62, 104, 40, 36], "talk": "read_forest_board"}]
+ },
+ "region1_forest2": {
+  "art": "f2", "width": 284, "theme": "forest",
+  "west": {"room": "region1_forest", "spawn": "from_east"},
+  "east": {"room": "region1_ruin", "spawn": "from_west"},
+  "clear_flags": ["r1_f2_cleared", "r1_room2_cleared"],
+  "token": true,
+  "enemies": [{"type": "dog_ear", "x": 150, "step": 3}, {"type": "dog_ear", "x": 222, "step": 3}],
+  "barks": [{"x": 60, "id": "CB-pair"}],
+  "readables": [{"rect": [132, 104, 36, 36], "talk": "read_forest_shard"}]
+ },
+ "region1_ruin": {
+  "art": "r1", "width": 284, "theme": "ruin",
+  "west": {"room": "region1_forest2", "spawn": "from_east"},
+  "east": {"room": "region1_ruin2", "spawn": "from_west"},
+  "clear_flags": ["r1_r1_cleared", "r1_ruin_done"],
+  "enter_talk": "ruin_enter", "token": true,
+  "enemies": [{"type": "dog_ear", "x": 140, "step": 3}, {"type": "dog_ear", "x": 236, "step": 3, "variant": "spitter"}],
+  "barks": [{"x": 70, "id": "RU-windows"}],
+  "readables": [{"rect": [40, 104, 30, 36], "talk": "read_ruin_notice"}]
+ },
+ "region1_ruin2": {
+  "art": "r2", "width": 284, "theme": "ruin",
+  "west": {"room": "region1_ruin", "spawn": "from_east"},
+  "east": {"room": "region1_boss", "spawn": "from_west"},
+  "clear_flags": [],
+  "enemies": [],
+  "lamp": {"x": 210, "flag": "lamp_r1_lit"},
+  "readables": [{"rect": [58, 104, 26, 36], "talk": "read_ruin_note"}, {"rect": [128, 104, 26, 36], "talk": "read_ruin_scrapes"}]
+ },
+ "region1_boss": {
+  "art": "r3", "width": 213, "theme": "hall",
+  "west": {"room": "region1_ruin2", "spawn": "from_east"},
+  "clear_flags": ["boss1_defeated"],
+  "checkpoint": false,
+  "enemies": [],
+  "boss": {"x": 140, "trigger_x": 70},
+  "lamp": {"x": 196, "flag": "", "lit_flag": "mission1_book"},
+  "readables": [{"rect": [28, 104, 24, 36], "talk": "boss_loose_page"}],
+  "home": {"room": "library", "spawn": "desk_return"}
+ }
+}
