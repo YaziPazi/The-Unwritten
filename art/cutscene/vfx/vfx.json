@@ -1,0 +1,37 @@
+{
+ "palette": "Inky ink: 020206 / 07060f body, b6dcf6 glint (same as inky_hkm_effects.png)",
+ "ink_nib_drip": {
+  "file": "ink_nib_drip.png",
+  "cell": [
+   8,
+   14
+  ],
+  "frames": 4,
+  "ms": [
+   90,
+   90,
+   80,
+   80
+  ],
+  "loop": false,
+  "anchor": "cell (3,0) sits on the pen nib pixel. Frames 2-3 the drop falls inside the cell (4 then 9 px); after frame 3 hide it (it is lost against the desk/floor)."
+ },
+ "ink_fleck_burst": {
+  "file": "ink_fleck_burst.png",
+  "cell": [
+   9,
+   9
+  ],
+  "frames": 4,
+  "ms": [
+   60,
+   70,
+   80,
+   90
+  ],
+  "loop": false,
+  "anchor": "cell centre (4,4) on the touch point: the nib's first touch at the spike tip, and the eye dab (one eye only in side view)"
+ },
+ "layer": "draw above Inky and above the Librarian's front overlay, at 3x like the room",
+ "provenance": "drawn here by hand, pixel by pixel, in the existing effect sheet's cluster style; original"
+}

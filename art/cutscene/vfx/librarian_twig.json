@@ -1,0 +1,163 @@
+{
+ "file": "librarian_twig.png",
+ "cell": [
+  8,
+  8
+ ],
+ "frames": [
+  "as grown",
+  "rot 90 (relit)",
+  "rot 180 (relit)",
+  "rot 270 (relit)"
+ ],
+ "sizes": [
+  [
+   7,
+   3
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   7,
+   3
+  ],
+  [
+   3,
+   7
+  ]
+ ],
+ "track_note": "each step: [name, [native x, native y (top-left of the sprite box), frame], ms]. Draw at 3x ABOVE library_front.png so it sits on the desk and falls in front of it. ms 0 = stays.",
+ "track": [
+  [
+   "snap",
+   [
+    344,
+    114,
+    0
+   ],
+   80
+  ],
+  [
+   "fall",
+   [
+    344,
+    116,
+    0
+   ],
+   70
+  ],
+  [
+   "fall",
+   [
+    345,
+    121,
+    1
+   ],
+   70
+  ],
+  [
+   "fall",
+   [
+    345,
+    130,
+    2
+   ],
+   70
+  ],
+  [
+   "fall",
+   [
+    346,
+    142,
+    3
+   ],
+   70
+  ],
+  [
+   "fall",
+   [
+    346,
+    158,
+    0
+   ],
+   70
+  ],
+  [
+   "tick",
+   [
+    347,
+    173,
+    0
+   ],
+   90
+  ],
+  [
+   "bounce",
+   [
+    347,
+    171,
+    2
+   ],
+   70
+  ],
+  [
+   "rest",
+   [
+    347,
+    173,
+    0
+   ],
+   900
+  ],
+  [
+   "brushed",
+   [
+    351,
+    173,
+    0
+   ],
+   80
+  ],
+  [
+   "brushed",
+   [
+    355,
+    173,
+    0
+   ],
+   80
+  ],
+  [
+   "off",
+   [
+    358,
+    175,
+    1
+   ],
+   70
+  ],
+  [
+   "off",
+   [
+    359,
+    188,
+    2
+   ],
+   70
+  ],
+  [
+   "floor",
+   [
+    360,
+    196,
+    0
+   ],
+   0
+  ]
+ ],
+ "librarian_swap": "on the 'snap' step switch the Librarian from librarian_breathing.png to librarian_breathing_twig_snapped.png (same 6 frames and timings, the twig removed, stub top relit) and keep it for the rest of the game",
+ "source": "the small side twig of the right antler, librarian_breathing.png frames 0-5 (identical in all six), cut out pixel for pixel; rotations are lossless 90-degree turns with the antler's own lighting rule re-applied (lit O edge up-left, # outline down-right)",
+ "not_done": "no 'brush it off with one finger' Librarian frames: the twig slides off on its own"
+}

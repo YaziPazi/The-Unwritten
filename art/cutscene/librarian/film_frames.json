@@ -1,0 +1,1397 @@
+{
+ "canvas": [
+  200,
+  150
+ ],
+ "feet_y": 146,
+ "facing": "left",
+ "sequences": {
+  "idle": {
+   "frames": [
+    "lib_idle_00",
+    "lib_idle_01",
+    "lib_idle_02",
+    "lib_idle_03",
+    "lib_idle_04"
+   ],
+   "ms": [
+    640,
+    400,
+    640,
+    400,
+    110
+   ]
+  },
+  "pat": {
+   "frames": [
+    "lib_pat_00",
+    "lib_pat_01",
+    "lib_pat_02",
+    "lib_pat_03",
+    "lib_pat_04",
+    "lib_pat_05"
+   ],
+   "ms": [
+    90,
+    420,
+    110,
+    420,
+    110,
+    160
+   ]
+  },
+  "shake": {
+   "frames": [
+    "lib_shake_00",
+    "lib_shake_01",
+    "lib_shake_02",
+    "lib_shake_03"
+   ],
+   "ms": [
+    90,
+    90,
+    90,
+    110
+   ]
+  },
+  "trap": {
+   "frames": [
+    "lib_trap_00",
+    "lib_trap_01",
+    "lib_trap_02"
+   ],
+   "ms": [
+    80,
+    80,
+    600
+   ]
+  },
+  "pick": {
+   "frames": [
+    "lib_pick_00",
+    "lib_pick_01",
+    "lib_pick_02",
+    "lib_pick_03"
+   ],
+   "ms": [
+    110,
+    500,
+    140,
+    900
+   ]
+  },
+  "reach": {
+   "frames": [
+    "lib_reach_00",
+    "lib_reach_01",
+    "lib_reach_02",
+    "lib_reach_03"
+   ],
+   "ms": [
+    110,
+    110,
+    420,
+    500
+   ]
+  },
+  "back": {
+   "frames": [
+    "lib_back_00",
+    "lib_back_01",
+    "lib_back_02",
+    "lib_back_03",
+    "lib_back_04"
+   ],
+   "ms": [
+    140,
+    140,
+    900,
+    900,
+    1100
+   ]
+  },
+  "dab": {
+   "frames": [
+    "lib_dab_00",
+    "lib_dab_01",
+    "lib_dab_02",
+    "lib_dab_03",
+    "lib_dab_04"
+   ],
+   "ms": [
+    120,
+    380,
+    140,
+    160,
+    140
+   ]
+  },
+  "catch": {
+   "frames": [
+    "lib_catch_00",
+    "lib_catch_01",
+    "lib_catch_02",
+    "lib_catch_03",
+    "lib_catch_04"
+   ],
+   "ms": [
+    80,
+    80,
+    150,
+    130,
+    500
+   ]
+  },
+  "lift": {
+   "frames": [
+    "lib_lift_00",
+    "lib_lift_01",
+    "lib_lift_02",
+    "lib_lift_03",
+    "lib_lift_04"
+   ],
+   "ms": [
+    120,
+    120,
+    120,
+    140,
+    400
+   ]
+  },
+  "hold": {
+   "frames": [
+    "lib_hold_00",
+    "lib_hold_01",
+    "lib_hold_02",
+    "lib_hold_03",
+    "lib_hold_04"
+   ],
+   "ms": [
+    620,
+    380,
+    620,
+    380,
+    120
+   ]
+  },
+  "peer": {
+   "frames": [
+    "lib_peer_00",
+    "lib_peer_01"
+   ],
+   "ms": [
+    140,
+    700
+   ]
+  },
+  "lower": {
+   "frames": [
+    "lib_lower_00",
+    "lib_lower_01",
+    "lib_lower_02",
+    "lib_lower_03"
+   ],
+   "ms": [
+    160,
+    160,
+    160,
+    500
+   ]
+  },
+  "pageout": {
+   "frames": [
+    "lib_pageout_00",
+    "lib_pageout_01",
+    "lib_pageout_02",
+    "lib_pageout_03"
+   ],
+   "ms": [
+    140,
+    380,
+    140,
+    600
+   ]
+  },
+  "flinch": {
+   "frames": [
+    "lib_flinch_00",
+    "lib_flinch_01",
+    "lib_flinch_02",
+    "lib_flinch_03"
+   ],
+   "ms": [
+    60,
+    420,
+    160,
+    900
+   ]
+  },
+  "sky": {
+   "frames": [
+    "lib_sky_00",
+    "lib_sky_01",
+    "lib_sky_02",
+    "lib_sky_03",
+    "lib_sky_04"
+   ],
+   "ms": [
+    140,
+    260,
+    300,
+    500,
+    160
+   ]
+  }
+ },
+ "points": {
+  "lib_pat_01": {
+   "palm": [
+    86.1,
+    112.3
+   ],
+   "nib": null,
+   "eye": [
+    64,
+    82
+   ],
+   "front": false
+  },
+  "lib_idle_00": {
+   "palm": [
+    62,
+    140
+   ],
+   "nib": null,
+   "eye": [
+    60,
+    80
+   ],
+   "front": false,
+   "source": "librarian_rest_idle_00.png",
+   "inky": null
+  },
+  "lib_pat_03": {
+   "palm": [
+    104.1,
+    127.0
+   ],
+   "nib": null,
+   "eye": [
+    67,
+    83
+   ],
+   "front": false
+  },
+  "lib_trap_02": {
+   "palm": [
+    50.9,
+    114.3
+   ],
+   "nib": null,
+   "eye": [
+    57,
+    88
+   ],
+   "front": false
+  },
+  "lib_pick_03": {
+   "palm": [
+    57.3,
+    100.9
+   ],
+   "nib": [
+    35,
+    97
+   ],
+   "eye": [
+    60,
+    84
+   ],
+   "front": false
+  },
+  "lib_reach_03": {
+   "palm": [
+    46,
+    94
+   ],
+   "nib": [
+    25,
+    85
+   ],
+   "eye": [
+    59,
+    76
+   ],
+   "front": false,
+   "source": "librarian_reach_touch_05.png",
+   "inky": null
+  },
+  "lib_catch_04": {
+   "palm": [
+    27,
+    133
+   ],
+   "nib": null,
+   "eye": [
+    48,
+    99
+   ],
+   "front": true,
+   "source": "librarian_catch_07.png",
+   "inky": {
+    "cell": [
+     15,
+     97
+    ],
+    "state": "crouch_hold",
+    "frame": 0
+   }
+  },
+  "lib_lower_03": {
+   "palm": [
+    40.0,
+    140.0
+   ],
+   "nib": null,
+   "eye": [
+    58,
+    90
+   ],
+   "front": true
+  },
+  "lib_sky_03": {
+   "palm": [
+    76.0,
+    114.0
+   ],
+   "nib": null,
+   "eye": [
+    61,
+    83
+   ],
+   "front": false
+  },
+  "lib_flinch_01": {
+   "palm": [
+    54.4,
+    107.2
+   ],
+   "nib": null,
+   "eye": [
+    69,
+    72
+   ],
+   "front": false
+  },
+  "lib_idle_01": {
+   "palm": [
+    62,
+    140
+   ],
+   "nib": null,
+   "eye": [
+    61,
+    80
+   ],
+   "front": false,
+   "source": "librarian_rest_idle_01.png",
+   "inky": null
+  },
+  "lib_idle_02": {
+   "palm": [
+    62,
+    140
+   ],
+   "nib": null,
+   "eye": [
+    61,
+    80
+   ],
+   "front": false,
+   "source": "librarian_rest_idle_02.png",
+   "inky": null
+  },
+  "lib_idle_03": {
+   "palm": [
+    62,
+    140
+   ],
+   "nib": null,
+   "eye": [
+    60,
+    81
+   ],
+   "front": false,
+   "source": "librarian_rest_idle_03.png",
+   "inky": null
+  },
+  "lib_pat_00": {
+   "palm": [
+    64.9,
+    113.9
+   ],
+   "nib": null,
+   "eye": [
+    62,
+    81
+   ],
+   "front": false
+  },
+  "lib_idle_04": {
+   "palm": [
+    62,
+    140
+   ],
+   "nib": null,
+   "eye": [
+    60,
+    80
+   ],
+   "front": false,
+   "source": "librarian_rest_idle_04.png",
+   "inky": null
+  },
+  "lib_pat_02": {
+   "palm": [
+    94.6,
+    120.5
+   ],
+   "nib": null,
+   "eye": [
+    66,
+    82
+   ],
+   "front": false
+  },
+  "lib_pat_04": {
+   "palm": [
+    92.0,
+    148.2
+   ],
+   "nib": null,
+   "eye": [
+    64,
+    81
+   ],
+   "front": false
+  },
+  "lib_pat_05": {
+   "palm": [
+    62.0,
+    140.0
+   ],
+   "nib": null,
+   "eye": [
+    60,
+    80
+   ],
+   "front": false
+  },
+  "lib_shake_00": {
+   "palm": [
+    59.6,
+    143.2
+   ],
+   "nib": null,
+   "eye": [
+    54,
+    87
+   ],
+   "front": false
+  },
+  "lib_shake_01": {
+   "palm": [
+    65.3,
+    136.2
+   ],
+   "nib": null,
+   "eye": [
+    69,
+    73
+   ],
+   "front": false
+  },
+  "lib_shake_02": {
+   "palm": [
+    60.8,
+    141.6
+   ],
+   "nib": null,
+   "eye": [
+    57,
+    84
+   ],
+   "front": false
+  },
+  "lib_trap_00": {
+   "palm": [
+    53.2,
+    124.8
+   ],
+   "nib": null,
+   "eye": [
+    59,
+    83
+   ],
+   "front": false
+  },
+  "lib_shake_03": {
+   "palm": [
+    63.3,
+    138.5
+   ],
+   "nib": null,
+   "eye": [
+    64,
+    77
+   ],
+   "front": false
+  },
+  "lib_trap_01": {
+   "palm": [
+    52.0,
+    109.0
+   ],
+   "nib": null,
+   "eye": [
+    58,
+    85
+   ],
+   "front": false
+  },
+  "lib_pick_01": {
+   "palm": [
+    58.0,
+    100.0
+   ],
+   "nib": [
+    36,
+    96
+   ],
+   "eye": [
+    61,
+    81
+   ],
+   "front": false
+  },
+  "lib_pick_00": {
+   "palm": [
+    53.3,
+    107.9
+   ],
+   "nib": [
+    32,
+    100
+   ],
+   "eye": [
+    59,
+    85
+   ],
+   "front": false
+  },
+  "lib_pick_02": {
+   "palm": [
+    57.6,
+    100.5
+   ],
+   "nib": [
+    36,
+    96
+   ],
+   "eye": [
+    60,
+    82
+   ],
+   "front": false
+  },
+  "lib_reach_00": {
+   "palm": [
+    54,
+    104
+   ],
+   "nib": [
+    36,
+    90
+   ],
+   "eye": [
+    63,
+    75
+   ],
+   "front": false,
+   "source": "librarian_reach_touch_02.png",
+   "inky": null
+  },
+  "lib_reach_01": {
+   "palm": [
+    49,
+    98
+   ],
+   "nib": [
+    29,
+    87
+   ],
+   "eye": [
+    61,
+    75
+   ],
+   "front": false,
+   "source": "librarian_reach_touch_03.png",
+   "inky": null
+  },
+  "lib_reach_02": {
+   "palm": [
+    48,
+    96
+   ],
+   "nib": [
+    28,
+    86
+   ],
+   "eye": [
+    61,
+    74
+   ],
+   "front": false,
+   "source": "librarian_reach_touch_04.png",
+   "inky": null
+  },
+  "lib_back_00": {
+   "palm": [
+    51,
+    100
+   ],
+   "nib": [
+    31,
+    89
+   ],
+   "eye": [
+    62,
+    74
+   ],
+   "front": false,
+   "source": "librarian_draw_back_watch_00.png",
+   "inky": null
+  },
+  "lib_back_01": {
+   "palm": [
+    56,
+    105
+   ],
+   "nib": [
+    38,
+    93
+   ],
+   "eye": [
+    63,
+    74
+   ],
+   "front": false,
+   "source": "librarian_draw_back_watch_01.png",
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "lib_back_02": {
+   "palm": [
+    62,
+    108
+   ],
+   "nib": [
+    45,
+    94
+   ],
+   "eye": [
+    64,
+    73
+   ],
+   "front": false,
+   "source": "librarian_draw_back_watch_02.png",
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "lib_back_03": {
+   "palm": [
+    62,
+    108
+   ],
+   "nib": [
+    44,
+    95
+   ],
+   "eye": [
+    63,
+    80
+   ],
+   "front": false,
+   "source": "librarian_draw_back_watch_04.png",
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "lib_back_04": {
+   "palm": [
+    62,
+    109
+   ],
+   "nib": [
+    44,
+    96
+   ],
+   "eye": [
+    63,
+    83
+   ],
+   "front": false,
+   "source": "librarian_draw_back_watch_05.png",
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "lib_dab_00": {
+   "palm": [
+    57,
+    107
+   ],
+   "nib": [
+    38,
+    95
+   ],
+   "eye": [
+    62,
+    80
+   ],
+   "front": false,
+   "source": "librarian_eye_dab_01.png",
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "lib_dab_01": {
+   "palm": [
+    52,
+    105
+   ],
+   "nib": [
+    33,
+    94
+   ],
+   "eye": [
+    61,
+    80
+   ],
+   "front": false,
+   "source": "librarian_eye_dab_02.png",
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "lib_dab_02": {
+   "palm": [
+    49,
+    106
+   ],
+   "nib": [
+    30,
+    94
+   ],
+   "eye": [
+    60,
+    82
+   ],
+   "front": false,
+   "source": "librarian_eye_dab_03.png",
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "lib_dab_03": {
+   "palm": [
+    52,
+    105
+   ],
+   "nib": [
+    33,
+    94
+   ],
+   "eye": [
+    61,
+    80
+   ],
+   "front": false,
+   "source": "librarian_eye_dab_04.png",
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "lib_dab_04": {
+   "palm": [
+    58,
+    107
+   ],
+   "nib": [
+    40,
+    94
+   ],
+   "eye": [
+    63,
+    76
+   ],
+   "front": false,
+   "source": "librarian_eye_dab_05.png",
+   "inky": {
+    "cell": [
+     14,
+     81
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "lib_catch_00": {
+   "palm": [
+    51,
+    128
+   ],
+   "nib": null,
+   "eye": [
+    60,
+    82
+   ],
+   "front": false,
+   "source": "librarian_catch_02.png",
+   "inky": {
+    "cell": [
+     14,
+     87
+    ],
+    "state": "jump_fall",
+    "frame": 0
+   }
+  },
+  "lib_catch_01": {
+   "palm": [
+    44,
+    139
+   ],
+   "nib": null,
+   "eye": [
+    55,
+    89
+   ],
+   "front": false,
+   "source": "librarian_catch_03.png",
+   "inky": {
+    "cell": [
+     14,
+     92
+    ],
+    "state": "jump_fall",
+    "frame": 0
+   }
+  },
+  "lib_catch_02": {
+   "palm": [
+    28,
+    137
+   ],
+   "nib": null,
+   "eye": [
+    48,
+    101
+   ],
+   "front": true,
+   "source": "librarian_catch_05.png",
+   "inky": {
+    "cell": [
+     16,
+     101
+    ],
+    "state": "land",
+    "frame": 0
+   }
+  },
+  "lib_catch_03": {
+   "palm": [
+    28,
+    131
+   ],
+   "nib": null,
+   "eye": [
+    49,
+    98
+   ],
+   "front": true,
+   "source": "librarian_catch_06.png",
+   "inky": {
+    "cell": [
+     16,
+     95
+    ],
+    "state": "crouch_hold",
+    "frame": 0
+   }
+  },
+  "lib_lift_00": {
+   "palm": [
+    31,
+    132
+   ],
+   "nib": null,
+   "eye": [
+    52,
+    95
+   ],
+   "front": true,
+   "source": "librarian_lift_01.png",
+   "inky": {
+    "cell": [
+     19,
+     96
+    ],
+    "state": "crouch_hold",
+    "frame": 0
+   }
+  },
+  "lib_lift_02": {
+   "palm": [
+    44,
+    128
+   ],
+   "nib": null,
+   "eye": [
+    63,
+    86
+   ],
+   "front": true,
+   "source": "librarian_lift_03.png",
+   "inky": {
+    "cell": [
+     32,
+     92
+    ],
+    "state": "crouch_hold",
+    "frame": 0
+   }
+  },
+  "lib_lift_03": {
+   "palm": [
+    51,
+    126
+   ],
+   "nib": null,
+   "eye": [
+    67,
+    82
+   ],
+   "front": true,
+   "source": "librarian_lift_04.png",
+   "inky": {
+    "cell": [
+     39,
+     90
+    ],
+    "state": "crouch_hold",
+    "frame": 0
+   }
+  },
+  "lib_lift_04": {
+   "palm": [
+    54,
+    124
+   ],
+   "nib": null,
+   "eye": [
+    70,
+    81
+   ],
+   "front": true,
+   "source": "librarian_lift_05.png",
+   "inky": {
+    "cell": [
+     42,
+     88
+    ],
+    "state": "crouch_hold",
+    "frame": 0
+   }
+  },
+  "lib_hold_00": {
+   "palm": [
+    54,
+    124
+   ],
+   "nib": null,
+   "eye": [
+    70,
+    81
+   ],
+   "front": true,
+   "source": "librarian_hold_idle_00.png",
+   "inky": {
+    "cell": [
+     42,
+     88
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "lib_hold_01": {
+   "palm": [
+    54,
+    124
+   ],
+   "nib": null,
+   "eye": [
+    70,
+    81
+   ],
+   "front": true,
+   "source": "librarian_hold_idle_01.png",
+   "inky": {
+    "cell": [
+     42,
+     88
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "lib_hold_02": {
+   "palm": [
+    54,
+    124
+   ],
+   "nib": null,
+   "eye": [
+    71,
+    81
+   ],
+   "front": true,
+   "source": "librarian_hold_idle_02.png",
+   "inky": {
+    "cell": [
+     42,
+     88
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "lib_hold_03": {
+   "palm": [
+    54,
+    124
+   ],
+   "nib": null,
+   "eye": [
+    70,
+    81
+   ],
+   "front": true,
+   "source": "librarian_hold_idle_03.png",
+   "inky": {
+    "cell": [
+     42,
+     88
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "lib_hold_04": {
+   "palm": [
+    54,
+    124
+   ],
+   "nib": null,
+   "eye": [
+    70,
+    81
+   ],
+   "front": true,
+   "source": "librarian_hold_idle_04.png",
+   "inky": {
+    "cell": [
+     42,
+     88
+    ],
+    "state": "idle",
+    "frame": 0
+   }
+  },
+  "lib_peer_00": {
+   "palm": [
+    54,
+    124
+   ],
+   "nib": null,
+   "eye": [
+    68,
+    83
+   ],
+   "front": true,
+   "source": "librarian_lift_06.png",
+   "inky": {
+    "cell": [
+     42,
+     88
+    ],
+    "state": "crouch_hold",
+    "frame": 0
+   }
+  },
+  "lib_peer_01": {
+   "palm": [
+    54,
+    125
+   ],
+   "nib": null,
+   "eye": [
+    67,
+    85
+   ],
+   "front": true,
+   "source": "librarian_lift_07.png",
+   "inky": {
+    "cell": [
+     42,
+     89
+    ],
+    "state": "crouch_hold",
+    "frame": 0
+   }
+  },
+  "lib_lower_00": {
+   "palm": [
+    49.3,
+    127.9
+   ],
+   "nib": null,
+   "eye": [
+    66,
+    84
+   ],
+   "front": true
+  },
+  "lib_lower_01": {
+   "palm": [
+    44.2,
+    133.5
+   ],
+   "nib": null,
+   "eye": [
+    62,
+    87
+   ],
+   "front": true
+  },
+  "lib_lower_02": {
+   "palm": [
+    41.1,
+    138.0
+   ],
+   "nib": null,
+   "eye": [
+    59,
+    89
+   ],
+   "front": true
+  },
+  "lib_pageout_01": {
+   "palm": [
+    86.1,
+    112.3
+   ],
+   "nib": null,
+   "eye": [
+    63,
+    81
+   ],
+   "front": false
+  },
+  "lib_pageout_00": {
+   "palm": [
+    59.1,
+    112.9
+   ],
+   "nib": null,
+   "eye": [
+    61,
+    86
+   ],
+   "front": false
+  },
+  "lib_pageout_02": {
+   "palm": [
+    68.8,
+    103.3
+   ],
+   "nib": null,
+   "eye": [
+    61,
+    82
+   ],
+   "front": false
+  },
+  "lib_pageout_03": {
+   "palm": [
+    52.0,
+    112.0
+   ],
+   "nib": null,
+   "eye": [
+    59,
+    83
+   ],
+   "front": false
+  },
+  "lib_flinch_00": {
+   "palm": [
+    52.6,
+    109.0
+   ],
+   "nib": null,
+   "eye": [
+    64,
+    78
+   ],
+   "front": false
+  },
+  "lib_flinch_02": {
+   "palm": [
+    53.9,
+    114.5
+   ],
+   "nib": null,
+   "eye": [
+    66,
+    74
+   ],
+   "front": false
+  },
+  "lib_flinch_03": {
+   "palm": [
+    56.0,
+    121.0
+   ],
+   "nib": null,
+   "eye": [
+    63,
+    77
+   ],
+   "front": false
+  },
+  "lib_sky_00": {
+   "palm": [
+    69.2,
+    134.1
+   ],
+   "nib": null,
+   "eye": [
+    60,
+    84
+   ],
+   "front": false
+  },
+  "lib_sky_01": {
+   "palm": [
+    76.0,
+    128.0
+   ],
+   "nib": null,
+   "eye": [
+    59,
+    87
+   ],
+   "front": false
+  },
+  "lib_sky_02": {
+   "palm": [
+    75.2,
+    120.9
+   ],
+   "nib": null,
+   "eye": [
+    60,
+    85
+   ],
+   "front": false
+  },
+  "lib_sky_04": {
+   "palm": [
+    68.3,
+    126.0
+   ],
+   "nib": null,
+   "eye": [
+    61,
+    82
+   ],
+   "front": false
+  },
+  "lib_lift_01": {
+   "palm": [
+    37,
+    131
+   ],
+   "nib": null,
+   "eye": [
+    57,
+    90
+   ],
+   "front": true,
+   "source": "librarian_lift_02.png",
+   "inky": {
+    "cell": [
+     25,
+     95
+    ],
+    "state": "crouch_hold",
+    "frame": 0
+   }
+  }
+ },
+ "source": "idle, reach, back, dab, catch, lift, hold, peer: the cutscene artist's frames (film_dropin). pat, shake, trap, pick, lower, pageout, flinch, sky: Film builder stand-ins rendered with the artist's rig (film_build/film_poses.py)."
+}

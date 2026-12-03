@@ -7,6 +7,7 @@ const ROOMS := {
 	"bar": "res://scenes/rooms/bar.tscn",
 	"library": "res://scenes/rooms/library.tscn",
 	"loft": "res://scenes/rooms/loft.tscn",
+	"moon_roof": "res://scenes/rooms/moon_roof.tscn",
 }
 const FADE_STEPS := 6
 const STEP_TIME := 0.05  # 6 steps x 50 ms = 0.3 s each way
