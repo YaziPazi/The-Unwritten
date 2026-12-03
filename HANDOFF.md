@@ -134,6 +134,13 @@ bed) > library (desk talk) > lobby > bar > desk (starter choice) > the new door 
 - Mixed pixel sizes are allowed (user decision), but every object keeps one pixel size:
   - Room backgrounds: 1 art pixel = 1 screen pixel (the lobby is 330x220 and the bar 284x160 native, both shown with 3x3 pixels matching the characters; the camera scrolls).
   - Characters: **3x** everywhere (lobby and side-view rooms), same pixel size as the rooms.
+  - **Exception (Yazzy, Dec 3): every room where an enemy can be met is ZOOMED OUT to 2x** (rooms and
+    characters with 2x2 pixels, a 320x240 native view): region1_forest, region1_forest2, region1_ruin
+    (384x240 native) and region1_boss (356x240). Per room: `camera_scale` in `data/region1_rooms.json`
+    (`Room.camera_scale`, 3 or 2). At 2 the room node is scaled 2/3 and the camera moves by whole native px,
+    so every 3x3 block lands on exactly 2x2 screen px (checked by script on dumped frames). The UI stays 2x
+    (it is on CanvasLayers). The scale is set when a room is built, so a change happens under the room fade.
+    World code that draws at UI size inside a room (barks, InputHint) cancels the room's scale.
   - UI: 2x.
 - Never scale pixel art by non-integer amounts. Animations are stepped (about 8-10 updates/s), not smooth tweens.
 - The bar is now `art/rooms/bar_v2/` and the lobby `art/rooms/lobby_v2/` (see their FRAME.md files). `art/rooms/bar/` and `art/rooms/lobby/` are superseded.
@@ -281,10 +288,20 @@ Design: `studio/design/combat_and_starter_items_v2.md` and `studio/design/minibo
 - Test room: `godot --path . -- --combat` (debug builds). Tests: `tests/combat_tests.tscn` (frame data),
   `tests/region_tests.tscn` (a bot plays forest -> boss -> home with both items; `-- --tune` runs the boss against
   bots of different skill), `tests/starter_tests.tscn`. `tests/boss_shots.tscn` dumps frames of each boss attack.
+- The boss hall (Dec 3): 356x240, zoomed out, floor 220, ledges at 184, roots seal at (2,176), Penance starts
+  at x 250, the intro at x 90; the freed book drifts from the pile to the moon pool (178,220); the boss bar sits
+  under the floor line with the name to its left; the objective line is hidden for the whole fight.
+- Penance art is v4 (105x79 body): front edge 55 px ahead of the anchor; see `_doc_v4` under `overdue` for every
+  number that came from it (hurtbox, collider, boxes, wall pockets, the third retune: hp 680 / phase 2 at 340).
+- VFX: `art/combat/vfx/` holds the VFX artist's 47 sheets (vfx.json). `CombatFx.REPLACE` maps old effect
+  names to the new sheets; `spawn_loop / move / stop` play looping sheets; `scripts/combat/combat_vfx.gd`
+  (CombatVfx) spawns the event effects by watching the fight once per world step (wiring guide:
+  studio/status/vfx.md).
 - Tuning that differs from the design docs on purpose (bot runs showed mashing J beat the boss in about 8 s with
   the design numbers): Penance has 360 HP (phase 2 at 180), takes 25 % damage from light hits unless it is
   open (stuck after a Slam, recoiling, staggered or tumbling; bash 50 %, thrown cover 60 %), J alone never
   staggers it, and a riposte takes 4 poise instead of always staggering. All under `overdue` in the tuning file.
+  (HP is now 680 / 340 after the wide-hall retune; the 360 above is history.)
 
 ## Music (score wired Dec 3 2026)
 
