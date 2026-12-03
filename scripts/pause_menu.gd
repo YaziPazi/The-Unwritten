@@ -189,7 +189,9 @@ func _step_pose() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if state == State.CLOSED:
-		if event.is_action_pressed("pause"):
+		var scene := get_tree().current_scene
+		if event.is_action_pressed("pause") and not (scene != null and scene.has_method("pause_event_allowed") \
+				and not scene.pause_event_allowed(event)):
 			open()
 			if state == State.OPEN:
 				get_viewport().set_input_as_handled()

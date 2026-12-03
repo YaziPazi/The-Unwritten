@@ -10,6 +10,8 @@ func save_current() -> bool:
 	var room := get_tree().current_scene
 	if room == null or not room.has_method("get_save_data"):
 		return false
+	if room.has_method("can_save") and not room.can_save():
+		return false  # debug rooms (combat test room)
 	var file := FileAccess.open(PATH, FileAccess.WRITE)
 	if file == null:
 		return false

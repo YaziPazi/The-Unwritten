@@ -1,0 +1,106 @@
+{
+ "source": "original, art/combat/src/make_items.py",
+ "faces": "right",
+ "items": {
+  "nib_h": {
+   "size": [
+    22,
+    4
+   ],
+   "grip": [
+    1,
+    1
+   ]
+  },
+  "nib_thrust": {
+   "size": [
+    24,
+    4
+   ],
+   "grip": [
+    1,
+    1
+   ]
+  },
+  "nib_carry": {
+   "size": [
+    16,
+    9
+   ],
+   "grip": [
+    14,
+    1
+   ]
+  },
+  "nib_guard": {
+   "size": [
+    6,
+    13
+   ],
+   "grip": [
+    1,
+    10
+   ]
+  },
+  "cover_face": {
+   "size": [
+    12,
+    12
+   ],
+   "grip": [
+    6,
+    6
+   ]
+  },
+  "cover_34": {
+   "size": [
+    8,
+    12
+   ],
+   "grip": [
+    4,
+    6
+   ]
+  },
+  "cover_edge": {
+   "size": [
+    2,
+    12
+   ],
+   "grip": [
+    1,
+    6
+   ]
+  },
+  "cover_back": {
+   "size": [
+    12,
+    12
+   ],
+   "grip": [
+    6,
+    6
+   ]
+  },
+  "cover_side": {
+   "size": [
+    4,
+    12
+   ],
+   "grip": [
+    1,
+    6
+   ]
+  },
+  "nub": {
+   "size": [
+    4,
+    4
+   ],
+   "grip": [
+    1,
+    1
+   ]
+  }
+ }
+}

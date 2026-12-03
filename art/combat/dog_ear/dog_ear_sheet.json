@@ -1,0 +1,67 @@
+{
+ "cell": [
+  24,
+  24
+ ],
+ "anchor": [
+  12,
+  21
+ ],
+ "faces": "left (flip for right)",
+ "source": "original, art/combat/src/make_dog_ear.py (hand-drawn text maps)",
+ "anims": {
+  "idle": {
+   "row": 0,
+   "frames": 2
+  },
+  "hop": {
+   "row": 1,
+   "frames": 4
+  },
+  "flap": {
+   "row": 2,
+   "frames": 4
+  },
+  "lunge_windup": {
+   "row": 3,
+   "frames": 2
+  },
+  "lunge": {
+   "row": 4,
+   "frames": 1
+  },
+  "hurt": {
+   "row": 5,
+   "frames": 1
+  },
+  "stagger": {
+   "row": 6,
+   "frames": 2
+  },
+  "tumble": {
+   "row": 7,
+   "frames": 2
+  },
+  "asleep": {
+   "row": 8,
+   "frames": 2
+  },
+  "folded": {
+   "row": 9,
+   "frames": 2
+  },
+  "folded_hop": {
+   "row": 10,
+   "frames": 4
+  },
+  "folded_flap": {
+   "row": 11,
+   "frames": 4
+  },
+  "freed": {
+   "row": 12,
+   "frames": 4
+  }
+ },
+ "timing_note": "stepped: idle 12 f/image, hop 6, flap per attack phase, stagger 8, tumble 6, freed flat 4,4 smooth 4,4 then drift 1 px / 4 f"
+}
