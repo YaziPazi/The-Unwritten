@@ -46,7 +46,14 @@ func _build() -> void:
 
 func _arrived() -> void:
 	if arrived_at == "from_roof":
+		# He hangs out of sight in the skylight until the fade has lifted, so the whole drop is seen.
+		inky.set_physics_process(false)
+		inky.visible = false
+		await faded_in()
+		await get_tree().create_timer(0.25).timeout
 		Ambience.sfx("res://audio/opening/drop_whoosh.ogg", -6.0)
+		inky.visible = true
+		inky.set_physics_process(true)
 
 
 func _physics_process(delta: float) -> void:
