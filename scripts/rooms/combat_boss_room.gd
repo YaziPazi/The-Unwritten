@@ -1,10 +1,13 @@
 class_name CombatBossRoom
 extends CombatRegionRoom
-## R3, the collapsed reading hall: Penance (design/miniboss.md). One screen, camera locked.
-## Flow: Inky passes x 70 -> letterbox bars, roots seal the entrance, the heap gets up, its bark, the name
+## R3, the collapsed reading hall: Penance (design/miniboss.md). The hall is 356x240 native and is shown
+## ZOOMED OUT (camera_scale 2 in data/region1_rooms.json: a 320x240 view at 2x pixels, x follows Inky
+## 0..36; Yazzy's pick, Dec 3), so the whole fight reads at once. The UI stays at 2x.
+## Flow: Inky passes x 90 -> letterbox bars, roots seal the entrance, the heap gets up, its bark, the name
 ## card, bars out (about 4 s; on a retry none of that: it assembles in 0.5 s) -> the fight (two phases)
-## -> last hit: 20 f hitstop, its last bark, the heap sags, the loose pages drift to the small book and
-## settle, the roots pull back -> Inky touches the book: boss_book_freed, he lifts it (OV-B4),
+## -> last hit: 20 f hitstop, its last bark, the heap sags, the small book lifts off the pile and drifts to
+## the moon pool (the layout's book point, under the moon), the loose pages drift to it and settle, the
+## roots pull back -> Inky touches the book: boss_book_freed, he lifts it (OV-B4),
 ## BOOK RECOVERED, flag mission1_book -> the hall's reading lamp lights -> resting there (or walking out)
 ## goes home to the Librarian's desk (spawn desk_return).
 ## Flags: boss1_seen (intro shown), boss1_defeated, mission1_book.
@@ -22,16 +25,26 @@ var _door_seal: Sprite2D
 var _book: Sprite2D
 var _book_t := 0
 var _started := false
+var book_pos := Vector2.ZERO  # where the freed book lies (native px, its bottom centre)
+var _rest := Vector2(178, 220)  # the moon pool: where the book comes to rest (cfg boss.book_point)
+
+const BOSS_BARK_UP := 84.0  # its lines sit over the hump (the v4 body is 79 px tall)
 
 
 func _after_build() -> void:
 	var B: Dictionary = cfg["boss"]
+	if B.has("book_point"):
+		_rest = Vector2(float(B["book_point"][0]), float(B["book_point"][1]))
+	var seal_at := Vector2(2, floor_y - 44.0)
+	var ent: Dictionary = lay.get("doors", {}).get("entrance", {})
+	if ent.has("seal_sprite"):
+		seal_at = Vector2(float(ent["seal_sprite"]["place_at"][0]), float(ent["seal_sprite"]["place_at"][1]))
 	_door_seal = Sprite2D.new()
 	_door_seal.texture = SEAL
 	_door_seal.centered = false
 	_door_seal.region_enabled = true
 	_door_seal.scale = Vector2(S, S)
-	_door_seal.position = Vector2(2, 96) * S
+	_door_seal.position = seal_at * S
 	_door_seal.region_rect = Rect2(0, 0, 24, 44)
 	add_child(_door_seal)
 	_book = Sprite2D.new()
@@ -50,6 +63,7 @@ func _after_build() -> void:
 		boss.state = Overdue.St.DEAD
 		arena.add_child(boss)
 		book_ready = not CombatStory.has_flag("mission1_book")
+		book_pos = _rest
 		_place_book()
 		_book.visible = book_ready
 		_started = true
@@ -57,14 +71,19 @@ func _after_build() -> void:
 		arena.add_enemy(boss)
 		bar = BossBar.new()
 		bar.marker = float(CombatTuning.section("overdue")["phase2_at"]) / float(CombatTuning.section("overdue")["hp"])
+		if camera_scale == 2:
+			# zoomed out, the fighters' feet are at screen row 440: the rail sits in the strip under the floor
+			# line (UI rows 224-238) with the name to its left, so nothing covers them
+			bar.pos = Vector2(BossBar.POS.x + 14.0, 224.0)
+			bar.name_left = true
 		add_child(bar)
 		boss.phase_changed.connect(_on_phase2)
-		boss.low_hp.connect(func(): CombatStory.bark(arena, "OV-low", boss, 62.0))
+		boss.low_hp.connect(func(): CombatStory.bark(arena, "OV-low", boss, BOSS_BARK_UP))
 		boss.defeated.connect(_on_defeated)
 
 
 func _place_book() -> void:
-	_book.position = (boss.book_point() - Vector2(8, 13)).round() * S
+	_book.position = (book_pos - Vector2(8, 13)).round() * S
 
 
 func _door_frames(frames: Array) -> void:
@@ -85,7 +104,7 @@ func _room_step() -> void:
 	if not _started and inky.feet.x > float(cfg["boss"]["trigger_x"]):
 		_started = true
 		_intro()
-	elif book_ready and not busy and absf(inky.feet.x - boss.book_point().x) < 7.0 and inky.on_floor():
+	elif book_ready and not busy and absf(inky.feet.x - book_pos.x) < 7.0 and inky.on_floor():
 		_pick_up()
 	elif fighting and not arena.locked:
 		pass
@@ -110,9 +129,9 @@ func _intro() -> void:
 	Ambience.sfx("res://audio/sfx/combat/overdue_assemble.ogg", -2.0)
 	boss.wake(false)
 	await get_tree().create_timer(0.7).timeout
-	CombatStory.bark(arena, "OV-B1", boss, 62.0)
+	CombatStory.bark(arena, "OV-B1", boss, BOSS_BARK_UP)
 	await get_tree().create_timer(0.9).timeout
-	await overlay.card("PENANCE", 1.5, 178.0)
+	await overlay.card("PENANCE", 1.5, 56.0)  # up in the sky of the breach, clear of both fighters
 	overlay.bars(false)
 	arena.locked = false
 	busy = false
@@ -126,7 +145,7 @@ func _on_phase2() -> void:
 	_phase_heal()
 	_cool_room()
 	await get_tree().create_timer(0.35).timeout
-	CombatStory.bark(arena, "OV-B2", boss, 62.0)
+	CombatStory.bark(arena, "OV-B2", boss, BOSS_BARK_UP)
 	await get_tree().create_timer(1.8).timeout
 	if fighting:
 		CombatStory.bark(arena, "OV-B2-inky", inky, 38.0)
@@ -160,7 +179,7 @@ func _on_defeated() -> void:
 	CombatStory.set_flag("boss1_defeated")
 	CombatStory.drops = comp.drops
 	await get_tree().create_timer(0.5).timeout
-	CombatStory.bark(arena, "OV-B3", boss, 56.0)
+	CombatStory.bark(arena, "OV-B3", boss, BOSS_BARK_UP - 12.0)
 	# the heap sags and the books fall away in two waves (the defeat animation), with loose bits
 	for wave in 2:
 		for i in 5:
@@ -171,21 +190,46 @@ func _on_defeated() -> void:
 		await get_tree().physics_frame
 	if not is_inside_tree():
 		return
+	book_pos = boss.book_point()
 	_place_book()
 	_book.visible = true
 	Ambience.sfx("res://audio/sfx/combat/book_freed.ogg", -5.0)
-	arena.fx.spawn("shard_pop", boss.book_point() + Vector2(0, -8), 1, 6)
+	arena.fx.spawn("shard_pop", book_pos + Vector2(0, -8), 1, 6)
+	await _drift_book()
+	if not is_inside_tree():
+		return
 	# the lore beat: every loose page in the hall lifts and drifts toward the book, then lies still
 	var n := int(CombatTuning.section("overdue")["lore_drift_f"])
-	var to := boss.book_point() + Vector2(0, -3)
+	var to := book_pos + Vector2(0, -3)
 	for i in 9:
-		var from := Vector2(16.0 + i * 23.0, floor_y - 2.0)
+		var from := Vector2(20.0 + i * 39.0, floor_y - 2.0)
 		arena.fx.particle("fleck", from, Vector2((to.x - from.x) / float(n) * 0.6, -0.1), n, 0.0016)
 	await get_tree().create_timer(n / 60.0).timeout
 	await _door_frames([2, 1, 0])
 	inky.walk_min = 6.0
 	book_ready = true
 	busy = false
+
+
+## The small book lifts off the pile and drifts in a low arc to the moon pool under the moon, stepped in
+## whole native px (10 steps a second, like the rest of the animation), trailing a few page bits.
+func _drift_book() -> void:
+	var from := book_pos
+	var to := _rest
+	await get_tree().create_timer(0.35).timeout
+	var steps := clampi(int(absf(to.x - from.x) / 7.0), 5, 16)
+	for i in range(1, steps + 1):
+		if not is_inside_tree():
+			return
+		var t := float(i) / float(steps)
+		book_pos = from.lerp(to, t) + Vector2(0, -roundf(sin(t * PI) * 16.0))
+		_place_book()
+		if i % 2 == 0:
+			arena.fx.particle("fleck", book_pos + Vector2(0, -6), Vector2(signf(from.x - to.x) * 0.3, 0.1), 24, 0.02)
+		await get_tree().create_timer(0.1).timeout
+	book_pos = to
+	_place_book()
+	arena.fx.spawn("dust", to, 1)
 
 
 func _pick_up() -> void:
@@ -228,8 +272,14 @@ func _lamp_used() -> void:
 func _exit(to: Dictionary) -> void:
 	if CombatStory.has_flag("mission1_book"):
 		_go_home()
-	elif not fighting:
+	elif not fighting and not busy and _roots_open():
 		super(to)
+
+
+## The roots hold the entrance from the intro until the defeat beat has played out (walk_min is 24 then):
+## standing against them must not walk him out of the hall.
+func _roots_open() -> bool:
+	return inky.walk_min < 24.0
 
 
 ## Home with the book: a fade straight to the Librarian's desk.
@@ -261,3 +311,8 @@ func _phase_heal() -> void:
 		arena.fx.spawn("catch", inky.feet + Vector2(0, -16), 1)
 		if ResourceLoader.exists("res://audio/sfx/combat/drop_refill.ogg"):
 			Ambience.sfx("res://audio/sfx/combat/drop_refill.ogg", -6.0)
+
+
+## The objective line stays hidden for the whole fight (intro to the last hit) and during the beats.
+func hide_objective() -> bool:
+	return busy or fighting

@@ -471,7 +471,9 @@ func _boss_and_home() -> void:
 	else:
 		await secs(2.0)
 	await until(free_to_move, 10.0)
-	if r.boss.has_method("book_point"):
+	if "book_pos" in r:
+		book_x = r.book_pos.x  # it drifts from the pile to the moon pool
+	elif r.boss.has_method("book_point"):
 		book_x = r.boss.book_point().x  # where the heap fell apart
 	r.inky.place(Vector2(book_x, r.inky.floor_y))
 	var seen := await expect_talk("hall: touching the book reads it", "FP1")

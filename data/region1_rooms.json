@@ -160,7 +160,8 @@
  },
  "region1_boss": {
   "art": "r3",
-  "width": 213,
+  "width": 356,
+  "camera_scale": 2,
   "theme": "hall",
   "west": {
    "room": "region1_ruin2",
@@ -172,11 +173,15 @@
   "checkpoint": false,
   "enemies": [],
   "boss": {
-   "x": 118,
-   "trigger_x": 52
+   "x": 250,
+   "trigger_x": 90,
+   "book_point": [
+    178,
+    220
+   ]
   },
   "lamp": {
-   "x": 58,
+   "x": 72,
    "flag": "",
    "lit_flag": "mission1_book"
   },

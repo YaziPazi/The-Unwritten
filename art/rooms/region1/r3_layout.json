@@ -1,60 +1,96 @@
 {
  "room": "region1_r3",
- "title": "Collapsed reading hall (arena of Penance)",
+ "title": "Collapsed reading hall (arena of the Overdue), wide and tall version",
  "room_native_size": [
-  213,
-  160
+  356,
+  240
  ],
- "pixel_scale": 3,
+ "pixel_scale": "3 (view 213x160) or 2 (view 320x240): the room serves both",
  "movement": "HKM side view",
- "camera": "locked, one screen",
- "floor_y": 140,
+ "view_3x_top": 80,
+ "camera": {
+  "mode": "follow Inky horizontally",
+  "3x": {
+   "view_native": [
+    213,
+    160
+   ],
+   "x_min": 0,
+   "x_max": 143,
+   "y": 80,
+   "note": "shows rows 80-239; the floor line sits at view row 140 as in the other rooms"
+  },
+  "2x": {
+   "view_native": [
+    320,
+    240
+   ],
+   "x_min": 0,
+   "x_max": 36,
+   "y": 0,
+   "note": "shows every row"
+  }
+ },
+ "floor_y": 220,
  "walls": {
   "west": 4,
-  "east": 209
+  "east": 351
  },
  "walk_x": [
   4,
-  209
+  351
  ],
- "composite": "r3_native_213x160.png",
+ "composite": "r3_native_356x240.png",
  "layers_back_to_front": [
-  "layers/r3/00_sky.png",
-  "layers/r3/01_back.png",
-  "layers/r3/02_main.png",
-  "sprites/r3_roots_seal_4x24x44.png (door seal, at 2,96)",
+  {
+   "file": "layers/r3/00_sky.png",
+   "parallax": 1.0,
+   "note": "keep at 1.0: the moon must stay inside the breach, whose rim is in 01_back"
+  },
+  {
+   "file": "layers/r3/01_back.png",
+   "parallax": 1.0
+  },
+  {
+   "file": "layers/r3/02_main.png",
+   "parallax": 1.0
+  },
+  "sprites/r3_roots_seal_4x24x44.png (door seal, at 2,176)",
   "boss, Inky, effects",
-  "layers/r3/03_fg.png"
+  {
+   "file": "layers/r3/03_fg.png",
+   "parallax": 1.0
+  }
  ],
  "platforms": [
   {
    "name": "ledge_west",
    "x": [
-    12,
-    44
+    16,
+    48
    ],
-   "top_y": 104,
+   "top_y": 184,
    "one_way": true,
-   "note": "art runs to the wall (x 4-44), 7 px thick"
+   "note": "36 above the floor; art runs to the wall (x 4-48), 7 px thick"
   },
   {
    "name": "ledge_east",
    "x": [
-    169,
-    201
+    308,
+    340
    ],
-   "top_y": 104,
+   "top_y": 184,
    "one_way": true,
-   "note": "art runs to the wall (x 169-208)"
+   "note": "art runs to the wall (x 308-350)"
   }
  ],
  "doors": {
   "entrance": {
    "rect": [
     4,
-    112,
+    192,
     20,
-    140
+    220
    ],
    "target": "region1_r2",
    "spawn": "from_east",
@@ -67,7 +103,7 @@
     "frames": 4,
     "place_at": [
      2,
-     96
+     176
     ],
     "order": "0 open (empty), 1-2 growing, 3 sealed",
     "ms_per_frame": 110
@@ -77,28 +113,39 @@
  "spawns": {
   "from_west": [
    24,
-   140
+   220
   ]
  },
  "boss": {
   "start": [
-   140,
-   140
+   250,
+   220
   ],
-  "intro_trigger_x": 70,
-  "note": "the dormant heap is the boss sprite; the background heaps along the wall are scenery"
+  "intro_trigger_x": 90,
+  "note": "the dormant heap is the boss sprite; x 100-256 has no scenery at all in rows 176-220"
  },
+ "book_point": {
+  "pos": [
+   178,
+   220
+  ],
+  "note": "centre of the moon pool, straight under the moon: where the freed book can come to rest"
+ },
+ "clean_floor_x": [
+  100,
+  256
+ ],
  "enemies": [],
  "readables": {},
  "lamp": null,
  "moon": {
   "centre": [
-   112,
-   21
+   178,
+   94
   ],
-  "radius": 13,
-  "note": "seen through the roof breach, in 00_sky"
+  "radius": 11,
+  "note": "in 00_sky, seen through the breach (x 72-286). At 2x it sits high over the hall; at 3x it is at the top of the view (view row 14)"
  },
- "light": "one cool moon shaft from the breach, floor pool about x 60-156; no warm light",
- "fg_note": "03_fg only touches the top corners and the bottom corners below y 140"
+ "light": "one wide cool moon shaft from the breach, floor pool about x 90-266; the back wall below y 176 is dark and plain; no warm light",
+ "fg_note": "03_fg touches only the top corners of each camera's view (rows 0-30 and 80-110 at the side walls) and the bottom corners below the floor line"
 }

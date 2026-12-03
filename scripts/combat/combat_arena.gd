@@ -331,7 +331,7 @@ func _view_min() -> float:
 
 
 func _view_max() -> float:
-	return minf(wall_max, host.cam.x / S + 213.0 + 4.0)
+	return minf(wall_max, host.cam.x / S + host.view_native().x + 4.0)
 
 
 func _body_contact() -> void:
@@ -638,10 +638,11 @@ func _tick_shake() -> void:
 ## the camera position the room has just set.
 func _process(_delta: float) -> void:
 	if _shake_off != 0 and host != null:
+		# whole native px at the room's own pixel size (3 screen px normally, 2 when zoomed out)
 		if _shake_vertical:
-			host.position.y += _shake_off * S
+			host.position.y += _shake_off * host.camera_scale
 		else:
-			host.position.x += _shake_off * _shake_dir * S
+			host.position.x += _shake_off * _shake_dir * host.camera_scale
 
 
 func sync_inky_visuals() -> void:
@@ -679,16 +680,18 @@ class _TextDraw:
 
 	func _ready() -> void:
 		z_index = 60
-		scale = Vector2(2, 2)  # UI pixels
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 	func _draw() -> void:
+		# UI pixels (2 screen px) whatever the room's pixel size: cancel the room's scale
+		var cs := float(arena.host.camera_scale)
+		scale = Vector2(2, 2) / arena.host.world_k()
 		for b in arena._barks:
 			var p: Vector2 = b["at"].feet if b["at"] is Object else b["at"]
-			var c := (p + Vector2(0, -float(b["up"]))).round() * 3.0 / 2.0
+			var c := (p + Vector2(0, -float(b["up"]))).round() * cs / 2.0
 			# keep the line inside the view
 			var w := CombatText.width(CombatText.smart(b["text"]))
-			var left: float = arena.host.cam.x / 2.0 + 4.0
+			var left: float = arena.host.cam.x / 3.0 * cs / 2.0 + 4.0
 			var x := clampf(c.x - w / 2.0, left, left + 312.0 - w)
 			# last 8 frames: a 2-step dither-out stand-in (blink), no alpha fade
 			if int(b["left"]) < 8 and (int(b["left"]) / 2) % 2 == 0:

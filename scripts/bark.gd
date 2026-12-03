@@ -34,7 +34,7 @@ func _ready() -> void:
 func _place() -> void:
 	if follow != null and is_instance_valid(follow):
 		at = follow.feet + follow_offset
-	position = (at * Room.S).round()
+	position = at.round() * Room.S  # on the room's 3 px grid, so it lands on whole screen px at any camera scale
 
 
 func _process(delta: float) -> void:
@@ -49,7 +49,9 @@ func _draw() -> void:
 	var shown := int(_t * CPS)
 	var over := _t - text.length() / CPS - HOLD
 	var a := 1.0 if over <= 0.0 else clampf(1.0 - ceilf(over / 0.06) / FADE_STEPS, 0.0, 1.0)
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2(2, 2))  # UI pixels
+	# UI pixels (2 screen px), cancelling the room's own scale (2/3 when the room is zoomed out)
+	var k := get_global_transform_with_canvas().get_scale().x
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2(2, 2) / (k if k > 0.0 else 1.0))
 	var y := -11.0 * _rows.size()
 	for row in _rows:
 		var part := row.left(maxi(shown, 0))

@@ -305,7 +305,7 @@ func play(item: String) -> void:
 	check(t >= 0, "%s R3: the book lies ready after the defeat beat" % item)
 	await shot("r3_%s_book" % item)
 	check(r.inky.walk_min < 10.0, "%s R3: the roots have pulled back" % item)
-	await walk_to(boss.book_point().x)
+	await walk_to(r.book_pos.x)  # the book drifts from the pile to the moon pool (the layout's book point)
 	t = await wait_for(func(): return CombatStory.has_flag("mission1_book"), 60 * 12)
 	check(t >= 0, "%s R3: touching the book -> BOOK RECOVERED, mission1_book set" % item)
 	await shot("r3_%s_recovered" % item)

@@ -84,7 +84,7 @@ static func bark(arena: CombatArena, id: String, who: Node2D, up := 40.0) -> voi
 			var anchor := _BarkAnchor.new()
 			anchor.who = who
 			anchor.host = arena.host
-			anchor.half = CombatText.width(bark_text(id)) / 3.0 + 4.0  # UI px -> native px
+			anchor.half = CombatText.width(bark_text(id)) / float(arena.host.camera_scale) + 4.0  # half the UI width in native px
 			b.add_child(anchor)
 			b.follow = anchor
 			b.follow_offset = Vector2(0, -up)
@@ -135,5 +135,5 @@ class _BarkAnchor:
 				return Vector2.ZERO
 			var left: float = host.cam.x / Room.S
 			var lo := left + minf(half, 100.0)
-			var hi := left + 213.0 - minf(half, 100.0)
+			var hi := left + host.view_native().x - minf(half, 100.0)
 			return Vector2(clampf(who.feet.x, lo, maxf(lo, hi)), who.feet.y)

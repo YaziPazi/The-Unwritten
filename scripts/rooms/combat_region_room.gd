@@ -52,7 +52,8 @@ func _build() -> void:
 		has_art = true
 	width = float(lay["room_native_size"][0]) if has_art else float(cfg["width"])
 	floor_y = float(lay.get("floor_y", 140))
-	size_native = Vector2(width, 160)
+	size_native = Vector2(width, float(lay["room_native_size"][1]) if has_art else 160.0)
+	camera_scale = int(cfg.get("camera_scale", 3))  # 2 = the zoomed-out framing (the boss hall)
 	rim_top = true  # moonlight from above
 	var walk: Array = lay.get("walk_x", [6, width - 6])
 	var walk_min := maxf(float(walk[0]), 6.0)

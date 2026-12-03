@@ -24,6 +24,8 @@ const GHOST_STEP := 2.0  # px per tick once it drains
 enum St { HIDDEN, OPENING, FILLING, SHOWN, BREAKING, GONE }
 
 var title := "Penance"
+var pos := POS  # top-left of the rail in UI px; a room may move it (the zoomed-out hall puts it under the floor line)
+var name_left := false  # draw the name to the left of the rail instead of above it (keeps it off the fighters)
 var state := St.HIDDEN
 var frac := 1.0  # health 0..1
 var phase := 1
@@ -124,16 +126,16 @@ func _draw_ui() -> void:
 		for p in _pieces:
 			if _t > 34 and (_t / 2) % 2 == 0:
 				continue  # blinks out at the end (stepped, no fade)
-			var pos: Vector2 = (POS + Vector2(p["pos"])).round()
-			_ui.draw_texture_rect_region(FRAME, Rect2(pos, Rect2(p["rect"]).size), p["rect"])
+			var at: Vector2 = (pos + Vector2(p["pos"])).round()
+			_ui.draw_texture_rect_region(FRAME, Rect2(at, Rect2(p["rect"]).size), p["rect"])
 		return
 	var half := _open if state == St.OPENING else W / 2
 	# the rail, opened from the centre
 	var src := Rect2(W / 2 - half, 0, half * 2, H)
-	_ui.draw_texture_rect_region(FRAME, Rect2(POS + Vector2(W / 2 - half, 0), src.size), src)
+	_ui.draw_texture_rect_region(FRAME, Rect2(pos + Vector2(W / 2 - half, 0), src.size), src)
 	if state == St.OPENING:
 		return
-	var o := POS + TROUGH.position
+	var o := pos + TROUGH.position
 	var ramp: Array = MOON if phase >= 2 else PAPER
 	# damage ghost: the pale strip between the health now and the health a moment ago
 	if _ghost > _shown:
@@ -150,4 +152,7 @@ func _draw_ui() -> void:
 	_ui.draw_rect(Rect2(o + Vector2(mx - 1, 0), Vector2(2, TROUGH.size.y)), INK)
 	# the name, above the rail's left end
 	if state == St.SHOWN or state == St.FILLING:
-		CombatText.draw(_ui, POS + Vector2(9, -9), title, PAPER[0])
+		if name_left:
+			CombatText.draw(_ui, pos + Vector2(-CombatText.width(title) - 4, 4), title, PAPER[0])
+		else:
+			CombatText.draw(_ui, pos + Vector2(9, -9), title, PAPER[0])

@@ -364,10 +364,10 @@
   "light_stagger_cap_f": 600,
   "riposte_poise": 4,
   "hurtbox": [
-   -32,
-   -52,
-   74,
-   52
+   -34,
+   -68,
+   86,
+   68
   ],
   "body_half_w": 24,
   "body_h": 48,
@@ -380,9 +380,9 @@
    "active_f": 5,
    "recovery_f": 40,
    "box": [
-    22,
+    24,
     -28,
-    58,
+    71,
     24
    ],
    "guard": 30,
@@ -398,9 +398,9 @@
    "active_f": 4,
    "stuck_f": 50,
    "box": [
-    20,
+    24,
     -34,
-    52,
+    63,
     34
    ],
    "guard": 60,
@@ -454,7 +454,8 @@
    "guard": 40,
    "damage": 1,
    "recovery_f": 36,
-   "every": 3
+   "every": 3,
+   "spawn_dx": 28
   },
   "defeat_hitstop_f": 20,
   "banner_f": 120,
@@ -481,23 +482,24 @@
     0
    ]
   },
-  "front_edge": 40,
+  "front_edge": 55,
   "keep_gap": [
    8,
    30
   ],
-  "body_offset": -6,
-  "rear_px": 58,
+  "body_offset": 2,
+  "rear_px": 50,
   "guarded_mult": 0.25,
   "light_can_stagger": false,
   "guarded_mult_by_weight": {
    "heavy": 0.6,
    "throw": 0.8
   },
-  "corner_gap": 60,
+  "corner_gap": 66,
   "p2_chains": true,
   "p2_chain_idle_f": 16,
-  "phase2_heal_drops": 2
+  "phase2_heal_drops": 2,
+  "_doc_v4": "Penance v4 art (Dec 3): the body is 105x79 (v3 122x90), the snout is 55 px ahead of the anchor (front_edge 55, art front_edge_x 21), hurtbox = the art's suggestion (cell x24 y40 w86 h68 -> [-34,-68,86,68]), collider 44x48 centred 2 px ahead of the anchor (body_offset 2, half 24, so Inky stops 26 px ahead of it), tail 49 px behind (rear_px 50). Attack boxes keep the design's reach from the front edge (Swipe +40, Slam +32, Slam 34 high so the 36 px ledges stay safe) and still start at 24, under the chin, where Inky stands when he is pressed against the collider. corner_gap 66: in the 356-wide hall the Slam and the Swipe both stop short of Inky when he backs against the roots (x 24) or the east wall, so each wall keeps a pocket; a pocket camper gets the Spit instead. Slam dust is spread over the Slam box, the Pulse waves start either side of the heart (pulse.spawn_dx)."
  },
  "juice": {
   "_doc": "Feel values. perfect_deflect_f: a deflect on press frame <= this gets a short slow motion (perfect_slowmo_f real frames at half speed). last_enemy_slowmo_f: the same when a room's last small enemy is freed. deflect_push_px: the attacker is knocked back off the guard.",

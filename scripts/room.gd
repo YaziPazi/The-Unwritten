@@ -3,6 +3,11 @@ extends Node2D
 ## Base for every room. Layout JSON coordinates are native pixels; rooms and characters are drawn with
 ## 3x3 pixels, so 1 character pixel = 1 room pixel. The room node itself is the world: the camera
 ## moves it by whole multiples of 3 screen px, clamped to the room.
+## `camera_scale` (per room, 3 or 2): screen px per native px for the room's world. 3 is the normal framing
+## (a 213x160 native view). 2 is the zoomed-out framing (a 320x240 native view, used by the boss hall): the
+## room node is scaled by 2/3, so every 3x3 block the world draws lands on exactly 2x2 screen px (all
+## world drawing sits on the 3 px grid and the camera moves by whole native px). The UI lives on
+## CanvasLayers, which the room's scale does not touch, so it stays at 2x.
 ## Subclasses fill in _build() (layers, NPCs, the player) and the _on_* input hooks.
 
 const S := 3
@@ -20,6 +25,7 @@ var cam := Vector2.ZERO  # top-left of the view, screen px
 var ambience := ""  # looping bed for this room ("" = silence), see Ambience
 var ambience_db := -6.0
 var arrived_at := ""  # the spawn name Inky came in by ("" when continuing a save)
+var camera_scale := 3  # 3 = normal framing, 2 = zoomed out (see the top of this file); set it in _build()
 
 
 func _ready() -> void:
@@ -90,15 +96,28 @@ func _process(_delta: float) -> void:
 	_update_camera()
 
 
+## The view in native px (213x160 at camera_scale 3, 320x240 at 2).
+func view_native() -> Vector2:
+	return (VIEW / float(camera_scale)).floor()
+
+
+## Screen px per room-node px: 1 normally, 2/3 when zoomed out. World code that converts native px to
+## screen px multiplies by S * world_k() (= camera_scale).
+func world_k() -> float:
+	return float(camera_scale) / float(S)
+
+
 func _update_camera() -> void:
 	if player == null:
 		return
-	var room_px := size_native * S
-	var target: Vector2 = player.feet * S - VIEW / 2.0 - Vector2(0, 16 * S)  # centre on his body
-	target.x = clampf(target.x, 0.0, maxf(room_px.x - VIEW.x, 0.0))
-	target.y = clampf(target.y, 0.0, maxf(room_px.y - VIEW.y, 0.0))
-	cam = (target / S).floor() * S  # snap to the 3 px grid
-	position = -cam
+	var vn := view_native()
+	var target: Vector2 = player.feet - vn / 2.0 - Vector2(0, 16)  # centre on his body
+	target.x = clampf(target.x, 0.0, maxf(size_native.x - vn.x, 0.0))
+	target.y = clampf(target.y, 0.0, maxf(size_native.y - vn.y, 0.0))
+	target = target.floor()  # whole native px
+	cam = target * S  # `cam` stays in the room's own 3x px (code divides it by S for native px)
+	scale = Vector2.ONE * world_k()
+	position = -target * camera_scale
 
 
 func input_blocked() -> bool:

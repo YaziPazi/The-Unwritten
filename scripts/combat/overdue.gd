@@ -2,7 +2,7 @@ class_name Overdue
 extends Node2D
 ## "Penance", region 1's mini-boss (design/miniboss.md): a heap of lost, rain-swollen books fused by
 ## a moon splinter around the mission book. Every number is under "overdue" in data/combat_tuning.json.
-## HP 200 (phase 2 at 100), poise 8, no contact damage, 1 drop per hit, one attack at a time:
+## HP and phase from the tuning file (640 / 320 now), poise 8, no contact damage, 1 drop per hit, one attack at a time:
 ##   Page Swipe (single ring 30 f; phase 2: Double Swipe, a second 24 f ring), Spine Slam (double ring
 ##   40 f, guard-crush, then STUCK 50 f with no armour), Page Spit (mouth ring, then pages with their own
 ##   rings: mid / high), Shard Pulse (phase 2, every 3rd pick: double ring, two floor waves to jump).
@@ -392,11 +392,15 @@ func _tick_slam() -> void:
 	var r := int(S["ring_f"])
 	if state_f == r + 1:
 		room.shake("slam", 1, true)
-		var front := feet + Vector2(facing * (float(D["front_edge"]) + 6.0), 0)
+		# the head-book hits the floor about 16 px behind the snout (slam_slam frame 1); the dust runs from
+		# there across the Slam box, so the puffs show how far it reaches
+		var impact := feet + Vector2(facing * (float(D["front_edge"]) - 16.0), 0)
+		var box: Array = S["box"]
+		var reach := float(box[0]) + float(box[2]) - (float(D["front_edge"]) - 16.0)
 		for i in 4:
-			room.fx.spawn("dust", front + Vector2(-18 + i * 12, 0), -1 if i < 2 else 1)
-		debris(front + Vector2(0, -4), 7, 0, 1.6)
-		room.fx.spawn("bash", front + Vector2(0, -4), facing, 5)
+			room.fx.spawn("dust", impact + Vector2(facing * roundf(reach * i / 3.0), 0), facing if i > 0 else -facing)
+		debris(impact + Vector2(0, -4), 7, 0, 1.6)
+		room.fx.spawn("bash", impact + Vector2(0, -4), facing, 5)
 	if state_f > r + int(S["active_f"]) + int(S["stuck_f"]):
 		_to_idle(int(D["idle_f"][phase - 1]))
 
@@ -439,7 +443,8 @@ func _tick_pulse() -> void:
 		var b: Array = P["box"]
 		for dir in [-1, 1]:
 			var shot := CombatShot.new()
-			shot.setup("wave", Vector2(feet.x + dir * 30.0, room.floor_y - float(b[1]) / 2.0),
+			var heart_x := shard_point().x  # the waves start either side of the splinter, not the anchor
+			shot.setup("wave", Vector2(roundf(heart_x + dir * float(P.get("spawn_dx", 30))), room.floor_y - float(b[1]) / 2.0),
 					Vector2(float(P["speed"]) / 60.0 * dir, 0), Vector2(float(b[0]), float(b[1])),
 					{"damage": int(P["damage"]), "guard": int(P["guard"]), "kind": "wave", "double": true}, WAVE_TEX, 6, 2)
 			shot.fly_from = 2
