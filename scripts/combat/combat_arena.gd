@@ -296,6 +296,8 @@ func step_world() -> void:
 		debug.refresh()
 	var clear := living() == 0
 	if clear and not _was_clear:
+		for g in [_glyph_j, _glyph_k, _glyph_l]:
+			g.armed = false  # nothing left to teach in this room
 		events.all_freed.emit()
 		cleared.emit()
 	_was_clear = clear

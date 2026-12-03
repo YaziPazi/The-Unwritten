@@ -88,6 +88,7 @@ func _ready() -> void:
 	_frames = sd["anims"]
 	_sheet = load(DIR + "overdue_sheet.png")
 	_sheet_p2 = load(DIR + "overdue_sheet_phase2_full.png") if ResourceLoader.exists(DIR + "overdue_sheet_phase2_full.png") else _sheet
+	z_index = -1  # behind Inky: he must always read in front of the big body
 	_sprite = LitSprite.new()
 	_sprite.offset = -_anchor
 	add_child(_sprite)
