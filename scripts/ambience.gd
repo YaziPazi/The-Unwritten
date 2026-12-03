@@ -7,6 +7,7 @@ const STEPS := 6
 const STEP_TIME := 0.08
 
 var current := ""
+var played := {}  # one-shot name -> times played this run (the flow test checks the fights are not silent)
 var _player: AudioStreamPlayer
 var _target_db := 0.0
 var _busy := false
@@ -19,6 +20,13 @@ func _ready() -> void:
 	_player = AudioStreamPlayer.new()
 	_player.bus = &"SFX"
 	add_child(_player)
+	get_tree().node_added.connect(_on_node_added)
+
+
+## Every fight gets its sounds: a CombatSfx listener on each CombatArena (see scripts/combat_sfx.gd).
+func _on_node_added(node: Node) -> void:
+	if node is CombatArena:
+		node.add_child.call_deferred(CombatSfx.new())
 
 
 ## Switches to the bed at `path` ("" = silence) at `db`.
@@ -55,12 +63,18 @@ func _run() -> void:
 
 
 ## A one-shot on the SFX bus that keeps playing through a room change. Missing files are skipped.
-func sfx(path: String, db := 0.0) -> void:
+## Each call gets its own player, so a sound is never cut off by the next one (ring ticks, hits).
+func sfx(path: String, db := 0.0, pitch_lo := 1.0, pitch_hi := 1.0) -> void:
 	if not ResourceLoader.exists(path):
 		return
+	played[path.get_file().get_basename()] = int(played.get(path.get_file().get_basename(), 0)) + 1
 	var p := AudioStreamPlayer.new()
 	p.stream = load(path)
 	p.volume_db = db
+	if pitch_hi > pitch_lo:
+		p.pitch_scale = randf_range(pitch_lo, pitch_hi)  # a small random pitch so repeats do not sound stamped
+	elif pitch_lo != 1.0:
+		p.pitch_scale = pitch_lo
 	p.bus = &"SFX"
 	add_child(p)
 	p.finished.connect(p.queue_free)

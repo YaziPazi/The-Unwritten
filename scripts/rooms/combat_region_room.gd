@@ -314,6 +314,7 @@ func _on_cleared() -> void:
 	if bool(cfg.get("tutorial", false)):
 		_bark_once("CB-freed")
 	if _seal and not open_east:
+		Ambience.sfx("res://audio/sfx/combat/roots_unseal.ogg", -4.0)  # (Integrator) SFX map: the roots open
 		for f in [2, 1, 0]:
 			await get_tree().create_timer(0.11).timeout
 			_set_seal(f)
