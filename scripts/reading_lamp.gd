@@ -15,10 +15,14 @@ func _init(r: Rect2 = Rect2(), lamp_flag := "") -> void:
 
 
 func activate() -> void:
+	Ambience.sfx("res://audio/sfx/combat/lamp_light.ogg", -3.0)
 	await Story.say("lamp_save")
 	if flag != "":
 		Story.set_flag(flag)
 	Story.lamp_rested.emit()
 	rested.emit()
 	var ok := SaveGame.save_current()
+	Ambience.sfx("res://audio/sfx/combat/drop_refill.ogg", -6.0)
+	if ok:
+		Ambience.sfx("res://audio/sfx/combat/save_chime.ogg", -7.0)
 	await Story.play(Story.dialogue("lamp_save_confirm") if ok else [{"speaker": "", "text": "Not saved."}])

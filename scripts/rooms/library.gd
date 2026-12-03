@@ -148,6 +148,7 @@ func _starter() -> void:
 		add_child(chooser)
 		chooser.begin(self)
 		item = await chooser.chosen
+		Ambience.sfx("res://audio/sfx/combat/ui_choice_confirm.ogg", -4.0)
 		chooser.queue_free()
 		cutscene = false
 	else:

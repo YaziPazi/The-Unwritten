@@ -489,6 +489,13 @@ func _boss_and_home() -> void:
 
 
 func _end_and_continue() -> void:
+	var silent := []
+	for n in ["telegraph_tick", "deflect_ting", "dogear_hurt", "dogear_death", "overdue_assemble", "overdue_hurt",
+			"overdue_defeat", "roots_seal", "roots_unseal", "book_freed", "item_pickup", "book_recovered_sting",
+			"lamp_light", "save_chime", "paper_rustle", "ui_choice_confirm"]:
+		if not Ambience.played.has(n):
+			silent.append(n)
+	ok(silent.is_empty(), "the mission's sounds played (never heard: %s; played: %d kinds)" % [str(silent), Ambience.played.size()])
 	ok(await until(func(): return scene() != null and scene().scene_file_path == Story.END_CARD and not SceneManager.busy, 6.0),
 			"then the end card")
 	ok(Story.has_flag("mission1_done"), "mission1_done set")

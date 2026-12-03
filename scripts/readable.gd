@@ -12,5 +12,6 @@ func _init(r: Rect2 = Rect2(), id := "") -> void:
 
 
 func activate() -> void:
+	Ambience.sfx("res://audio/sfx/combat/paper_rustle.ogg", -8.0, 0.92, 1.10)
 	await Story.say(talk_id)
 	Story.set_flag("read_" + talk_id)

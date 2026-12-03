@@ -68,6 +68,8 @@ func _place_book() -> void:
 
 
 func _door_frames(frames: Array) -> void:
+	# (Integrator) SFX map: the roots seal / open
+	Ambience.sfx("res://audio/sfx/combat/roots_seal.ogg" if int(frames[-1]) == 3 else "res://audio/sfx/combat/roots_unseal.ogg", -3.0 if int(frames[-1]) == 3 else -4.0)
 	for f in frames:
 		_door_seal.region_rect = Rect2(int(f) * 24, 0, 24, 44)
 		await get_tree().create_timer(0.11).timeout
@@ -104,6 +106,7 @@ func _intro() -> void:
 	overlay.bars(true)
 	_door_frames([1, 2, 3])
 	await get_tree().create_timer(0.3).timeout
+	Ambience.sfx("res://audio/sfx/combat/overdue_assemble.ogg", -2.0)
 	boss.wake(false)
 	await get_tree().create_timer(0.7).timeout
 	CombatStory.bark(arena, "OV-B1", boss, 62.0)
@@ -168,6 +171,7 @@ func _on_defeated() -> void:
 		return
 	_place_book()
 	_book.visible = true
+	Ambience.sfx("res://audio/sfx/combat/book_freed.ogg", -5.0)
 	arena.fx.spawn("shard_pop", boss.book_point() + Vector2(0, -8), 1, 6)
 	# the lore beat: every loose page in the hall lifts and drifts toward the book, then lies still
 	var n := int(CombatTuning.section("overdue")["lore_drift_f"])
@@ -195,10 +199,12 @@ func _pick_up() -> void:
 	boss.book_taken = true
 	arena.visuals.raise_item = at
 	arena.visuals.raise_frame = 0
+	Ambience.sfx("res://audio/sfx/combat/item_pickup.ogg", -5.0)
 	await get_tree().create_timer(0.2).timeout
 	arena.visuals.raise_frame = 1
 	CombatStory.bark(arena, "OV-B4", inky, 44.0)
 	await get_tree().create_timer(1.4).timeout
+	Ambience.sfx("res://audio/sfx/combat/book_recovered_sting.ogg", -3.0)
 	await overlay.card(CombatStory.card_title("book_recovered", "BOOK RECOVERED"), 2.0, 60.0)
 	arena.visuals.raise_frame = -1
 	arena.visuals.raise_item = null
