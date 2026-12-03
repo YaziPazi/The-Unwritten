@@ -39,16 +39,8 @@ func l_press() -> bool:
 	return true
 
 
+## The HKM frame to hold underneath: none, the combat sheet frames are shown by InkyCombatVisuals.
 func pose() -> Array:
-	match visual_pose():
-		"nib_windup": return ["crouch_enter", 0]
-		"nib_thrust": return ["walk", 0]
-		"nib_follow": return ["land", 2]
-		"nib_guard": return ["jump_anticipation", 0]
-		"riposte_windup": return ["jump_anticipation", 0]
-		"riposte_thrust": return ["walk", 2]
-		"hurt": return ["jump_apex", 0]
-		"guard_break": return ["land", 0]
 	return []
 
 

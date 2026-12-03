@@ -32,7 +32,7 @@ func flash_note(t: String) -> void:
 func refresh() -> void:
 	queue_redraw()
 	var c: CombatComponent = room.comp
-	var e: DogEar = null
+	var e: Node = null
 	for x in room.enemies:
 		if is_instance_valid(x):
 			e = x
@@ -44,9 +44,9 @@ func refresh() -> void:
 	lines.append("ink %d  drops %d%s%s" % [int(c.ink), c.drops, "  OPENING %d" % c.opening_left if c.opening_left > 0 else "",
 			"  hitstop %d" % c.freeze if c.freeze > 0 else ""])
 	if e:
-		lines.append("Dog-Ear %s  hp %d  poise %d  step %d  d %d" % [e.state_name(), e.hp, e.poise, e.step_num, int(e.distance())])
+		lines.append("%s %s  hp %d  poise %d  d %d" % [e.get_script().get_global_name(), e.state_name(), e.hp, e.poise, int(e.distance())])
 	else:
-		lines.append("Dog-Ear: freed (R respawns)")
+		lines.append("no enemy (R Dog-Ear, G Spitter, O the Overdue)")
 	lines.append("1 Nib 2 Hardcover  R respawn  T slow%s  H boxes  B backdrop  F5 reload" % (" ON" if room.slow_mo else ""))
 	if _note_t > 0:
 		_note_t -= 1
@@ -69,6 +69,9 @@ func _draw() -> void:
 		if is_instance_valid(e):
 			_box(e.hurtbox(), Color(0.3, 0.9, 0.4))
 			_box(e.attack_box(), Color(0.95, 0.25, 0.2))
+	for sh in room.shots:
+		if is_instance_valid(sh):
+			_box(sh.box(), Color(0.95, 0.25, 0.2))
 
 
 func _box(r: Rect2, col: Color, filled := false) -> void:

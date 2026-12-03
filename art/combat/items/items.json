@@ -1,45 +1,56 @@
 {
- "source": "original, art/combat/src/make_items.py",
+ "source": "original, studio/art/combat_anim/src/items.py (hand-drawn text maps)",
  "faces": "right",
+ "grip_note": "grip = sprite px that sits on the hand point (top-left px of the 2x2 hand); nub.png is drawn over the grip when the pose says nub",
  "items": {
   "nib_h": {
    "size": [
     22,
-    4
+    5
    ],
    "grip": [
-    1,
-    1
+    2,
+    2
    ]
   },
   "nib_thrust": {
    "size": [
-    24,
-    4
+    22,
+    5
    ],
    "grip": [
-    1,
-    1
-   ]
-  },
-  "nib_carry": {
-   "size": [
-    16,
-    9
-   ],
-   "grip": [
-    14,
-    1
+    2,
+    2
    ]
   },
   "nib_guard": {
    "size": [
-    6,
-    13
+    5,
+    22
    ],
    "grip": [
-    1,
-    10
+    2,
+    19
+   ]
+  },
+  "nib_carry": {
+   "size": [
+    22,
+    12
+   ],
+   "grip": [
+    19,
+    2
+   ]
+  },
+  "nib_back": {
+   "size": [
+    22,
+    5
+   ],
+   "grip": [
+    19,
+    2
    ]
   },
   "cover_face": {
@@ -48,28 +59,8 @@
     12
    ],
    "grip": [
-    6,
-    6
-   ]
-  },
-  "cover_34": {
-   "size": [
-    8,
-    12
-   ],
-   "grip": [
-    4,
-    6
-   ]
-  },
-  "cover_edge": {
-   "size": [
-    2,
-    12
-   ],
-   "grip": [
-    1,
-    6
+    5,
+    5
    ]
   },
   "cover_back": {
@@ -79,7 +70,17 @@
    ],
    "grip": [
     6,
-    6
+    5
+   ]
+  },
+  "cover_34": {
+   "size": [
+    8,
+    12
+   ],
+   "grip": [
+    3,
+    5
    ]
   },
   "cover_side": {
@@ -89,18 +90,104 @@
    ],
    "grip": [
     1,
-    6
+    5
+   ]
+  },
+  "cover_edge": {
+   "size": [
+    2,
+    12
+   ],
+   "grip": [
+    0,
+    5
+   ]
+  },
+  "book_closed": {
+   "size": [
+    8,
+    10
+   ],
+   "grip": [
+    3,
+    4
+   ]
+  },
+  "book_open": {
+   "size": [
+    11,
+    3
+   ],
+   "grip": [
+    5,
+    1
    ]
   },
   "nub": {
    "size": [
-    4,
-    4
+    2,
+    2
    ],
    "grip": [
-    1,
-    1
+    0,
+    0
    ]
+  },
+  "cover_34_back": {
+   "size": [
+    8,
+    12
+   ],
+   "grip": [
+    4,
+    5
+   ]
+  }
+ },
+ "world": {
+  "nib_world": {
+   "size": [
+    8,
+    22
+   ],
+   "anchor": [
+    4,
+    22
+   ],
+   "note": "bottom-centre sits on the stand top / floor"
+  },
+  "hardcover_world": {
+   "size": [
+    14,
+    15
+   ],
+   "anchor": [
+    7,
+    15
+   ],
+   "note": "bottom-centre sits on the stand top / floor"
+  },
+  "book_world": {
+   "size": [
+    14,
+    9
+   ],
+   "anchor": [
+    7,
+    9
+   ],
+   "note": "bottom-centre sits on the stand top / floor"
+  },
+  "stand_ink": {
+   "size": [
+    12,
+    10
+   ],
+   "anchor": [
+    6,
+    10
+   ],
+   "note": "ink-drawn pedestal (Inky ramp); the item world sprite sits bottom-centre on its top row (10 px above the floor)"
   }
  }
 }

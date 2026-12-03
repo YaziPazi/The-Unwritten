@@ -17,7 +17,7 @@ const A_COUNTER := &"counter"
 const PRIORITY := [A_BLOCK, A_COUNTER, A_ATTACK]  # same-frame presses: K beats L beats J
 
 var inky: InkyHkm
-var room: Node  # CombatProtoRoom
+var room: Node  # the CombatArena
 var events: CombatEvents
 var item: CombatItem
 
@@ -59,6 +59,10 @@ var since_hurt := 999
 # Pushes applied by InkyHkm.step(): [px per frame, frames left]
 var _pushes: Array = []
 
+var refill_on_down := true  # test room / practice goose; real rooms set false and handle inky_down
+var down := false  # no drops left: the room takes over (respawn)
+var harmless := false  # practice goose: hits never cost a drop
+
 # Input
 var _buffer := {}  # action -> age in frames
 var _pending := {}  # presses latched by poll_input() since the last tick
@@ -98,6 +102,22 @@ func set_item(id: String) -> void:
 	opening_left = 0
 	grace_left = 0
 	string_last = ""
+
+
+## Reading lamp / respawn: full drops and ink, every state cleared.
+func restore() -> void:
+	drops = int(T["drops"])
+	ink = float(T["ink_max"])
+	down = false
+	iframes = 0
+	hitstun_left = 0
+	freeze = 0
+	_pushes.clear()
+	_buffer.clear()
+	_pending.clear()
+	consume_opening()
+	move_id = ""
+	_enter(State.FREE)
 
 
 func reload_tuning() -> void:
@@ -461,7 +481,7 @@ func _deflect(attacker: Node2D) -> void:
 
 
 func _hurt(attacker: Node2D, info: Dictionary) -> void:
-	drops = maxi(0, drops - int(info["damage"]))
+	drops = maxi(0, drops - (0 if harmless else int(info["damage"])))
 	freeze = CombatTuning.hitstop("inky_hit")
 	white_out = 2
 	hitstun_left = int(T["hitstun_f"])
@@ -476,8 +496,12 @@ func _hurt(attacker: Node2D, info: Dictionary) -> void:
 	last_detail = "drops %d" % drops
 	events.inky_hurt.emit(drops)
 	if drops <= 0:
-		drops = int(T["drops"])  # prototype: no death, the drops refill
-		last_detail = "drops refilled (prototype)"
+		if refill_on_down:
+			drops = int(T["drops"])  # test room and practice: no death, the drops refill
+			last_detail = "drops refilled"
+		else:
+			down = true
+			events.inky_down.emit()
 
 
 # --- what InkyHkm asks ---------------------------------------------------------------------------

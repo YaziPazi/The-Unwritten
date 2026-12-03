@@ -158,16 +158,8 @@ func drop() -> void:
 	shield = Shield.HAND
 
 
+## The HKM frame to hold underneath: none, the combat sheet frames are shown by InkyCombatVisuals.
 func pose() -> Array:
-	match visual_pose():
-		"bash_windup", "throw_windup": return ["crouch_enter", 0]
-		"bash": return ["walk", 0]
-		"throw_release": return ["walk", 2]
-		"cover_follow": return ["land", 2]
-		"cover_guard": return ["jump_anticipation", 0]
-		"catch": return ["land", 0]
-		"hurt": return ["jump_apex", 0]
-		"guard_break": return ["land", 0]
 	return []
 
 

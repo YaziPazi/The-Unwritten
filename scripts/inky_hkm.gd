@@ -269,8 +269,6 @@ func _advance(delta: float) -> void:
 
 func _sync() -> void:
 	position = feet.round() * Room.S
-	if combat != null:
-		combat.sync_visuals()
 	if _sprite == null:
 		return
 	_shadow.visible = not climbing
@@ -283,6 +281,8 @@ func _sync() -> void:
 		_sprite.show_frame(SHEET, Rect2(_label_px + _frame * _cell.x, row * _cell.y, _cell.x, _cell.y))
 	if room:
 		room.light_sprite(_sprite, feet)
+	if combat != null:
+		combat.sync_visuals()  # may swap in a combat pose frame, and places the held item
 
 
 func _spawn_land_splat() -> void:

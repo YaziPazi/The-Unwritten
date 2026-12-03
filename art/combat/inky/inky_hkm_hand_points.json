@@ -1,0 +1,268 @@
+{
+ "note": "hand point = cell px (facing right) of the TOP-LEFT pixel of the 2x2 hand nub, for every existing HKM frame. The item is placed with its grip px (items.json) on this point; the nub is drawn over it when the carry entry says nub. low=true frames (squashed / crouched) use the carry_low sprite so nothing pokes through the floor. jump_rise / jump_fall already have a drawn hand: the point is exactly on it.",
+ "hand": {
+  "idle": [
+   [
+    15,
+    21
+   ],
+   [
+    15,
+    22
+   ],
+   [
+    15,
+    21
+   ],
+   [
+    15,
+    21
+   ]
+  ],
+  "walk": [
+   [
+    16,
+    22
+   ],
+   [
+    15,
+    21
+   ],
+   [
+    15,
+    22
+   ],
+   [
+    15,
+    21
+   ]
+  ],
+  "jump_anticipation": [
+   [
+    16,
+    24
+   ]
+  ],
+  "jump_rise": [
+   [
+    18,
+    17
+   ],
+   [
+    18,
+    18
+   ]
+  ],
+  "jump_apex": [
+   [
+    16,
+    21
+   ]
+  ],
+  "jump_fall": [
+   [
+    18,
+    17
+   ],
+   [
+    18,
+    18
+   ]
+  ],
+  "land": [
+   [
+    16,
+    25
+   ],
+   [
+    15,
+    20
+   ],
+   [
+    15,
+    22
+   ]
+  ],
+  "crouch_enter": [
+   [
+    16,
+    24
+   ]
+  ],
+  "crouch_hold": [
+   [
+    17,
+    23
+   ],
+   [
+    17,
+    23
+   ]
+  ],
+  "crouch_exit": [
+   [
+    16,
+    24
+   ]
+  ]
+ },
+ "low": {
+  "idle": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "walk": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "jump_anticipation": [
+   true
+  ],
+  "jump_rise": [
+   false,
+   false
+  ],
+  "jump_apex": [
+   false
+  ],
+  "jump_fall": [
+   false,
+   false
+  ],
+  "land": [
+   true,
+   false,
+   false
+  ],
+  "crouch_enter": [
+   true
+  ],
+  "crouch_hold": [
+   true,
+   true
+  ],
+  "crouch_exit": [
+   true
+  ]
+ },
+ "carry": {
+  "nib": {
+   "carry": {
+    "sprite": "nib_carry",
+    "behind": true,
+    "nub": true,
+    "offset": [
+     0,
+     0
+    ]
+   },
+   "carry_low": {
+    "sprite": "nib_back",
+    "behind": true,
+    "nub": true,
+    "offset": [
+     0,
+     0
+    ]
+   },
+   "held": {
+    "sprite": "nib_guard",
+    "behind": false,
+    "nub": true,
+    "offset": [
+     0,
+     0
+    ]
+   },
+   "held_up": {
+    "sprite": "nib_guard",
+    "behind": false,
+    "nub": true,
+    "offset": [
+     0,
+     0
+    ]
+   }
+  },
+  "hardcover": {
+   "carry": {
+    "sprite": "cover_34",
+    "behind": false,
+    "nub": false,
+    "offset": [
+     0,
+     0
+    ]
+   },
+   "carry_low": {
+    "sprite": "cover_34",
+    "behind": false,
+    "nub": false,
+    "offset": [
+     0,
+     0
+    ]
+   },
+   "held": {
+    "sprite": "cover_34",
+    "behind": false,
+    "nub": false,
+    "offset": [
+     0,
+     0
+    ]
+   },
+   "held_up": {
+    "sprite": "cover_34",
+    "behind": false,
+    "nub": false,
+    "offset": [
+     3,
+     -4
+    ]
+   }
+  },
+  "book": {
+   "carry": {
+    "sprite": "book_closed",
+    "behind": false,
+    "nub": true,
+    "offset": [
+     0,
+     0
+    ]
+   },
+   "carry_low": {
+    "sprite": "book_closed",
+    "behind": false,
+    "nub": true,
+    "offset": [
+     0,
+     0
+    ]
+   },
+   "held": {
+    "sprite": "book_closed",
+    "behind": false,
+    "nub": true,
+    "offset": [
+     0,
+     0
+    ]
+   },
+   "held_up": {
+    "sprite": "book_closed",
+    "behind": false,
+    "nub": true,
+    "offset": [
+     1,
+     -3
+    ]
+   }
+  }
+ }
+}
