@@ -78,6 +78,9 @@ func _run() -> void:
 	room.add_child(s)
 	s.chosen.connect(func(item): got = item)
 	s.begin(room)
+	# Stand-alone run: the library itself is not driving the scene, so a stray F at the desk must not make it
+	# start a second chooser (with the flag set it only says its "after the starter" line).
+	CombatStory.set_flag("starter_item", "nib")
 	var t := 0
 	while not s.running and t < 3000:
 		await get_tree().physics_frame
@@ -151,6 +154,12 @@ func _run() -> void:
 	check(got == "nib", "Up / F at the desk while holding an item chooses it (got '%s')" % got)
 	await frames(5)
 	check(room.inky.combat == null and not room.inky.external_step, "Inky is handed back to the room (no combat hook left)")
+	if "cutscene" in room:
+		room.cutscene = false  # the library does this itself after `chosen`
+	t = 0
+	while (Talk.active or room.input_blocked()) and t < 900:
+		await get_tree().physics_frame
+		t += 1
 	var x0: float = room.inky.feet.x
 	Input.action_press("move_left")
 	await frames(20)
