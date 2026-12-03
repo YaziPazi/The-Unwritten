@@ -1,0 +1,40 @@
+{
+ "file": "page_spit_sheet.png",
+ "cell": [
+  9,
+  7
+ ],
+ "anchor": [
+  4,
+  3
+ ],
+ "faces": "left (flip for right); the page itself is 7x5",
+ "anims": {
+  "fly": {
+   "frames": [
+    0,
+    1
+   ],
+   "ms": [
+    67,
+    67
+   ],
+   "loop": true
+  },
+  "crumple": {
+   "frames": [
+    2,
+    3,
+    4
+   ],
+   "ms": [
+    50,
+    50,
+    50
+   ],
+   "loop": false
+  }
+ },
+ "notes": "hit box 7x5 centred on the anchor. Mid page: centre 12 px above the floor (block or deflect). The red ring (V23) is drawn by code and travels with it (miniboss.md 4.1). Colours = the Spitter ramp, dark outline so it reads on dark rooms and on pale stone.",
+ "source": "original, studio/art/combat_anim/src/build_dog_extras.py"
+}

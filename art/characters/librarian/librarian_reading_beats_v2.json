@@ -1,0 +1,119 @@
+{
+ "version": 2,
+ "cell": [
+  136,
+  116
+ ],
+ "ground_y": 112,
+ "sheet": "librarian_reading_beats_v2.png",
+ "rects": [
+  [
+   0,
+   0,
+   136,
+   116
+  ],
+  [
+   136,
+   0,
+   136,
+   116
+  ],
+  [
+   272,
+   0,
+   136,
+   116
+  ],
+  [
+   408,
+   0,
+   136,
+   116
+  ],
+  [
+   544,
+   0,
+   136,
+   116
+  ],
+  [
+   680,
+   0,
+   136,
+   116
+  ],
+  [
+   816,
+   0,
+   136,
+   116
+  ],
+  [
+   952,
+   0,
+   136,
+   116
+  ],
+  [
+   1088,
+   0,
+   136,
+   116
+  ],
+  [
+   1224,
+   0,
+   136,
+   116
+  ]
+ ],
+ "beats": {
+  "blink": {
+   "frames": [
+    0,
+    1,
+    2
+   ],
+   "ms": [
+    60,
+    110,
+    60
+   ],
+   "total_ms": 230
+  },
+  "spectacle_slip": {
+   "frames": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "ms": [
+    650,
+    70,
+    90,
+    160,
+    50
+   ],
+   "total_ms": 1020,
+   "note": "the spectacles slip 1 px and hold (the joke is the slow slip), then a nose scrunch (snout rows under the glasses up 1 px) lifts them back, 1 px past rest, and they settle"
+  },
+  "glance_up": {
+   "frames": [
+    8,
+    9
+   ],
+   "ms": [
+    520,
+    60
+   ],
+   "total_ms": 580,
+   "note": "replaces the antler twitch: the Librarian looks up from the page for about half a second, as if Inky made a noise"
+  }
+ },
+ "use": "play a beat right after a reading_idle pass ends (its last frame is the same picture as reading_idle frame 0); each beat ends ready to go back to reading_idle frame 0. Suggested loop: page_flip, reading_idle, blink, reading_idle, page_flip, reading_idle, spectacle_slip, reading_idle, page_flip, reading_idle, glance_up, reading_idle; or pick one beat at random every 2nd idle pass.",
+ "pronoun_note": "the Librarian is they/them",
+ "source": "edits of librarian_reading_idle.png frame 0 only: the eye pixels dimmed, closed or moved up 1 px; the spectacles moved 1 px as one rigid piece; the snout rows under them raised 1 px for one frame. No new colours. The v1 antler twitch is dropped."
+}

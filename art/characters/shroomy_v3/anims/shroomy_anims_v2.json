@@ -1,0 +1,283 @@
+{
+ "cell": [
+  56,
+  56
+ ],
+ "pivot": [
+  27,
+  55
+ ],
+ "pivot_note": "same as scripts/apprentice_npc.gd: bottom-centre, lowest opaque row 54 on every frame",
+ "figure_height_px": 30,
+ "source": "edits of art/characters/shroomy_v3/shroomy_v3_front.png, no new colours. The raised forearm in the wave is hand-placed at two angles from the same small set of pixels (hand, cuff, sleeve end): it is a redraw of about 25 pixels, not a copy of an existing raised arm (none exists for v3). If it is rejected, generate the raised-arm pose with PixelLab from shroomy_v3_front.png.",
+ "animations": {
+  "idle": {
+   "sheet": "shroomy_idle.png",
+   "rects": [
+    [
+     0,
+     0,
+     56,
+     56
+    ],
+    [
+     56,
+     0,
+     56,
+     56
+    ],
+    [
+     112,
+     0,
+     56,
+     56
+    ],
+    [
+     168,
+     0,
+     56,
+     56
+    ],
+    [
+     224,
+     0,
+     56,
+     56
+    ],
+    [
+     280,
+     0,
+     56,
+     56
+    ],
+    [
+     336,
+     0,
+     56,
+     56
+    ],
+    [
+     392,
+     0,
+     56,
+     56
+    ],
+    [
+     448,
+     0,
+     56,
+     56
+    ],
+    [
+     504,
+     0,
+     56,
+     56
+    ],
+    [
+     560,
+     0,
+     56,
+     56
+    ],
+    [
+     616,
+     0,
+     56,
+     56
+    ],
+    [
+     672,
+     0,
+     56,
+     56
+    ],
+    [
+     728,
+     0,
+     56,
+     56
+    ],
+    [
+     784,
+     0,
+     56,
+     56
+    ],
+    [
+     840,
+     0,
+     56,
+     56
+    ]
+   ],
+   "ms": [
+    260,
+    120,
+    140,
+    200,
+    160,
+    120,
+    300,
+    120,
+    140,
+    200,
+    160,
+    120,
+    200,
+    60,
+    90,
+    60
+   ],
+   "loop": true,
+   "total_ms": 2450,
+   "note": "two bobs with the cap lagging one frame behind the body (gill band stretches, then brim tips droop and flick up), blink at the end of the second bob"
+  },
+  "wave": {
+   "sheet": "shroomy_wave_v2.png",
+   "rects": [
+    [
+     0,
+     0,
+     56,
+     56
+    ],
+    [
+     56,
+     0,
+     56,
+     56
+    ],
+    [
+     112,
+     0,
+     56,
+     56
+    ],
+    [
+     168,
+     0,
+     56,
+     56
+    ],
+    [
+     224,
+     0,
+     56,
+     56
+    ],
+    [
+     280,
+     0,
+     56,
+     56
+    ],
+    [
+     336,
+     0,
+     56,
+     56
+    ],
+    [
+     392,
+     0,
+     56,
+     56
+    ],
+    [
+     448,
+     0,
+     56,
+     56
+    ],
+    [
+     504,
+     0,
+     56,
+     56
+    ]
+   ],
+   "ms": [
+    80,
+    80,
+    120,
+    120,
+    120,
+    120,
+    110,
+    90,
+    80,
+    80
+   ],
+   "loop": false,
+   "total_ms": 1000,
+   "note": "v2 (critique FIX). One-shot, exactly 1000 ms; she waves with her own left arm (picture right). Frames 0, 1, 7, 8, 9 are unchanged from v1. Frames 2/4/6 and 3/5 swing one forearm-and-hand piece (sleeve end, wine cuff, cream hand) between a tipped-out angle and upright beside the brim: the hand travels 3 px across and 2 px up. The shoulder puff loses its bottom row while the arm is up, and the top edge of the raised sleeve takes the lit cream tone."
+  },
+  "talk_happy": {
+   "sheet": "shroomy_talk_happy.png",
+   "rects": [
+    [
+     0,
+     0,
+     56,
+     56
+    ],
+    [
+     56,
+     0,
+     56,
+     56
+    ],
+    [
+     112,
+     0,
+     56,
+     56
+    ],
+    [
+     168,
+     0,
+     56,
+     56
+    ],
+    [
+     224,
+     0,
+     56,
+     56
+    ],
+    [
+     280,
+     0,
+     56,
+     56
+    ],
+    [
+     336,
+     0,
+     56,
+     56
+    ],
+    [
+     392,
+     0,
+     56,
+     56
+    ]
+   ],
+   "ms": [
+    110,
+    110,
+    100,
+    110,
+    100,
+    110,
+    110,
+    100
+   ],
+   "loop": true,
+   "total_ms": 850
+  }
+ },
+ "version": 2
+}

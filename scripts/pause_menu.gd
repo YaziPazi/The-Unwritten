@@ -191,7 +191,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if SettingsMenu.is_open:
 		return  # the Settings screen (opened from here) takes the input
 	if state == State.CLOSED:
-		if event.is_action_pressed("pause"):
+		var scene := get_tree().current_scene
+		if event.is_action_pressed("pause") and not (scene != null and scene.has_method("pause_event_allowed") \
+				and not scene.pause_event_allowed(event)):
 			open()
 			if state == State.OPEN:
 				get_viewport().set_input_as_handled()

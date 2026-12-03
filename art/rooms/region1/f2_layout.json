@@ -1,0 +1,158 @@
+{
+ "room": "region1_f2",
+ "title": "The leaning wood (two Dog-Ears, the moon sliver)",
+ "room_native_size": [
+  284,
+  160
+ ],
+ "pixel_scale": 3,
+ "movement": "HKM side view",
+ "floor_y": 140,
+ "walk_x": [
+  0,
+  284
+ ],
+ "walls": {
+  "west": null,
+  "east": null
+ },
+ "composite": "f2_native_284x160.png",
+ "layers_back_to_front": [
+  {
+   "file": "layers/f2/00_sky.png",
+   "parallax": 0.05
+  },
+  {
+   "file": "layers/f2/01_far.png",
+   "parallax": 0.3
+  },
+  {
+   "file": "layers/f2/02_mid.png",
+   "parallax": 0.6
+  },
+  {
+   "file": "layers/f2/03_main.png",
+   "parallax": 1.0
+  },
+  "enemies, Inky, effects",
+  {
+   "file": "layers/f2/04_fg.png",
+   "parallax": 1.0
+  }
+ ],
+ "platforms": [
+  {
+   "name": "fallen_trunk",
+   "x": [
+    34,
+    92
+   ],
+   "top_y": 121,
+   "one_way": true,
+   "note": "19 px above the floor; walk-through from below is fine"
+  },
+  {
+   "name": "fallen_book",
+   "x": [
+    204,
+    247
+   ],
+   "top_y": 124,
+   "one_way": true,
+   "note": "16 px above the floor"
+  }
+ ],
+ "doors": {},
+ "exits": {
+  "to_f1": {
+   "rect": [
+    0,
+    96,
+    6,
+    140
+   ],
+   "target": "region1_f1",
+   "spawn": "from_east"
+  },
+  "to_r1": {
+   "rect": [
+    278,
+    96,
+    284,
+    140
+   ],
+   "target": "region1_r1",
+   "spawn": "from_west"
+  }
+ },
+ "spawns": {
+  "from_west": [
+   16,
+   140
+  ],
+  "from_east": [
+   268,
+   140
+  ]
+ },
+ "enemies": [
+  {
+   "type": "dog_ear",
+   "pos": [
+    118,
+    140
+   ],
+   "facing": "left"
+  },
+  {
+   "type": "dog_ear",
+   "pos": [
+    188,
+    140
+   ],
+   "facing": "left"
+  }
+ ],
+ "readables": {
+  "read_forest_shard": {
+   "rect": [
+    132,
+    104,
+    168,
+    140
+   ],
+   "object_rect": [
+    144,
+    105,
+    156,
+    137
+   ],
+   "input": "F",
+   "prompt_at": [
+    150,
+    104
+   ]
+  }
+ },
+ "lamp": null,
+ "sliver": {
+  "base": [
+   150,
+   136
+  ],
+  "tip": [
+   149,
+   105
+  ],
+  "note": "in 03_main, behind the floor line (scenery). Its cold glow is baked into the layers (pool about 46x34 around 150,124)"
+ },
+ "moon": {
+  "centre": [
+   150,
+   14
+  ],
+  "radius": 10,
+  "note": "straight above the sliver"
+ },
+ "light": "cool moonlight; the sliver adds a cold pool at the room centre"
+}

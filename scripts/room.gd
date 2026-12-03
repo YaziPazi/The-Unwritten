@@ -17,6 +17,9 @@ var lamps: Array[Vector2] = []  # native positions of the room's lamps (for the 
 var rim_top := false
 var player: Node2D  # Inky: exposes `feet` (native Vector2) and `place(feet)`
 var cam := Vector2.ZERO  # top-left of the view, screen px
+var ambience := ""  # looping bed for this room ("" = silence), see Ambience
+var ambience_db := -6.0
+var arrived_at := ""  # the spawn name Inky came in by ("" when continuing a save)
 
 
 func _ready() -> void:
@@ -25,10 +28,24 @@ func _ready() -> void:
 	var feet: Vector2 = SceneManager.pending_feet
 	if feet == Vector2.INF:
 		feet = spawn_point(SceneManager.pending_spawn)
+	arrived_at = SceneManager.pending_spawn if SceneManager.pending_feet == Vector2.INF else ""
 	SceneManager.pending_feet = Vector2.INF
 	SceneManager.pending_spawn = ""
 	player.place(feet)
 	_update_camera()
+	Ambience.play(ambience, ambience_db)
+	_arrived.call_deferred()
+
+
+## Runs once the room is in the tree and Inky is placed (the fade-in is still running).
+func _arrived() -> void:
+	pass
+
+
+## Waits until the room change's fade has finished (for talks that start on arrival).
+func faded_in() -> void:
+	while SceneManager.busy:
+		await get_tree().process_frame
 
 
 func _build() -> void:
@@ -85,7 +102,10 @@ func _update_camera() -> void:
 
 
 func input_blocked() -> bool:
-	return SceneManager.busy or Talk.active or get_tree().paused
+	return SceneManager.busy or Talk.active or get_tree().paused or Story.event_running or cutscene
+
+
+var cutscene := false  # a room script is moving things: input is locked
 
 
 func _unhandled_input(event: InputEvent) -> void:

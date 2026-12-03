@@ -1,0 +1,416 @@
+{
+ "source": "original, art/combat/src/make_vfx.py",
+ "faces": "right (the game mirrors)",
+ "units": "native px; timing in frames at 60 fps per image",
+ "effects": {
+  "ring_single": {
+   "file": "ring_single.png",
+   "cell": [
+    37,
+    37
+   ],
+   "frames": 10,
+   "anchor": [
+    18,
+    18
+   ],
+   "timing_f": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "note": "V23 Flap: shrinks 2 px every 3 f, closes on contact"
+  },
+  "ring_double": {
+   "file": "ring_double.png",
+   "cell": [
+    37,
+    37
+   ],
+   "frames": 12,
+   "anchor": [
+    18,
+    18
+   ],
+   "timing_f": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "note": "V23 Lunge (guard-crush): double ring"
+  },
+  "deflect": {
+   "file": "deflect.png",
+   "cell": [
+    23,
+    23
+   ],
+   "frames": 4,
+   "anchor": [
+    11,
+    11
+   ],
+   "timing_f": [
+    8,
+    3,
+    4,
+    4
+   ],
+   "note": "V6 star (first = deflect hitstop), ring, falling dots"
+  },
+  "block": {
+   "file": "block.png",
+   "cell": [
+    15,
+    16
+   ],
+   "frames": 3,
+   "anchor": [
+    7,
+    8
+   ],
+   "timing_f": [
+    2,
+    4,
+    4
+   ],
+   "note": "V5 paper sparks at the guard point; chips kicked back (game mirrors)"
+  },
+  "thrust": {
+   "file": "thrust.png",
+   "cell": [
+    26,
+    7
+   ],
+   "frames": 3,
+   "anchor": [
+    1,
+    3
+   ],
+   "timing_f": [
+    3,
+    4,
+    4
+   ],
+   "note": "V1 nib stroke tapering 3 -> 1 px, then 2 falling drops (anchor = hand end)"
+  },
+  "thrust_riposte": {
+   "file": "thrust_riposte.png",
+   "cell": [
+    34,
+    9
+   ],
+   "frames": 3,
+   "anchor": [
+    1,
+    4
+   ],
+   "timing_f": [
+    10,
+    4,
+    4
+   ],
+   "note": "V1 riposte stroke 32x5"
+  },
+  "hit_light": {
+   "file": "hit_light.png",
+   "cell": [
+    11,
+    11
+   ],
+   "frames": 3,
+   "anchor": [
+    5,
+    5
+   ],
+   "timing_f": [
+    3,
+    3,
+    4
+   ],
+   "note": "V3 spatter burst (thrown to the right; game mirrors)"
+  },
+  "hit_heavy": {
+   "file": "hit_heavy.png",
+   "cell": [
+    15,
+    13
+   ],
+   "frames": 4,
+   "anchor": [
+    7,
+    6
+   ],
+   "timing_f": [
+    5,
+    3,
+    4,
+    4
+   ],
+   "note": "V3 heavy burst 13x13"
+  },
+  "riposte": {
+   "file": "riposte.png",
+   "cell": [
+    19,
+    19
+   ],
+   "frames": 4,
+   "anchor": [
+    9,
+    9
+   ],
+   "timing_f": [
+    10,
+    4,
+    4,
+    4
+   ],
+   "note": "V8 nib star: 4 split-nib points (the slit is the bright core)"
+  },
+  "bash": {
+   "file": "bash.png",
+   "cell": [
+    24,
+    22
+   ],
+   "frames": 3,
+   "anchor": [
+    2,
+    12
+   ],
+   "timing_f": [
+    5,
+    3,
+    4
+   ],
+   "note": "V10 two paper shockwave arcs pushed 8 px (anchor = cover front)"
+  },
+  "dust": {
+   "file": "dust.png",
+   "cell": [
+    5,
+    5
+   ],
+   "frames": 3,
+   "anchor": [
+    2,
+    4
+   ],
+   "timing_f": [
+    4,
+    4,
+    4
+   ],
+   "note": "V10 dust puff at the feet"
+  },
+  "fleck": {
+   "file": "fleck.png",
+   "cell": [
+    3,
+    2
+   ],
+   "frames": 2,
+   "anchor": [
+    1,
+    1
+   ],
+   "timing_f": [
+    12,
+    12
+   ],
+   "note": "V11 paper fleck (falls, dithers out)"
+  },
+  "drop": {
+   "file": "drop.png",
+   "cell": [
+    2,
+    2
+   ],
+   "frames": 2,
+   "anchor": [
+    1,
+    1
+   ],
+   "timing_f": [
+    6,
+    6
+   ],
+   "note": "V12 ink drop"
+  },
+  "catch": {
+   "file": "catch.png",
+   "cell": [
+    5,
+    5
+   ],
+   "frames": 3,
+   "anchor": [
+    2,
+    2
+   ],
+   "timing_f": [
+    2,
+    3,
+    3
+   ],
+   "note": "V13 square gold glint at the hand"
+  },
+  "ready_tick": {
+   "file": "ready_tick.png",
+   "cell": [
+    1,
+    1
+   ],
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "timing_f": [
+    4
+   ],
+   "note": "V13 1 px gold tick when the cover is ready"
+  },
+  "hurt_drops": {
+   "file": "hurt_drops.png",
+   "cell": [
+    13,
+    9
+   ],
+   "frames": 3,
+   "anchor": [
+    10,
+    4
+   ],
+   "timing_f": [
+    6,
+    4,
+    5
+   ],
+   "note": "V20 4 ramp drops thrown backwards (to the left; game mirrors)"
+  },
+  "guard_break": {
+   "file": "guard_break.png",
+   "cell": [
+    17,
+    15
+   ],
+   "frames": 4,
+   "anchor": [
+    8,
+    7
+   ],
+   "timing_f": [
+    2,
+    3,
+    4,
+    4
+   ],
+   "note": "V22 burst of ramp drops and paper bits"
+  },
+  "squiggle": {
+   "file": "squiggle.png",
+   "cell": [
+    3,
+    3
+   ],
+   "frames": 2,
+   "anchor": [
+    1,
+    1
+   ],
+   "timing_f": [
+    6,
+    6
+   ],
+   "note": "V22 ink squiggle (3 circle his head)"
+  },
+  "tick": {
+   "file": "tick.png",
+   "cell": [
+    5,
+    5
+   ],
+   "frames": 2,
+   "anchor": [
+    2,
+    2
+   ],
+   "timing_f": [
+    2,
+    3
+   ],
+   "note": "dull tick: J bounces off the folded Dog-Ear"
+  },
+  "zzz": {
+   "file": "zzz.png",
+   "cell": [
+    5,
+    7
+   ],
+   "frames": 2,
+   "anchor": [
+    2,
+    6
+   ],
+   "timing_f": [
+    30,
+    30
+   ],
+   "note": "asleep \"z\" squiggle"
+  },
+  "shard_pop": {
+   "file": "shard_pop.png",
+   "cell": [
+    7,
+    7
+   ],
+   "frames": 4,
+   "anchor": [
+    3,
+    3
+   ],
+   "timing_f": [
+    6,
+    4,
+    4,
+    4
+   ],
+   "note": "V24 the shard glint pops out of the fold and cracks into 3 bits that blink off"
+  },
+  "stain": {
+   "file": "stain.png",
+   "cell": [
+    13,
+    5
+   ],
+   "frames": 2,
+   "anchor": [
+    6,
+    4
+   ],
+   "timing_f": [
+    168,
+    12
+   ],
+   "note": "V24 ink stain left on the floor (180 f)"
+  }
+ }
+}

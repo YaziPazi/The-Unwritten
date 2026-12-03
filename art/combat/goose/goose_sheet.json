@@ -1,0 +1,104 @@
+{
+ "file": "goose_sheet.png",
+ "cell": [
+  32,
+  24
+ ],
+ "anchor": [
+  13,
+  21
+ ],
+ "faces": "right (flip for left)",
+ "anims": {
+  "idle": {
+   "row": 0,
+   "frames": 2,
+   "ms": [
+    500,
+    500
+   ],
+   "loop": true,
+   "rects": [
+    [
+     0,
+     0,
+     32,
+     24
+    ],
+    [
+     32,
+     0,
+     32,
+     24
+    ]
+   ]
+  },
+  "peck": {
+   "row": 1,
+   "frames": 3,
+   "ms": [
+    500,
+    100,
+    200
+   ],
+   "loop": false,
+   "rects": [
+    [
+     0,
+     24,
+     32,
+     24
+    ],
+    [
+     32,
+     24,
+     32,
+     24
+    ],
+    [
+     64,
+     24,
+     32,
+     24
+    ]
+   ]
+  },
+  "hit": {
+   "row": 2,
+   "frames": 3,
+   "ms": [
+    100,
+    100,
+    100
+   ],
+   "loop": false,
+   "rects": [
+    [
+     0,
+     48,
+     32,
+     24
+    ],
+    [
+     32,
+     48,
+     32,
+     24
+    ],
+    [
+     64,
+     48,
+     32,
+     24
+    ]
+   ]
+  }
+ },
+ "notes": {
+  "peck": "frame 0 = wind-up while the red ring closes (hold it for the ring length), frame 1 = contact (beak tip at cell x 25, y 11 = feet-relative [12, -10]), frame 2 = return",
+  "hit": "wobble on any J hit; no HP",
+  "hurtbox": "body: cell [5, 10, 12, 11]; head/neck [13, 3, 5, 8]",
+  "words": "\"ting!\" / \"thud\" are code-drawn text, not in the sheet"
+ },
+ "source": "original, studio/art/combat_anim/src/build_goose.py (hand-drawn text maps, Dog-Ear paper ramp)"
+}

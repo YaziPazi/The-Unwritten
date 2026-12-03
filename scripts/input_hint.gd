@@ -18,7 +18,7 @@ extends Node2D
 signal shown
 signal dismissed  # one of the actions was used while armed (fires whether or not it was showing)
 
-enum Icon { AUTO, LEFT_RIGHT, UP, DOWN, LEFT, RIGHT, JUMP, INTERACT, FOUR_WAY }
+enum Icon { AUTO, LEFT_RIGHT, UP, DOWN, LEFT, RIGHT, JUMP, INTERACT, FOUR_WAY, ATTACK, BLOCK, COUNTER }
 
 const UI_SCALE := 2.0
 const BOB_STEP := 0.4  # seconds per bob position (stepped, not tweened)
@@ -31,6 +31,9 @@ const ICONS := {
 	Icon.JUMP: preload("res://art/ui/hints/hint_jump.png"),
 	Icon.INTERACT: preload("res://art/ui/hints/hint_interact.png"),
 	Icon.FOUR_WAY: preload("res://art/ui/hints/hint_four_way.png"),
+	Icon.ATTACK: preload("res://art/ui/hints/hint_attack.png"),  # J (combat)
+	Icon.BLOCK: preload("res://art/ui/hints/hint_block.png"),  # K
+	Icon.COUNTER: preload("res://art/ui/hints/hint_counter.png"),  # L
 }
 
 @export var actions: Array[StringName] = [&"interact"]
@@ -77,6 +80,9 @@ func _resolved_icon() -> Icon:
 		&"move_left": return Icon.LEFT
 		&"move_right": return Icon.RIGHT
 		&"jump": return Icon.JUMP
+		&"attack": return Icon.ATTACK
+		&"block": return Icon.BLOCK
+		&"counter": return Icon.COUNTER
 	return Icon.INTERACT
 
 

@@ -1,0 +1,262 @@
+{
+  "meta": {
+    "version": "first15-v3",
+    "mission_shape": "goal (starter_chosen_*: S14-S14f; the book is named there: Bea) -> journey (forest_enter, read_forest_*, FO barks, Dog-Ear fights) -> ruin (ruin_enter, read_ruin_*, lamp_save) -> boss (the Overdue: OV-* barks, per miniboss.md) -> book recovered (touch the book: boss_book_freed FP1-FP4, then the lift with bark OV-B4, then cards.book_recovered) -> ending: save at the lamp, stepped fade to the desk, mission_return_desk (MR1-MR9), then cards.end. There is no ruin-only ending.",
+    "new_text_for_yazzy": "The readable objects (RD1-RD5), the book's name (Bea, in S14), the Overdue's fragments (OV-B1, OV-B2, OV-low, OV-B3), the book beat (FP1-FP4) and the lore lines D6-D6c, S14b-S14e, MR1-MR9 are new wording built only on his canon; he should approve them.",
+    "source": "opening_script_v3.md (opening, roof, desk), combat_and_starter_items_v2.md section 1 (starter scene, narrative pass)",
+    "format": "Every array under 'talks' can be passed straight to Talk.start(lines). A line is {\"speaker\", \"text\"}; extra keys (id, auto_next, hold, after) are ignored by talk.gd today and are for the new opening/combat code. Speakers: librarian, inky, bartender, shroomy, and \"\" for a room message (no portrait, no blips).",
+    "needs_code": [
+      "speaker 'inky': no portrait; blip = one of audio/opening/inky_blip_candidate_01-04 (pending Yazzy); one blip on box open; '.' silent with a 0.25 s hold",
+      "while 'inky' speaks after a portrait speaker, keep that portrait on screen, drop it 4 px and dim it to about 60 %; hide the tail",
+      "auto_next: the next line starts as soon as this one finishes typing, after 'hold' seconds (talked-over lines)",
+      "after: an event the room script plays when this line closes (e.g. size_beat), with input locked",
+      "barks: one line floating above the speaker, no box, no control loss (starter scene, combat)",
+      "prompts: a two-option choice shown in the talk box after the line it belongs to",
+      "captions: film-only, typed in the bottom letterbox bar, timed, no input"
+    ],
+    "text_rules": "Lines are plain strings (no \\n; talk.gd wraps at 172 px and splits into pages of 3 rows after the last full sentence). Straight quotes are turned curly by talk.gd. Canon lines are kept word for word."
+  },
+
+  "captions": {
+    "film_goose":   {"speaker": "librarian", "at": 9.5,  "text": "Hm. No... no, that's more of a goose."},
+    "film_wet":     {"speaker": "librarian", "at": 48.0, "text": "Oh. Hello. You're still all wet."},
+    "film_legs_q":  {"speaker": "librarian", "at": 52.0, "text": "I did do legs, didn't I?"},
+    "film_inky":    {"speaker": "inky",      "at": 55.5, "text": "..."},
+    "film_legs":    {"speaker": "librarian", "at": 58.0, "text": "Oh good. Legs."},
+    "film_need":    {"speaker": "librarian", "at": 61.5, "text": "Right, so. What I need is—", "cut_at": 62.8},
+    "film_grab":    {"speaker": "librarian", "at": 64.0, "text": "Oh, not again. Could you grab it?"}
+  },
+
+  "talks": {
+    "roof_skip_task": [
+      {"id": "F2box", "speaker": "librarian", "text": "Oh, not again. Could you grab it?"}
+    ],
+    "roof_before_page": [
+      {"id": "P0", "speaker": "librarian", "text": "It went that way. By the lantern."}
+    ],
+    "roof_ledge_first": [
+      {"id": "R2", "speaker": "librarian", "text": "Ha. I can't do that. I tried once and cracked a slate."}
+    ],
+    "roof_with_page": [
+      {"id": "T1", "speaker": "librarian", "text": "Keep hold of it. If I take it, it ends up in my antlers."},
+      {"id": "T2", "speaker": "librarian", "text": "Take it down to my desk for me. You can go through here.", "after": "skylight_open"},
+      {"id": "T3", "speaker": "librarian", "text": "It's soft at the bottom, I promise. I'll go the long way."}
+    ],
+
+    "library_gate_ladder": [
+      {"id": "G2", "speaker": "librarian", "text": "Mm? Over here first."}
+    ],
+    "library_gate_door": [
+      {"id": "G1", "speaker": "librarian", "text": "Not yet, not yet. Come say hi first?"}
+    ],
+    "desk_first": [
+      {"id": "D1",  "speaker": "librarian", "text": "There you— hang on. Okay. Long way. Thank you."},
+      {"id": "D2",  "speaker": "librarian", "text": "I'm the Librarian, by the way. And you're... Inky? I keep calling you that in my head."},
+      {"id": "D3",  "speaker": "inky",      "text": "...inky?"},
+      {"id": "D4",  "speaker": "librarian", "text": "Yeah. Inky."},
+      {"id": "D5",  "speaker": "inky",      "text": "um. w-what do i—", "auto_next": true, "hold": 0.8},
+      {"id": "D6",  "speaker": "librarian", "text": "Oh, the books. Right. So every book in here is somebody. What they remembered, anyway."},
+      {"id": "D6b", "speaker": "inky",      "text": "...people?"},
+      {"id": "D6c", "speaker": "librarian", "text": "Mm. There aren't really people any more. They're all in here now. Well. Nearly all."},
+      {"id": "D6d", "speaker": "librarian", "text": "There's a few I still haven't got, out in, um... far-off places. I'd fetch them, but I'm a bit...", "after": "size_beat"},
+      {"id": "D7",  "speaker": "librarian", "text": "Have a look around, then. The lobby first. There's juice at the bar, if you get thirsty."},
+      {"id": "D8",  "speaker": "inky",      "text": "...by myself?"},
+      {"id": "D9",  "speaker": "librarian", "text": "Mm. I'll be here, reading. Come back after. I might have a little present for you."},
+      {"id": "D10", "speaker": "inky",      "text": "...okay."}
+    ],
+    "desk_before_lobby": [
+      {"id": "D11", "speaker": "librarian", "text": "Mm? The door's on the left. Go on."}
+    ],
+    "library_door_first_after_talk": [
+      {"id": "X1", "speaker": "librarian", "text": "That's the one. Have fun."}
+    ],
+
+    "lobby_first_enter": [
+      {"id": "LB1", "speaker": "inky", "text": "...it's big."}
+    ],
+    "lobby_bar_door_hint": [
+      {"id": "LB2", "speaker": "", "text": "Warm light under the door. Someone's clinking glasses in there."}
+    ],
+
+    "bartender_first": [
+      {"id": "BT1", "speaker": "bartender", "text": "Sorry mate you're a little small for a drink! I do however have some refreshing juices if you'd like."},
+      {"id": "BT2", "speaker": "inky",      "text": "...juice?"},
+      {"id": "BT3", "speaker": "shroomy",   "text": "Take the Powder Pear juice! It's delicious!!!"},
+      {"id": "BT4", "speaker": "bartender", "text": "Powder Pear it is. On the house. Haven't had a paying customer since— well. Ages."},
+      {"id": "BT5", "speaker": "inky",      "text": "...thank you."},
+      {"id": "BT6", "speaker": "bartender", "text": "You're the one the Librarian drew, aren't you? You're dripping on my counter."},
+      {"id": "BT7", "speaker": "bartender", "text": "Go on back to them after. They've been rattling that desk drawer all night."}
+    ],
+    "bartender_repeat": [
+      {"id": "BT8", "speaker": "bartender", "text": "Another Powder Pear? Mind the counter, it's just been wiped."}
+    ],
+    "shroomy_first": [
+      {"id": "SH1", "speaker": "shroomy", "text": "Take the Powder Pear juice! It's delicious!!!"},
+      {"id": "SH2", "speaker": "inky",    "text": "...i had one."},
+      {"id": "SH3", "speaker": "shroomy", "text": "YOU DID?? Was it good? It was good, wasn't it!!"}
+    ],
+    "shroomy_repeat": [
+      {"id": "SH4", "speaker": "shroomy", "text": "Come back tomorrow! We'll still be here!! We're always here!!!"}
+    ],
+
+    "starter_intro": [
+      {"id": "S01", "speaker": "librarian", "text": "Oh, you're back. Hang on, I had them in the drawer, I put them... there."},
+      {"id": "S02", "speaker": "librarian", "text": "The present. Well, three. One's for you, for out there, when you go out..."},
+      {"id": "S03", "speaker": "inky",      "text": "...for me?"},
+      {"id": "S04", "speaker": "librarian", "text": "Try them first. You can practise on... hang on, let me draw you a... oh. Another goose.", "after": "draw_goose_and_stands"}
+    ],
+    "starter_confirm": [
+      {"id": "S11", "speaker": "librarian", "text": "That one? You don't have to pick right now, if you'd rather...", "prompt": "starter_yes_no"}
+    ],
+    "starter_chosen_nib": [
+      {"id": "S12a", "speaker": "librarian", "text": "The pen. Oh, I was hoping you'd... well, they're all fine. They're all good, I—"},
+      {"id": "S13",  "speaker": "inky",      "text": "...the other ones... are they..."},
+      {"id": "S14",  "speaker": "librarian", "text": "They'll stay in the drawer. So, um. The first one. There's a book out past the forest, in an old building. A small one. Bea, her name is."},
+      {"id": "S14b", "speaker": "librarian", "text": "Would you bring her home? Only go carefully. A bit of the moon came down out that way."},
+      {"id": "S14c", "speaker": "inky",      "text": "...the moon?"},
+      {"id": "S14d", "speaker": "librarian", "text": "It broke. A while back now, you'll see the crack if you look up. Things near the pieces go a bit... odd."},
+      {"id": "S14e", "speaker": "librarian", "text": "That's why I made you, really. I can't go, and somebody ought to. Is that all right?"},
+      {"id": "S14f", "speaker": "inky",      "text": "...i'll try."}
+    ],
+    "starter_chosen_hardcover": [
+      {"id": "S12b", "speaker": "librarian", "text": "The cover. Good. You'll be very... it's hard to get through, is what I—"},
+      {"id": "S13",  "speaker": "inky",      "text": "...the other ones... are they..."},
+      {"id": "S14",  "speaker": "librarian", "text": "They'll stay in the drawer. So, um. The first one. There's a book out past the forest, in an old building. A small one. Bea, her name is."},
+      {"id": "S14b", "speaker": "librarian", "text": "Would you bring her home? Only go carefully. A bit of the moon came down out that way."},
+      {"id": "S14c", "speaker": "inky",      "text": "...the moon?"},
+      {"id": "S14d", "speaker": "librarian", "text": "It broke. A while back now, you'll see the crack if you look up. Things near the pieces go a bit... odd."},
+      {"id": "S14e", "speaker": "librarian", "text": "That's why I made you, really. I can't go, and somebody ought to. Is that all right?"},
+      {"id": "S14f", "speaker": "inky",      "text": "...i'll try."}
+    ],
+    "starter_chosen_book": [
+      {"id": "S12c", "speaker": "librarian", "text": "The book. It's been in that drawer since... ages. It might be glad of you."},
+      {"id": "S13",  "speaker": "inky",      "text": "...the other ones... are they..."},
+      {"id": "S14",  "speaker": "librarian", "text": "They'll stay in the drawer. So, um. The first one. There's a book out past the forest, in an old building. A small one. Bea, her name is."},
+      {"id": "S14b", "speaker": "librarian", "text": "Would you bring her home? Only go carefully. A bit of the moon came down out that way."},
+      {"id": "S14c", "speaker": "inky",      "text": "...the moon?"},
+      {"id": "S14d", "speaker": "librarian", "text": "It broke. A while back now, you'll see the crack if you look up. Things near the pieces go a bit... odd."},
+      {"id": "S14e", "speaker": "librarian", "text": "That's why I made you, really. I can't go, and somebody ought to. Is that all right?"},
+      {"id": "S14f", "speaker": "inky",      "text": "...i'll try."}
+    ],
+    "starter_gate_door": [
+      {"id": "S15", "speaker": "librarian", "text": "Wait, pick one first. Any one, I just don't want you going out with—"}
+    ],
+    "combat_door_before_starter": [
+      {"id": "S16", "speaker": "librarian", "text": "Not that one yet. Come and see me first?"}
+    ],
+    "desk_after_starter": [
+      {"id": "S17", "speaker": "librarian", "text": "Mm? Out past the trees. There's an old building, it'll be in there somewhere. I'll be here."}
+    ],
+    "starter_book_more": [
+      {"id": "S18", "speaker": "inky",      "text": "...what does it look like?"},
+      {"id": "S19", "speaker": "librarian", "text": "Like a book. That's no help, is it. You'll know it, I think, it'll be the only... yeah."}
+    ],
+
+    "forest_enter": [
+      {"id": "FO1", "speaker": "inky", "text": "...it's so quiet."}
+    ],
+    "ruin_enter": [
+      {"id": "RU1", "speaker": "inky", "text": "...hello? ...no one."}
+    ],
+
+    "read_forest_board": [
+      {"id": "RD1", "speaker": "", "text": "A warning board, half under ivy. KEEP BACK FROM FALLEN MOON. IT CHANGES WHAT IT— The rest has peeled off."},
+      {"id": "RD1b", "speaker": "inky", "text": "...changes what?"}
+    ],
+    "read_forest_shard": [
+      {"id": "RD2", "speaker": "", "text": "A sliver of moon, sunk in the roots. Every tree here has grown leaning toward it. Your ink prickles."}
+    ],
+    "read_ruin_notice": [
+      {"id": "RD3", "speaker": "", "text": "A notice, gone yellow. THE LIBRARY IS STILL TAKING MEMORIES. Bring nothing with you. You will be kept."},
+      {"id": "RD3b", "speaker": "", "text": "Someone has written under it in pencil: Is it true you don't come back?"}
+    ],
+    "read_ruin_note": [
+      {"id": "RD4", "speaker": "", "text": "A note pinned to a door. Gone to the Library with Mum. Didn't want to be the last ones on the street."},
+      {"id": "RD4b", "speaker": "", "text": "Key's under the pot, if there's anyone still—"},
+      {"id": "RD4c", "speaker": "inky", "text": "...there isn't."}
+    ],
+
+    "read_ruin_scrapes": [
+      {"id": "RD5", "speaker": "", "text": "Scrape marks in the floor, and torn paper. All of it dragged the same way, toward the hall."}
+    ],
+
+    "boss_book_freed": [
+      {"id": "FP1", "speaker": "", "text": "They're only books again, all swollen with rain. The small one's cover just says BEA."},
+      {"id": "FP2", "speaker": "", "text": "It's lying open at a page. ...we all went up on the roof to watch it crack. Dad kept saying it's fine, it's only the moon. He held my hand the whole—"},
+      {"id": "FP3", "speaker": "", "text": "There's a splinter of moon in its spine. It's gone dim. It hums a bit."},
+      {"id": "FP4", "speaker": "", "text": "You close it, as gently as you can."}
+    ],
+    "boss_loose_page": [
+      {"id": "FP5", "speaker": "", "text": "A loose page, gone soft with rain. The words have run. You lay it back with the others."}
+    ],
+    "mission_return_desk": [
+      {"id": "MR1", "speaker": "librarian", "text": "You're— oh, you found it! Are you all right? You're all scuffed."},
+      {"id": "MR2", "speaker": "inky",      "text": "...it was... um... big."},
+      {"id": "MR3", "speaker": "librarian", "text": "Oh. It's got a bit of the moon stuck in it, look."},
+      {"id": "MR4", "speaker": "librarian", "text": "They do that. Land on a book, and everything lost nearby sort of... piles on?"},
+      {"id": "MR5", "speaker": "inky",      "text": "...it was talking. about milk."},
+      {"id": "MR6", "speaker": "librarian", "text": "Mm. That's just what's in them. Milk and shoes and... all sorts."},
+      {"id": "MR7", "speaker": "librarian", "text": "Hello, Bea. We'll work out where you go, um... not tonight, though."},
+      {"id": "MR8", "speaker": "inky",      "text": "...which book's yours?"},
+      {"id": "MR9", "speaker": "librarian", "text": "Mine? Oh, I... gosh, look at the time. Go on up, the bed's still warm."}
+    ],
+
+    "lamp_save": [
+      {"id": "LS1", "speaker": "", "text": "A reading lamp. Its light settles your ink. Your drops are full."}
+    ],
+    "lamp_save_confirm": [
+      {"id": "LS2", "speaker": "", "text": "Saved."}
+    ]
+  },
+
+  "prompts": {
+    "starter_yes_no": {"options": ["...yes.", "not yet"], "yes": "starter_chosen_<item>", "no": null}
+  },
+
+  "barks": {
+    "BK-nib":         {"speaker": "librarian", "text": "It's quick, if you're quick..."},
+    "BK-hardcover":   {"speaker": "librarian", "text": "That's for not getting hit. Mostly."},
+    "BK-book":        {"speaker": "librarian", "text": "It sort of... keeps things?"},
+    "BK-goose-inky":  {"speaker": "inky",      "text": "...sorry."},
+    "BK-goose-lib":   {"speaker": "librarian", "text": "Oh, you don't have to say sorry to the—"},
+    "BK-book-grey":   {"speaker": "librarian", "text": "Not that one. It's not ready yet."},
+
+    "CB-sleep":       {"speaker": "inky", "text": "...it's asleep."},
+    "CB-first-hit":   {"speaker": "inky", "text": "...sorry."},
+    "CB-folded":      {"speaker": "inky", "text": "...it went hard."},
+    "CB-first-deflect": {"speaker": "inky", "text": "...oh."},
+    "CB-hurt-first":  {"speaker": "inky", "text": "ow..."},
+    "CB-freed":       {"speaker": "inky", "text": "...it's just a page."},
+    "CB-pair":        {"speaker": "inky", "text": "...two?"},
+    "CB-low-drops":   {"speaker": "inky", "text": "...lamp. need a lamp."},
+
+    "FO-moon":        {"speaker": "inky", "text": "...it's so far up."},
+    "FO-glow":        {"speaker": "inky", "text": "...is that a light?"},
+    "FO-library-back":{"speaker": "inky", "text": "...i can still see the windows."},
+    "RU-windows":     {"speaker": "inky", "text": "...all dark."},
+    "RU-book-glint":  {"speaker": "inky", "text": "...is that it?"},
+
+    "FO-dogears-flee":  {"speaker": "inky", "text": "...they're running away?", "note": "first time Dog-Ears flee from the arena direction"},
+
+    "OV-B1":            {"speaker": "overdue", "text": "—did you lock the back door?", "note": "miniboss.md B1, wake: after the assemble, as the roots close the entrance; page-rustle blips; then the name card THE OVERDUE. The Overdue's lines are torn scraps of other people's memories: they start with a dash (the tear), never with Inky's dots"},
+    "OV-B1-inky":       {"speaker": "inky",    "text": "...i. um. ...what door?", "note": "as the bars retract; not on a retry"},
+    "OV-B2":            {"speaker": "overdue", "text": "—Bea? Bea, come and look—", "note": "miniboss.md B2, phase 2, as the outer books fall and the mission book shows; this scrap comes from the mission book itself"},
+    "OV-B2-inky":       {"speaker": "inky",    "text": "...oh. that's... that's bea.", "note": "phase 2, when the mission book shows in its chest; once"},
+    "OV-low":           {"speaker": "overdue", "text": "—we're out of milk again.", "note": "NEW key. The Overdue at low health (suggest 40 HP or under), once per attempt"},
+    "OV-low-drops":     {"speaker": "inky",    "text": "n-no. not yet. not yet...", "note": "Inky at 1 drop, once per attempt"},
+    "OV-B3":            {"speaker": "overdue", "text": "—can you leave the light on?", "note": "miniboss.md B3, freed: on the last hit, as the heap sags. The reading lamp lighting itself afterwards answers it; nobody says so"},
+    "OV-B4":            {"speaker": "inky",    "text": "...um. hi, bea.", "note": "miniboss.md B4, as Inky lifts the book over his head, after boss_book_freed closes and before the BOOK RECOVERED banner. His only line in the beat"}
+  },
+
+  "cards": {
+    "book_recovered": {
+      "title": "BOOK RECOVERED"
+    },
+    "end": {
+      "title": "THE UNWRITTEN",
+      "line": "to be continued...",
+      "small": "Thank you for playing.",
+      "credit": "PENDING: Yazzy to confirm the credit line"
+    }
+  }
+}

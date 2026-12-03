@@ -199,7 +199,18 @@ func _title_new_game() -> void:
 	PauseMenu.open()
 	ok(PauseMenu.state == PauseMenu.State.CLOSED, "pause cannot open on the title screen")
 	await tap("menu_accept")  # New Game is selected first
-	ok(await wait_room("lobby", 4.0), "New Game -> lobby")
+	ok(await until(func(): return scene() != null and scene().scene_file_path == Story.FILM, 4.0),
+			"New Game -> the opening film")
+	ok(Story.flags.is_empty(), "New Game clears the story flags")
+	await until(func(): return not SceneManager.busy, 3.0)
+	# The rest of this playtest is the free-roam slice: an old save's story state (the opening is over),
+	# with the starter already chosen so the Librarian has a one-line talk. tests/first15_flow.tscn
+	# plays the real first mission from New Game to the end card.
+	Story.load_data(null)
+	Story.set_flag("starter_item", "nib")
+	Story.set_flag("region1_door_open")
+	SceneManager.goto("lobby", "start")
+	ok(await wait_room("lobby", 4.0), "free roam: the lobby loads at 'start'")
 	ok(near(feet(), layout_spawn("start")), "lobby spawn 'start' %s" % feet())
 	ok(scene().mode == "udlr", "lobby mode is udlr")
 	await shot("lobby_start")
@@ -633,8 +644,6 @@ func click_ui(p: Vector2) -> void:
 		Input.parse_input_event(b)
 		await frames(2)
 	await frames(4)
-
-
 # --- opening UI hooks (talk "\n", portrait-less lines, line_typed, InputHint) --------------------
 
 func _rows_of(text: String) -> int:

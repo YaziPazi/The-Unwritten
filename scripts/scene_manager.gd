@@ -8,6 +8,16 @@ const ROOMS := {
 	"library": "res://scenes/rooms/library.tscn",
 	"loft": "res://scenes/rooms/loft.tscn",
 	"moon_roof": "res://scenes/rooms/moon_roof.tscn",
+	"region1_f1": "res://scenes/rooms/region1_f1.tscn",
+	"region1_f2": "res://scenes/rooms/region1_f2.tscn",
+	"region1_r1": "res://scenes/rooms/region1_r1.tscn",
+	"region1_r2": "res://scenes/rooms/region1_r2.tscn",
+	"region1_r3": "res://scenes/rooms/region1_r3.tscn",
+	"region1_forest": "res://scenes/rooms/region1_forest.tscn",
+	"region1_forest2": "res://scenes/rooms/region1_forest2.tscn",
+	"region1_ruin": "res://scenes/rooms/region1_ruin.tscn",
+	"region1_ruin2": "res://scenes/rooms/region1_ruin2.tscn",
+	"region1_boss": "res://scenes/rooms/region1_boss.tscn",
 }
 const FADE_STEPS := 6
 const STEP_TIME := 0.05  # 6 steps x 50 ms = 0.3 s each way
@@ -32,6 +42,21 @@ func goto(room: String, spawn: String) -> void:
 ## Continue from a save: same as goto, but at an exact position.
 func goto_position(room: String, feet: Vector2) -> void:
 	await _change(room, "", feet)
+
+
+## Fade out, change to a scene that is not a room (the opening film, the end card), fade in.
+func goto_scene(path: String) -> void:
+	if busy:
+		return
+	busy = true
+	await _fade(1.0)
+	get_tree().paused = false
+	Ambience.play("")
+	get_tree().change_scene_to_file(path)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await _fade(0.0)
+	busy = false
 
 
 ## Fade to black, run `action`, fade back in (the loft bed's rest placeholder).

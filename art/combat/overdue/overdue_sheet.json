@@ -1,0 +1,62 @@
+{
+ "cell": [
+  96,
+  80
+ ],
+ "anchor": [
+  48,
+  78
+ ],
+ "faces": "left (flip for right)",
+ "source": "PLACEHOLDER, original, art/combat/src/make_overdue_placeholder.py",
+ "anims": {
+  "heap": {
+   "row": 0,
+   "frames": 1
+  },
+  "assemble": {
+   "row": 1,
+   "frames": 3
+  },
+  "idle": {
+   "row": 2,
+   "frames": 2
+  },
+  "walk": {
+   "row": 3,
+   "frames": 2
+  },
+  "swipe": {
+   "row": 4,
+   "frames": 3
+  },
+  "slam": {
+   "row": 5,
+   "frames": 4
+  },
+  "spit": {
+   "row": 6,
+   "frames": 2
+  },
+  "pulse": {
+   "row": 7,
+   "frames": 2
+  },
+  "stagger": {
+   "row": 8,
+   "frames": 1
+  },
+  "tumble": {
+   "row": 9,
+   "frames": 1
+  },
+  "phase": {
+   "row": 10,
+   "frames": 2
+  },
+  "defeat": {
+   "row": 11,
+   "frames": 3
+  }
+ }
+}

@@ -60,6 +60,11 @@ var _music: AudioStreamPlayer
 
 
 func _ready() -> void:
+	Ambience.play("")
+	# Debug only: `godot --path . -- --combat` opens the combat test room (tests/ is not exported).
+	if OS.is_debug_build() and OS.get_cmdline_user_args().has("--combat") \
+			and ResourceLoader.exists("res://tests/combat_proto.tscn"):
+		get_tree().change_scene_to_file.call_deferred("res://tests/combat_proto.tscn")
 	_data = LAYOUT.data
 	_menu = _data["menu"]
 	var order: Array = _data["protagonist"]["strip_order"]
@@ -152,7 +157,7 @@ func _confirm() -> void:
 func _activate(index: int) -> void:
 	match index:
 		0:  # New Game
-			SceneManager.goto("lobby", "start")
+			Story.start_new_game()
 		1:  # Continue
 			if not SaveGame.continue_game():
 				print("Continue: no save yet.")
