@@ -79,17 +79,23 @@ bed) > library (desk talk) > lobby > bar > desk (starter choice) > the new door 
   "auto_next" + "hold", "prompt" / "prompt_options" (`Talk.choice`, `Talk.chosen`), `Talk.speaking()`.
 - `Interactable` > `Readable` (F reads a talk), `ReadingLamp` (F: lamp_save, saves, "Saved."), `Bark` (floating
   line), `Banner` (name card / BOOK RECOVERED), `Ambience` (autoload: looping beds with stepped crossfades, one-shots).
-- Region 1: `scripts/rooms/region1_room.gd` builds each room from `art/rooms/region1/<key>_layout.json` (painted
-  layers with parallax, exits, readables, lamp) and is the flow shell around the fights.
+- Region 1 rooms are the combat build's: `scripts/rooms/combat_region_room.gd` + `combat_boss_room.gd`, data in
+  `data/region1_rooms.json` (ids region1_forest, region1_forest2, region1_ruin, region1_ruin2, region1_boss), art
+  and layouts in `art/rooms/region1/`. The library's door goes to the first room in that file. The starter choice
+  is `scenes/starter/starter_choice.tscn` (stands, practice goose; the book is greyed out).
 - Loft: `loft_bg_skylight_nobed` + the bed as a sprite; spawn `from_roof` drops Inky from the skylight onto the bed.
   Library: `from_loft` arrives at x 162 (outside the ladder zone); the desk talks, the ladder and the door are gated
   by the flags; the region-1 door (x 384-404) appears with the starter item.
 - Character animations in: Shroomy idle / wave v2 / talk, bartender idle + talk in four moods, the Librarian's
   blink / spectacle slip / glance up, Inky's climb v2 and shy fidget (after 6 s still).
-- **Placeholders (Dec 3):** the opening film (captions on black), the Moon Roof room (flat backdrop, jump for the
-  page), the region enemies and the boss (`PlaceholderFoe`: no AI, take J hits) until the combat build's rooms
-  replace them, the talk-box starter chooser, the code-drawn region door in the library (`RegionDoor`), the region
-  ambience (the roof wind bed reused), no music after the title, no mission-complete sting.
+- **Placeholder or missing (Dec 3):** the code-drawn region door in the library (`RegionDoor`), the region
+  ambience (the roof wind bed reused), no music after the title, no mission-complete sting, the objective lines
+  (draft wording in `data/objectives.json`), the end card's credit line (left out until confirmed), the talk blips
+  in `audio/_placeholders_noncommercial/` (never ship). If `scenes/starter/starter_choice.tscn` is missing the
+  library falls back to a plain talk-box chooser.
+- Tests: `tests/playtest.tscn` (free-roam slice + settings), `tests/first15_flow.tscn` (the whole mission; fights are
+  played by `tests/combat_bot.gd` with Inky's drops kept full), `tests/combat_tests.tscn`, `tests/starter_tests.tscn`,
+  `tests/opening_film_tests.tscn`, `tests/region_tests.tscn`.
 
 ## Talk and hint API (for cutscenes; added for the opening)
 
