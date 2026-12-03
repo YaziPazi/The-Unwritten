@@ -1,17 +1,18 @@
 {
- "_doc": "Region 1 combat rooms (design/miniboss.md section 11). Art and geometry come from art/rooms/region1/<art>_layout.json (the environment artist's format) when it exists; without it the room is a clearly marked code-drawn placeholder using the numbers here. enemies: type dog_ear, step 1 = the asleep tutorial Dog-Ear, 3 = open; variant spitter / damp. barks: a line over Inky the first time he passes x. wave2: enemies that hop in once the first wave is freed (the room is clear only after them).",
+ "_doc": "Region 1 combat rooms (design/miniboss.md section 11). Art and geometry come from art/rooms/region1/<art>_layout.json (the environment artist's format) when it exists; without it the room is a clearly marked code-drawn placeholder using the numbers here. enemies: type dog_ear, step 1 = the asleep tutorial Dog-Ear, 3 = open; variant spitter / damp. barks: a line over Inky the first time he passes x. wave2: enemies that hop in once the first wave is freed (the room is clear only after them). camera_scale: 2 = the zoomed-out framing (320x240 native view at 2x pixels; Yazzy, Dec 3: every room where an enemy can be met: F1, F2, R1 and the boss hall, rebuilt at 384x240 / 356x240 with floor 220); rooms without it are 3x. Enemy x positions follow the env artist's 384-wide layouts; wave2 points are kept about as far from the first wave as before.",
  "region1_forest": {
   "art": "f1",
-  "width": 284,
+  "width": 384,
+  "camera_scale": 2,
   "theme": "forest",
   "west": {
    "room": "library",
    "spawn": "from_region1",
    "door": [
     6,
-    94,
+    174,
     30,
-    140
+    220
    ]
   },
   "east": {
@@ -28,13 +29,13 @@
   "enemies": [
    {
     "type": "dog_ear",
-    "x": 186,
+    "x": 258,
     "step": 1
    }
   ],
   "barks": [
    {
-    "x": 120,
+    "x": 160,
     "id": "FO-moon"
    }
   ],
@@ -42,7 +43,8 @@
  },
  "region1_forest2": {
   "art": "f2",
-  "width": 284,
+  "width": 384,
+  "camera_scale": 2,
   "theme": "forest",
   "west": {
    "room": "region1_forest",
@@ -60,32 +62,33 @@
   "enemies": [
    {
     "type": "dog_ear",
-    "x": 150,
+    "x": 146,
     "step": 3
    },
    {
     "type": "dog_ear",
-    "x": 222,
+    "x": 240,
     "step": 3,
     "variant": "damp"
    }
   ],
   "barks": [
    {
-    "x": 60,
+    "x": 80,
     "id": "CB-pair"
    }
   ],
   "readables": [],
   "wave2": [
    {
-    "x": 236
+    "x": 300
    }
   ]
  },
  "region1_ruin": {
   "art": "r1",
-  "width": 284,
+  "width": 384,
+  "camera_scale": 2,
   "theme": "ruin",
   "west": {
    "room": "region1_forest2",
@@ -104,27 +107,27 @@
   "enemies": [
    {
     "type": "dog_ear",
-    "x": 130,
+    "x": 176,
     "step": 3,
     "variant": "damp"
    },
    {
     "type": "dog_ear",
-    "x": 252,
+    "x": 340,
     "step": 3,
     "variant": "spitter"
    }
   ],
   "barks": [
    {
-    "x": 70,
+    "x": 90,
     "id": "RU-windows"
    }
   ],
   "readables": [],
   "wave2": [
    {
-    "x": 90
+    "x": 110
    }
   ]
  },

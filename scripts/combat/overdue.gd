@@ -397,10 +397,14 @@ func _tick_slam() -> void:
 		var impact := feet + Vector2(facing * (float(D["front_edge"]) - 16.0), 0)
 		var box: Array = S["box"]
 		var reach := float(box[0]) + float(box[2]) - (float(D["front_edge"]) - 16.0)
-		for i in 4:
-			room.fx.spawn("dust", impact + Vector2(facing * roundf(reach * i / 3.0), 0), facing if i > 0 else -facing)
-		debris(impact + Vector2(0, -4), 7, 0, 1.6)
-		room.fx.spawn("bash", impact + Vector2(0, -4), facing, 5)
+		if room.vfx != null and room.fx.has("pen_slam_impact"):
+			room.vfx.slam(self, impact)  # the VFX sheets: impact, dust ring along the floor, book chunks
+			debris(impact + Vector2(0, -4), 4, 0, 1.6)
+		else:
+			for i in 4:
+				room.fx.spawn("dust", impact + Vector2(facing * roundf(reach * i / 3.0), 0), facing if i > 0 else -facing)
+			debris(impact + Vector2(0, -4), 7, 0, 1.6)
+			room.fx.spawn("bash", impact + Vector2(0, -4), facing, 5)
 	if state_f > r + int(S["active_f"]) + int(S["stuck_f"]):
 		_to_idle(int(D["idle_f"][phase - 1]))
 

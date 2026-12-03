@@ -1,34 +1,46 @@
 {
  "room": "region1_f2",
- "title": "The leaning wood (two Dog-Ears, the moon sliver)",
+ "title": "The leaning wood (two Dog-Ears, the moon sliver), 384x240 for the zoomed-out camera",
  "room_native_size": [
-  284,
-  160
+  384,
+  240
  ],
- "pixel_scale": 3,
+ "pixel_scale": 2,
+ "camera_scale": 2,
  "movement": "HKM side view",
- "floor_y": 140,
+ "camera": {
+  "view_native": [
+   320,
+   240
+  ],
+  "x_min": 0,
+  "x_max": 64,
+  "y": 0,
+  "mode": "follow Inky horizontally; y fixed"
+ },
+ "floor_y": 220,
  "walk_x": [
   0,
-  284
+  384
  ],
  "walls": {
   "west": null,
   "east": null
  },
- "composite": "f2_native_284x160.png",
+ "composite": "f2_native_384x240.png",
  "layers_back_to_front": [
   {
    "file": "layers/f2/00_sky.png",
-   "parallax": 0.05
+   "parallax": 1.0,
+   "note": "keep 1.0: the moon must stay straight above the sliver"
   },
   {
    "file": "layers/f2/01_far.png",
-   "parallax": 0.3
+   "parallax": 0.5
   },
   {
    "file": "layers/f2/02_mid.png",
-   "parallax": 0.6
+   "parallax": 0.75
   },
   {
    "file": "layers/f2/03_main.png",
@@ -44,22 +56,22 @@
   {
    "name": "fallen_trunk",
    "x": [
-    34,
-    92
+    44,
+    104
    ],
-   "top_y": 121,
+   "top_y": 201,
    "one_way": true,
-   "note": "19 px above the floor; walk-through from below is fine"
+   "note": "19 px above the floor (as before); walk-through from below is fine"
   },
   {
    "name": "fallen_book",
    "x": [
-    204,
-    247
+    272,
+    315
    ],
-   "top_y": 124,
+   "top_y": 204,
    "one_way": true,
-   "note": "16 px above the floor"
+   "note": "16 px above the floor (as before)"
   }
  ],
  "doors": {},
@@ -67,19 +79,19 @@
   "to_f1": {
    "rect": [
     0,
-    96,
+    176,
     6,
-    140
+    220
    ],
    "target": "region1_f1",
    "spawn": "from_east"
   },
   "to_r1": {
    "rect": [
-    278,
-    96,
-    284,
-    140
+    378,
+    176,
+    384,
+    220
    ],
    "target": "region1_r1",
    "spawn": "from_west"
@@ -88,27 +100,27 @@
  "spawns": {
   "from_west": [
    16,
-   140
+   220
   ],
   "from_east": [
-   268,
-   140
+   368,
+   220
   ]
  },
  "enemies": [
   {
    "type": "dog_ear",
    "pos": [
-    118,
-    140
+    146,
+    220
    ],
    "facing": "left"
   },
   {
    "type": "dog_ear",
    "pos": [
-    188,
-    140
+    240,
+    220
    ],
    "facing": "left"
   }
@@ -116,43 +128,43 @@
  "readables": {
   "read_forest_shard": {
    "rect": [
-    132,
-    104,
-    168,
-    140
+    174,
+    184,
+    210,
+    220
    ],
    "object_rect": [
-    144,
-    105,
-    156,
-    137
+    185,
+    177,
+    199,
+    217
    ],
    "input": "F",
    "prompt_at": [
-    150,
-    104
+    192,
+    168
    ]
   }
  },
  "lamp": null,
  "sliver": {
   "base": [
-   150,
-   136
+   192,
+   216
   ],
   "tip": [
-   149,
-   105
+   195,
+   177
   ],
-  "note": "in 03_main, behind the floor line (scenery). Its cold glow is baked into the layers (pool about 46x34 around 150,124)"
+  "note": "in 03_main, behind the floor line (scenery, no collision). Its cold glow is baked (pool about 56x44 around 192,202)"
  },
  "moon": {
   "centre": [
-   150,
-   14
+   192,
+   30
   ],
   "radius": 10,
-  "note": "straight above the sliver"
+  "note": "in 00_sky, straight above the sliver, in the gap where the leaning crowns meet; same crack geometry and size as F1 and R1"
  },
  "light": "cool moonlight; the sliver adds a cold pool at the room centre"
 }

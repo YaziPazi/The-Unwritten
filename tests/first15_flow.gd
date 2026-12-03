@@ -460,6 +460,7 @@ func _boss_and_home() -> void:
 	await secs(2.2)
 	await shot("flow_boss_intro")
 	ok(await until(free_to_move, 12.0), "hall: the intro ends and control returns")
+	ok(not Objective._visible_now(), "hall: the objective line is hidden during the boss fight")
 	ok(await fight(400.0), "Penance is beaten")
 	ok(await until(func(): return Story.has_flag("boss1_defeated"), 6.0), "boss1_defeated set")
 	ok(not Story.has_flag("mission1_book"), "the book is not Inky's until he picks it up")

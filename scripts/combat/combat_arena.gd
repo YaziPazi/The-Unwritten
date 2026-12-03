@@ -23,6 +23,7 @@ var wall_max := 209.0
 var events: CombatEvents
 var comp: CombatComponent
 var fx: CombatFx
+var vfx: CombatVfx  # wires the VFX sheets to the fight's events (art/combat/vfx, status/vfx.md)
 var visuals: InkyCombatVisuals
 var enemies: Array = []
 var shots: Array = []
@@ -91,6 +92,9 @@ func setup(p_host: HkmRoom, item_id: String, p_floor_y: float, p_wall_min: float
 	fx = CombatFx.new()
 	fx.reduce_flashes = reduce_flashes
 	add_child(fx)
+	vfx = CombatVfx.new()
+	add_child(vfx)
+	vfx.setup(self)
 	for n in ["ring_single", "ring_double"]:
 		_ring_tex[n] = load("res://art/combat/vfx/%s.png" % n)
 	for n in ["cover_face", "cover_34", "cover_edge", "cover_back"]:
@@ -305,6 +309,7 @@ func step_world() -> void:
 	_body_contact()
 	_resolve_hits()
 	inky._sync()
+	vfx.tick()
 	fx.tick()
 	_tick_rings()
 	_tick_shield_sprite()
@@ -426,7 +431,8 @@ func _resolve_hits() -> void:
 
 
 func _defence_fx(res: String, box: Rect2, e: Node) -> void:
-	var point := _overlap_point(box, comp.hurtbox(), comp.facing_sign())
+	# the guard point: just in front of the guard (higher would put the star over his eyes; vfx.md)
+	var point := visuals.hand_world() + Vector2(6 * comp.facing_sign(), -3)
 	match res:
 		"deflect":
 			var J: Dictionary = CombatTuning.section("juice")
@@ -435,24 +441,25 @@ func _defence_fx(res: String, box: Rect2, e: Node) -> void:
 				if e.has_method("push"):
 					e.push(float(J["deflect_push_px"]) * comp.facing_sign(), 6)  # it is knocked back off him
 			fx.spawn("deflect", point, 1, CombatTuning.hitstop("deflect"))
-			fx.burst("fleck", point, 5, comp.facing_sign(), 1.4, 16)  # paper sparks fly off the guard
+			fx.burst("spark_paper" if fx.has("spark_paper") else "fleck", point, 5, comp.facing_sign(), 1.4, 16)  # paper sparks fly off the guard
 			if comp.k_f <= int(J["perfect_deflect_f"]):
 				slowmo(int(J["perfect_slowmo_f"]), 0.5)
 			_glyph_k.armed = false
 		"block":
 			if e:
 				e.freeze = CombatTuning.hitstop("block")
-			fx.spawn("block", point, -comp.facing_sign(), CombatTuning.hitstop("block"))
+			# Nib: the gold puff, sparks toward the attacker; Hardcover: the clang off the cover
+			fx.spawn("shield_clang" if comp.item is ItemHardcover and fx.has("shield_clang") else "block", point, comp.facing_sign(), CombatTuning.hitstop("block"))
 			_skid_kick()
 		"guard_break":
 			if e:
 				e.freeze = CombatTuning.hitstop("block")
-			fx.spawn("guard_break", inky.feet + Vector2(0, -14), 1)
+			fx.spawn("guard_break", point, comp.facing_sign())
 			shake("guard_break", -comp.facing_sign())
 		"hurt":
 			if e:
 				e.freeze = CombatTuning.hitstop("inky_hit")
-			fx.spawn("hurt_drops", inky.feet + Vector2(0, -14), comp.facing_sign(), CombatTuning.hitstop("inky_hit"))
+			fx.spawn("hurt_drops", inky.feet + Vector2(0, -12), comp.facing_sign(), CombatTuning.hitstop("inky_hit"))
 			fx.burst("drop", inky.feet + Vector2(0, -14), 4, -comp.facing_sign(), 1.0, 20)
 			shake("inky_hit", -comp.facing_sign())
 
@@ -490,9 +497,10 @@ func _hit_fx(res: String, info: Dictionary, point: Vector2, hs: int, e: Node) ->
 				fx.spawn("hit_light", point, dir, hs)
 				if res != "armour":
 					fx.burst("drop", point, 2, dir, 1.1, 16)  # ink spatter the way of the hit
-	if String(info["move"]).begins_with("j") or String(info["move"]) == "riposte":
-		var hand := visuals.hand_world()
-		fx.spawn("thrust_riposte" if w == "riposte" else "thrust", hand + Vector2(2 * dir, -1), dir, hs)
+	# Inky's ink spatters off every hit (one of three sheets); the Nib's stroke itself is played by CombatVfx
+	# on the move's first active frame, hit or whiff
+	if res != "bounce" and fx.has("ink_spatter_a"):
+		fx.spawn(["ink_spatter_a", "ink_spatter_b", "ink_spatter_c"][world_tick % 3], point, dir)
 	events.hit_landed.emit(inky, e, int(info["damage"]), res)
 
 
@@ -591,8 +599,9 @@ func _tick_shield_sprite() -> void:
 			fx.particle("drop", hc.shield_pos, Vector2(0, 0.1), 12)
 
 
-func shield_turned(_p: Vector2) -> void:
-	pass
+func shield_turned(p: Vector2) -> void:
+	if comp.item is ItemHardcover:
+		vfx.wall_hit(p, comp.item.shield_dir)
 
 
 func shield_caught(p: Vector2) -> void:

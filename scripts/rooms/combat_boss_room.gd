@@ -25,6 +25,7 @@ var _door_seal: Sprite2D
 var _book: Sprite2D
 var _book_t := 0
 var _started := false
+var _book_glow: Sprite2D  # the VFX loop on the floor book until he picks it up
 var book_pos := Vector2.ZERO  # where the freed book lies (native px, its bottom centre)
 var _rest := Vector2(178, 220)  # the moon pool: where the book comes to rest (cfg boss.book_point)
 
@@ -84,6 +85,11 @@ func _after_build() -> void:
 
 func _place_book() -> void:
 	_book.position = (book_pos - Vector2(8, 13)).round() * S
+	if arena != null and arena.fx.has("book_freed_glow") and not CombatStory.has_flag("mission1_book"):
+		if not arena.fx.alive(_book_glow):
+			_book_glow = arena.fx.spawn_loop("book_freed_glow", book_pos, 1)
+		else:
+			arena.fx.move(_book_glow, book_pos)
 
 
 func _door_frames(frames: Array) -> void:
@@ -239,6 +245,8 @@ func _pick_up() -> void:
 	await get_tree().create_timer(0.2).timeout
 	await CombatStory.say("boss_book_freed")
 	_book.visible = false
+	if arena.fx.alive(_book_glow):
+		arena.fx.stop(_book_glow)
 	var at := AtlasTexture.new()
 	at.atlas = BOOK_ITEM
 	at.region = Rect2(0, 0, 10, 8)

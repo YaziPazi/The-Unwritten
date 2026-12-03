@@ -10,10 +10,6 @@
     37
    ],
    "frames": 10,
-   "anchor": [
-    18,
-    18
-   ],
    "timing_f": [
     3,
     3,
@@ -26,7 +22,34 @@
     3,
     3
    ],
-   "note": "V23 Flap: shrinks 2 px every 3 f, closes on contact"
+   "ms": [
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50
+   ],
+   "anchor": [
+    18,
+    18
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "enemy telegraph (ring_started): centred on the striking part (Dog-Ear fold corner, Penance hand/head/mouth), NEVER on Inky. 10 steps x 3 f = 30 f, closes on the contact frame; stretch the step for longer rings (36 f -> 12 steps: repeat frames 0-1, or use timing_f = ring_f / 10 per image)",
+   "z": "V23 single: 2 px red band lit top-left (d23a2a) / shaded bottom-right (8c1c1c), k0 outline both sides, 4 inward notches. Diameter 23 -> 5 (2 px per step); the last image snaps to a solid red dot with a k0 rim. Same 37x37 cell and anchor as the old sheet: drop-in.",
+   "family": "danger",
+   "note": "above the enemy, below Inky's hit effects (z 28)",
+   "colours": [
+    "k0",
+    "r1",
+    "r2"
+   ]
   },
   "ring_double": {
    "file": "ring_double.png",
@@ -35,10 +58,6 @@
     37
    ],
    "frames": 12,
-   "anchor": [
-    18,
-    18
-   ],
    "timing_f": [
     3,
     3,
@@ -53,7 +72,36 @@
     3,
     3
    ],
-   "note": "V23 Lunge (guard-crush): double ring"
+   "ms": [
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50
+   ],
+   "anchor": [
+    18,
+    18
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "guard-crush telegraph (Dog-Ear Lunge, Penance Slam / Pulse ring on the boss itself): as ring_single, 12 x 3 f = 36 f",
+   "z": "V23 double: the same solid inner ring plus an outer DASHED ring 6 px wider whose 8 dashes turn as it closes, so guard-crush reads differently from a normal ring at a glance; both snap together on the contact image.",
+   "family": "danger",
+   "note": "above the enemy (z 28)",
+   "colours": [
+    "k0",
+    "r1",
+    "r2"
+   ]
   },
   "deflect": {
    "file": "deflect.png",
@@ -411,6 +459,1739 @@
     12
    ],
    "note": "V24 ink stain left on the floor (180 f)"
+  },
+  "nib_thrust_j1": {
+   "file": "nib_thrust_j1.png",
+   "cell": [
+    37,
+    14
+   ],
+   "frames": 4,
+   "timing_f": [
+    3,
+    3,
+    4,
+    4
+   ],
+   "ms": [
+    50,
+    50,
+    67,
+    67
+   ],
+   "anchor": [
+    0,
+    6
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "J1 active frame (move_started + hit or whiff); first image = hit hitstop (3), whiff 3",
+   "z": "above Inky (z 30)",
+   "family": "inky_nib",
+   "note": "V1 J1: pale stroke over the blade, pointed nib tip, two speed lines, breaks into dashes + ink drops. Anchor = the hand (the grip point), stroke runs past the nib tip (blade 20 px).",
+   "colours": [
+    "gl",
+    "k0",
+    "k1",
+    "k2",
+    "k3",
+    "w"
+   ]
+  },
+  "nib_thrust_j2": {
+   "file": "nib_thrust_j2.png",
+   "cell": [
+    38,
+    15
+   ],
+   "frames": 4,
+   "timing_f": [
+    3,
+    3,
+    4,
+    4
+   ],
+   "ms": [
+    50,
+    50,
+    67,
+    67
+   ],
+   "anchor": [
+    -1,
+    6
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "J2 active frame; first image = hitstop (3)",
+   "z": "above Inky (z 30)",
+   "family": "inky_nib",
+   "note": "V1 J2: two thin strokes converge into one tip (the split nib), so the 2nd thrust reads as a different, sharper hit. Spawn at the J2 hand point (1 px higher than J1).",
+   "colours": [
+    "gl",
+    "k0",
+    "k1",
+    "k2",
+    "k3",
+    "w"
+   ]
+  },
+  "nib_riposte_stroke": {
+   "file": "nib_riposte_stroke.png",
+   "cell": [
+    50,
+    19
+   ],
+   "frames": 4,
+   "timing_f": [
+    10,
+    4,
+    4,
+    4
+   ],
+   "ms": [
+    167,
+    67,
+    67,
+    67
+   ],
+   "anchor": [
+    1,
+    8
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "L riposte active frame (after a deflect); first image = riposte hitstop (10)",
+   "z": "V1 riposte stroke: the heaviest stroke, nib-shaped tip with its dark slit, four speed lines.",
+   "family": "inky_nib",
+   "note": "above Inky (z 30)",
+   "colours": [
+    "gl",
+    "k0",
+    "k1",
+    "k2",
+    "k3",
+    "w"
+   ]
+  },
+  "riposte_burst": {
+   "file": "riposte_burst.png",
+   "cell": [
+    31,
+    32
+   ],
+   "frames": 4,
+   "timing_f": [
+    10,
+    4,
+    4,
+    4
+   ],
+   "ms": [
+    167,
+    67,
+    67,
+    67
+   ],
+   "anchor": [
+    15,
+    13
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "riposte hit (L after a deflect): at the hit point; first image = riposte hitstop (10)",
+   "z": "V8 nib star: 4 pen-nib points in Inky's ramp (shoulders, a bright fffbe6 breather hole, a dark slit to the tip), so it can never be mistaken for the gold deflect star; the slits open, then it breaks into 8 ink drops. Symmetric: no mirroring needed.",
+   "family": "inky_nib",
+   "note": "above everything but the HUD (z 32)",
+   "colours": [
+    "k0",
+    "k1",
+    "k2",
+    "k3",
+    "w",
+    "y1"
+   ]
+  },
+  "hit_spark_light": {
+   "file": "hit_spark_light.png",
+   "cell": [
+    19,
+    19
+   ],
+   "frames": 3,
+   "timing_f": [
+    3,
+    3,
+    4
+   ],
+   "ms": [
+    50,
+    50,
+    67
+   ],
+   "anchor": [
+    5,
+    7
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "any light J hit (J1, J2) at the hit point, facing = the hit direction; first image = hitstop (3)",
+   "z": "above the enemy (z 30)",
+   "family": "inky_hit",
+   "note": "V3 light: pale blob + 3 spatter streaks thrown the way of the hit, then ink drops. No points (attack shape).",
+   "colours": [
+    "gl",
+    "k0",
+    "k1",
+    "k3",
+    "w"
+   ]
+  },
+  "hit_spark_heavy": {
+   "file": "hit_spark_heavy.png",
+   "cell": [
+    20,
+    23
+   ],
+   "frames": 4,
+   "timing_f": [
+    5,
+    3,
+    4,
+    4
+   ],
+   "ms": [
+    83,
+    50,
+    67,
+    67
+   ],
+   "anchor": [
+    6,
+    9
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "heavy hits (J3, bash, opening hits, Penance hits while open); first image = hitstop (5)",
+   "z": "above the enemy (z 30)",
+   "family": "inky_hit",
+   "note": "V3 heavy: bigger blob, 6 streaks, an extra falling-drop image.",
+   "colours": [
+    "gl",
+    "k0",
+    "k1",
+    "k3",
+    "w"
+   ]
+  },
+  "ink_spatter_a": {
+   "file": "ink_spatter_a.png",
+   "cell": [
+    17,
+    13
+   ],
+   "frames": 3,
+   "timing_f": [
+    4,
+    4,
+    5
+   ],
+   "ms": [
+    67,
+    67,
+    83
+   ],
+   "anchor": [
+    1,
+    6
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "extra ink on any Inky hit: pick a, b or c at random so repeated hits differ; anchor = hit point",
+   "z": "above the enemy (z 30)",
+   "family": "inky_hit",
+   "note": "ink spatter thrown to the right of the anchor (mirror for the other way). Dark ink drops lit k3 top-left with a gl glint on the big ones.",
+   "colours": [
+    "gl",
+    "k1",
+    "k2",
+    "k3",
+    "w"
+   ]
+  },
+  "ink_spatter_b": {
+   "file": "ink_spatter_b.png",
+   "cell": [
+    15,
+    19
+   ],
+   "frames": 3,
+   "timing_f": [
+    4,
+    4,
+    5
+   ],
+   "ms": [
+    67,
+    67,
+    83
+   ],
+   "anchor": [
+    1,
+    8
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "extra ink on any Inky hit: pick a, b or c at random so repeated hits differ; anchor = hit point",
+   "z": "above the enemy (z 30)",
+   "family": "inky_hit",
+   "note": "ink spatter thrown to the right of the anchor (mirror for the other way). Dark ink drops lit k3 top-left with a gl glint on the big ones.",
+   "colours": [
+    "gl",
+    "k1",
+    "k2",
+    "k3",
+    "w"
+   ]
+  },
+  "ink_spatter_c": {
+   "file": "ink_spatter_c.png",
+   "cell": [
+    17,
+    18
+   ],
+   "frames": 3,
+   "timing_f": [
+    4,
+    4,
+    5
+   ],
+   "ms": [
+    67,
+    67,
+    83
+   ],
+   "anchor": [
+    1,
+    7
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "extra ink on any Inky hit: pick a, b or c at random so repeated hits differ; anchor = hit point",
+   "z": "above the enemy (z 30)",
+   "family": "inky_hit",
+   "note": "ink spatter thrown to the right of the anchor (mirror for the other way). Dark ink drops lit k3 top-left with a gl glint on the big ones.",
+   "colours": [
+    "gl",
+    "k1",
+    "k2",
+    "k3",
+    "w"
+   ]
+  },
+  "block_puff": {
+   "file": "block_puff.png",
+   "cell": [
+    18,
+    19
+   ],
+   "frames": 4,
+   "timing_f": [
+    2,
+    3,
+    4,
+    4
+   ],
+   "ms": [
+    33,
+    50,
+    67,
+    67
+   ],
+   "anchor": [
+    3,
+    9
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "Nib block (K held, hit taken on the guard): at the guard point, facing = Inky's facing; first image = block hitstop (2)",
+   "z": "V5: a vertical paper flash at the guard, opens into a \")\" puff, sparks + paper chips spray forward (toward the attacker). Paper + gold-white core only (defence).",
+   "family": "defence",
+   "note": "above Inky (z 31)",
+   "colours": [
+    "k0",
+    "p1",
+    "p2",
+    "p3",
+    "y1",
+    "y2"
+   ]
+  },
+  "shield_clang": {
+   "file": "shield_clang.png",
+   "cell": [
+    19,
+    25
+   ],
+   "frames": 4,
+   "timing_f": [
+    2,
+    3,
+    4,
+    4
+   ],
+   "ms": [
+    33,
+    50,
+    67,
+    67
+   ],
+   "anchor": [
+    2,
+    11
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "Hardcover block: at the cover's front face, facing = Inky's facing; first image = block hitstop (2)",
+   "z": "Taller than the Nib block (cover height 12): flat bright bar + a short horizontal clang line, then two paper shock arcs push forward with chips.",
+   "family": "defence",
+   "note": "above Inky (z 31)",
+   "colours": [
+    "k0",
+    "p1",
+    "p2",
+    "p3",
+    "y1",
+    "y2"
+   ]
+  },
+  "deflect_flash": {
+   "file": "deflect_flash.png",
+   "cell": [
+    35,
+    32
+   ],
+   "frames": 4,
+   "timing_f": [
+    8,
+    3,
+    4,
+    4
+   ],
+   "ms": [
+    133,
+    50,
+    67,
+    67
+   ],
+   "anchor": [
+    17,
+    14
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "perfect deflect (K pressed in the deflect window): at the guard point; first image = deflect hitstop (8). Pair with burst(\"spark_paper\", point, 5, facing) for the flying paper sparks",
+   "z": "V6: big gold 4-point star (k0-outlined so it holds on the moonlit forest), then a thin gold ring with paper chips, the ring breaks into 16 dashes, then 8 falling gold dots. Gold = defence only.",
+   "family": "defence",
+   "note": "above everything but the HUD (z 32)",
+   "colours": [
+    "k0",
+    "p1",
+    "p2",
+    "p3",
+    "y1",
+    "y2"
+   ]
+  },
+  "spark_paper": {
+   "file": "spark_paper.png",
+   "cell": [
+    8,
+    5
+   ],
+   "frames": 2,
+   "timing_f": [
+    8,
+    8
+   ],
+   "ms": [
+    133,
+    133
+   ],
+   "anchor": [
+    5,
+    2
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "particle for burst(): deflect, block, throw-hits-wall",
+   "z": "paper spark streak 4x1 with a gold-white head, then a broken 2-dot image (CombatFx.particle shows frame 1 in the second half of the life).",
+   "family": "defence",
+   "note": "above Inky (z 31)",
+   "colours": [
+    "k0",
+    "p1",
+    "p2",
+    "y1"
+   ]
+  },
+  "guard_break_crack": {
+   "file": "guard_break_crack.png",
+   "cell": [
+    30,
+    33
+   ],
+   "frames": 4,
+   "timing_f": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "ms": [
+    33,
+    50,
+    67,
+    83
+   ],
+   "anchor": [
+    14,
+    11
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "guard meter emptied (guard_broken): at the guard point (in front of him, never over his head), facing = Inky's facing",
+   "z": "V22: the guard shows as a paper disc with a black crack through it, then it splits in two and the halves fly apart while ink drops spill. Follow it with stagger_squiggles above his head.",
+   "family": "defence",
+   "note": "above Inky (z 31)",
+   "colours": [
+    "gl",
+    "k0",
+    "k1",
+    "k3",
+    "p1",
+    "p3",
+    "w"
+   ]
+  },
+  "stagger_squiggles": {
+   "file": "stagger_squiggles.png",
+   "cell": [
+    21,
+    11
+   ],
+   "frames": 4,
+   "timing_f": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "ms": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "anchor": [
+    10,
+    9
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": true,
+   "trigger": "Inky guard-broken stagger (loops while it lasts): anchor 2 px above the top of his head",
+   "z": "V22: 3 ink squiggles circle on a flat ellipse (front ones pale, back ones dark). Loop.",
+   "family": "defence",
+   "note": "above Inky (z 31)",
+   "colours": [
+    "k0",
+    "k3",
+    "w"
+   ]
+  },
+  "punish_shine_nib": {
+   "file": "punish_shine_nib.png",
+   "cell": [
+    21,
+    7
+   ],
+   "frames": 6,
+   "timing_f": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "ms": [
+    33,
+    33,
+    33,
+    33,
+    67,
+    67
+   ],
+   "anchor": [
+    -2,
+    3
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": true,
+   "trigger": "opening / punish window (Nib held level: nib_h, nib_thrust): loop while the window is open (V7, every 8 f + 8 f hold); anchor = the item grip (= the hand point)",
+   "z": "a 3 px glint runs from the guard to the tip along the actual nib pixels (read from items/nib_h.png), then a small twinkle at the tip. For other poses use punish_twinkle at the item tip.",
+   "family": "defence",
+   "note": "over the item (z 31)",
+   "colours": [
+    "gl",
+    "w"
+   ]
+  },
+  "punish_twinkle": {
+   "file": "punish_twinkle.png",
+   "cell": [
+    9,
+    9
+   ],
+   "frames": 4,
+   "timing_f": [
+    3,
+    3,
+    4,
+    4
+   ],
+   "ms": [
+    50,
+    50,
+    67,
+    67
+   ],
+   "anchor": [
+    4,
+    4
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "opening window chime: once at the item tip when the window opens (and on the Hardcover's corner)",
+   "z": "small glint twinkle in Inky's glint colour.",
+   "family": "defence",
+   "note": "over the item (z 31)",
+   "colours": [
+    "gl",
+    "w"
+   ]
+  },
+  "inky_hurt_burst": {
+   "file": "inky_hurt_burst.png",
+   "cell": [
+    19,
+    27
+   ],
+   "frames": 4,
+   "timing_f": [
+    6,
+    4,
+    4,
+    5
+   ],
+   "ms": [
+    100,
+    67,
+    67,
+    83
+   ],
+   "anchor": [
+    16,
+    8
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "Inky takes a hit (inky_hit): at feet + (0, -12), facing = Inky's facing; first image = Inky-hit hitstop (6). With the fcf9f0 white-out shader on his sprite",
+   "z": "V20: a pale crescent splash opens behind him and 5 ink drops are thrown backwards and fall. Sits low and behind so it never covers his eyes. No red (red = enemy telegraph only).",
+   "family": "inky_hurt",
+   "note": "above Inky (z 31)",
+   "colours": [
+    "gl",
+    "k0",
+    "k1",
+    "k2",
+    "k3",
+    "w"
+   ]
+  },
+  "drop_lost_burst": {
+   "file": "drop_lost_burst.png",
+   "cell": [
+    16,
+    18
+   ],
+   "frames": 4,
+   "timing_f": [
+    4,
+    3,
+    4,
+    5
+   ],
+   "ms": [
+    67,
+    50,
+    67,
+    83
+   ],
+   "anchor": [
+    8,
+    7
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "Inky loses a drop: on the HUD drop that empties (UI layer) or above his head in the world",
+   "z": "an ink drop flashes with a white rim, cracks in two, then splashes into 6 droplets. At UI scale (2x) or world (3x): both read.",
+   "family": "inky_hurt",
+   "note": "HUD (z 50) or above Inky (z 31)",
+   "colours": [
+    "k0",
+    "k1",
+    "k3",
+    "w"
+   ]
+  },
+  "low_ink_drip": {
+   "file": "low_ink_drip.png",
+   "cell": [
+    5,
+    16
+   ],
+   "frames": 6,
+   "timing_f": [
+    10,
+    8,
+    6,
+    4,
+    4,
+    8
+   ],
+   "ms": [
+    167,
+    133,
+    100,
+    67,
+    67,
+    133
+   ],
+   "anchor": [
+    2,
+    1
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": true,
+   "trigger": "Inky at 1 drop (low ink): loop at his lower body (feet - 8, 2 px behind centre) every 1.2 s, in time with the low-drop pulse",
+   "z": "a bead forms, stretches, drops and splashes on the floor 13 px below (lands on the floor line if spawned 13 px up). Ink with a gl glint so it reads against his own dark body.",
+   "family": "inky_hurt",
+   "note": "above Inky (z 31)",
+   "colours": [
+    "gl",
+    "k1"
+   ]
+  },
+  "ink_drop": {
+   "file": "ink_drop.png",
+   "cell": [
+    5,
+    5
+   ],
+   "frames": 2,
+   "timing_f": [
+    8,
+    8
+   ],
+   "ms": [
+    133,
+    133
+   ],
+   "anchor": [
+    2,
+    2
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "particle for burst(): ink spilled on hits, hurt, riposte",
+   "z": "3x3 ink drop (k3 lit, k1 body), then a 2x2 drop in the second half of its life.",
+   "family": "inky_hit",
+   "note": "above (z 30)",
+   "colours": [
+    "k1",
+    "k3"
+   ]
+  },
+  "bash_impact": {
+   "file": "bash_impact.png",
+   "cell": [
+    28,
+    35
+   ],
+   "frames": 4,
+   "timing_f": [
+    5,
+    3,
+    4,
+    4
+   ],
+   "ms": [
+    83,
+    50,
+    67,
+    67
+   ],
+   "anchor": [
+    2,
+    15
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "Hardcover bash hit: at the cover's front face (hand + 5 px), facing; first image = heavy hitstop (5). Add hit_spark_heavy on the enemy and dust_puff at Inky's back foot",
+   "z": "V10: the cover face flashes flat and white, a first paper shock arc + 3 white impact rays, then two flat paper arcs push 4 and 8 px with chips flying.",
+   "family": "hardcover",
+   "note": "above Inky (z 31)",
+   "colours": [
+    "gl",
+    "k0",
+    "p1",
+    "p2",
+    "p3",
+    "w"
+   ]
+  },
+  "dust_puff": {
+   "file": "dust_puff.png",
+   "cell": [
+    10,
+    8
+   ],
+   "frames": 3,
+   "timing_f": [
+    4,
+    4,
+    4
+   ],
+   "ms": [
+    67,
+    67,
+    67
+   ],
+   "anchor": [
+    4,
+    6
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "feet dust: bash back foot, hard landings, Inky skids on a block (anchor = floor contact, facing = away from the push)",
+   "z": "V10 puff: a small paper-dust cloud lit top-left, splits in two and dithers out.",
+   "family": "hardcover",
+   "note": "behind Inky's feet (z 9)",
+   "colours": [
+    "k2",
+    "p3"
+   ]
+  },
+  "cover_whirl_out": {
+   "file": "cover_whirl_out.png",
+   "cell": [
+    23,
+    23
+   ],
+   "frames": 4,
+   "timing_f": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "ms": [
+    50,
+    50,
+    50,
+    50
+   ],
+   "anchor": [
+    11,
+    11
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": true,
+   "trigger": "Hardcover thrown, going OUT: loop centred on the flying cover (under it), mirrored with the throw direction",
+   "z": "V11 trail: two paper motion arcs spin round the cover (bright leading end, dithered tail), paper flecks fly off. Spawn paper flecks (spark_paper) every 6 f as now.",
+   "family": "hardcover",
+   "note": "behind the cover sprite (z 29)",
+   "colours": [
+    "p1",
+    "p2",
+    "p3"
+   ]
+  },
+  "cover_whirl_back": {
+   "file": "cover_whirl_back.png",
+   "cell": [
+    23,
+    23
+   ],
+   "frames": 4,
+   "timing_f": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "ms": [
+    50,
+    50,
+    50,
+    50
+   ],
+   "anchor": [
+    11,
+    11
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": true,
+   "trigger": "Hardcover coming BACK (recall / return): same, swap from cover_whirl_out on the turn",
+   "z": "V12: the same spin in Inky's ink ramp with a pale lead, so the player sees it is coming back. Burst ink_drop every 6 f as now.",
+   "family": "hardcover",
+   "note": "behind the cover sprite (z 29)",
+   "colours": [
+    "gl",
+    "k2",
+    "k3"
+   ]
+  },
+  "catch_flash": {
+   "file": "catch_flash.png",
+   "cell": [
+    13,
+    13
+   ],
+   "frames": 3,
+   "timing_f": [
+    2,
+    3,
+    3
+   ],
+   "ms": [
+    33,
+    50,
+    50
+   ],
+   "anchor": [
+    6,
+    6
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "cover caught (shield_event catch): at the hand point",
+   "z": "V13: a small square gold glint (the cover's shape, never a star), opens to a broken square, corner dots.",
+   "family": "hardcover",
+   "note": "above Inky (z 31)",
+   "colours": [
+    "k0",
+    "y1",
+    "y2"
+   ]
+  },
+  "wall_spark": {
+   "file": "wall_spark.png",
+   "cell": [
+    12,
+    12
+   ],
+   "frames": 2,
+   "timing_f": [
+    2,
+    3
+   ],
+   "ms": [
+    33,
+    50
+   ],
+   "anchor": [
+    9,
+    5
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "thrown cover hits a wall (V14): at the contact point on the wall; facing = the direction the cover was flying",
+   "z": "small paper spark, a flat flash on the wall and 3 sparks thrown back.",
+   "family": "hardcover",
+   "note": "above (z 30)",
+   "colours": [
+    "k0",
+    "p1",
+    "p2",
+    "y2"
+   ]
+  },
+  "dog_flap_gust": {
+   "file": "dog_flap_gust.png",
+   "cell": [
+    34,
+    26
+   ],
+   "frames": 4,
+   "timing_f": [
+    3,
+    3,
+    4,
+    4
+   ],
+   "ms": [
+    50,
+    50,
+    67,
+    67
+   ],
+   "anchor": [
+    6,
+    13
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "Dog-Ear Flap strike (first active frame = ring contact): at the fold corner (ring_point), facing = the Dog-Ear's facing",
+   "z": "two paper gust crescents and wind lines blow forward 5 px per image and fray. Paper + k0 outline (enemy).",
+   "family": "dog_ear",
+   "note": "above the Dog-Ear, below Inky's hit effects (z 29)",
+   "colours": [
+    "k0",
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  "dog_lunge_streak": {
+   "file": "dog_lunge_streak.png",
+   "cell": [
+    36,
+    17
+   ],
+   "frames": 3,
+   "timing_f": [
+    3,
+    3,
+    3
+   ],
+   "ms": [
+    50,
+    50,
+    50
+   ],
+   "anchor": [
+    38,
+    8
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": true,
+   "trigger": "Dog-Ear Lunge travel: loop at its body centre (feet + (0,-8)) while it lunges, facing = its facing",
+   "z": "paper speed lines trailing behind it, bright at the front, broken at the tail, a chip torn off. Loop.",
+   "family": "dog_ear",
+   "note": "behind the Dog-Ear (z 19)",
+   "colours": [
+    "k0",
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  "page_trail": {
+   "file": "page_trail.png",
+   "cell": [
+    13,
+    7
+   ],
+   "frames": 3,
+   "timing_f": [
+    3,
+    3,
+    3
+   ],
+   "ms": [
+    50,
+    50,
+    50
+   ],
+   "anchor": [
+    13,
+    3
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": true,
+   "trigger": "behind every flying page (Spitter pages, Penance pages): loop at the page's back edge, facing = flight direction",
+   "z": "two broken paper lines and a tumbling fleck. Unreflected pages only; a reflected page uses cover_whirl_back-style ink: use ink_spatter as its trail or recolour (see reflected_trail).",
+   "family": "dog_ear",
+   "note": "behind the page (z 24)",
+   "colours": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  "page_trail_reflected": {
+   "file": "page_trail_reflected.png",
+   "cell": [
+    13,
+    7
+   ],
+   "frames": 3,
+   "timing_f": [
+    3,
+    3,
+    3
+   ],
+   "ms": [
+    50,
+    50,
+    50
+   ],
+   "anchor": [
+    13,
+    3
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": true,
+   "trigger": "a page the Hardcover reflected (or the Nib cut): swap page_trail for this one",
+   "z": "page_trail in Inky's ramp (miniboss.md 9: \"reflected page gets Inky's ramp trail\").",
+   "family": "dog_ear",
+   "note": "behind the page (z 24)",
+   "colours": [
+    "gl",
+    "k2",
+    "k3"
+   ]
+  },
+  "dog_death_burst": {
+   "file": "dog_death_burst.png",
+   "cell": [
+    32,
+    36
+   ],
+   "frames": 5,
+   "timing_f": [
+    6,
+    4,
+    4,
+    5,
+    6
+   ],
+   "ms": [
+    100,
+    67,
+    67,
+    83,
+    100
+   ],
+   "anchor": [
+    16,
+    10
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "Dog-Ear freed (death): at its body centre (feet + (0,-9)); first image = freed hitstop (6). Keep the existing stain and the flat-page / drift frames in its own sheet after this",
+   "z": "V24 + juice: the page flashes flat white with a torn edge while the moon glint shows at the fold, then 7 paper scraps burst out and fall, and the glint cracks into 3 moon bits that blink off. Symmetric enough: no mirror needed.",
+   "family": "dog_ear",
+   "note": "above the Dog-Ear (z 30)",
+   "colours": [
+    "k0",
+    "m1",
+    "m2",
+    "m3",
+    "p1",
+    "p2",
+    "p3",
+    "w"
+   ]
+  },
+  "spit_puff": {
+   "file": "spit_puff.png",
+   "cell": [
+    18,
+    17
+   ],
+   "frames": 3,
+   "timing_f": [
+    3,
+    4,
+    4
+   ],
+   "ms": [
+    50,
+    67,
+    67
+   ],
+   "anchor": [
+    2,
+    8
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "Spitter spits (page released): at its mouth / page spawn point, facing = its facing",
+   "z": "a wet paper puff \")\" flares at the mouth, opens into a dotted arc with pulp drops, drops fall.",
+   "family": "dog_ear",
+   "note": "above the Dog-Ear (z 29)",
+   "colours": [
+    "k0",
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ]
+  },
+  "pen_swipe_arc": {
+   "file": "pen_swipe_arc.png",
+   "cell": [
+    69,
+    87
+   ],
+   "frames": 4,
+   "timing_f": [
+    4,
+    4,
+    4,
+    5
+   ],
+   "ms": [
+    67,
+    67,
+    67,
+    83
+   ],
+   "anchor": [
+    31,
+    33
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "Penance Page Swipe, first active frame (and again for the 2nd swipe of the Double Swipe): anchor (= the arc's centre) at its front edge x - 10*dir, floor y - 26; facing = its facing (-1 when it faces left)",
+   "z": "a big smear crescent of torn bone-paper (thick in the middle, tapering to both tips) bulging forward and down: pale lit outer lip, two-three dark claw grooves, a sawtooth torn inner edge, scraps flying. It rolls on down, thins and tears into scraps. Its lower half covers the hitbox (front .. +40, 4..28 above the floor).",
+   "family": "penance",
+   "note": "in front of Penance (z 26)",
+   "colours": [
+    "b0",
+    "b2",
+    "bp1",
+    "bp2",
+    "bp3",
+    "p1"
+   ]
+  },
+  "pen_slam_impact": {
+   "file": "pen_slam_impact.png",
+   "cell": [
+    114,
+    31
+   ],
+   "frames": 5,
+   "timing_f": [
+    4,
+    4,
+    5,
+    6,
+    7
+   ],
+   "ms": [
+    67,
+    67,
+    83,
+    100,
+    117
+   ],
+   "anchor": [
+    57,
+    23
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "Penance Spine Slam contact (first active frame): at the floor under its head-book (front edge + 6, floor y). Symmetric; also spawn pen_dust_ring there, burst pen_debris bits, and keep the vertical shake",
+   "z": "a flat paper flash pressed onto the floor, 5 shards thrown up, cracks running both ways along the floor, then two banks of plum-grey dust roll out and up and dither away.",
+   "family": "penance",
+   "note": "in front of Penance, behind Inky (z 22)",
+   "colours": [
+    "b0",
+    "b2",
+    "b3",
+    "b4",
+    "bp2",
+    "bp3",
+    "p1"
+   ]
+  },
+  "pen_dust_ring": {
+   "file": "pen_dust_ring.png",
+   "cell": [
+    109,
+    11
+   ],
+   "frames": 6,
+   "timing_f": [
+    3,
+    3,
+    4,
+    4,
+    5,
+    6
+   ],
+   "ms": [
+    50,
+    50,
+    67,
+    67,
+    83,
+    100
+   ],
+   "anchor": [
+    54,
+    9
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "Slam contact (with pen_slam_impact), the phase change landing, the defeat slump: at the floor point",
+   "z": "a side-view ring of dust rolling out both ways along the floor 8 px per image, low and wide, then dithering out.",
+   "family": "penance",
+   "note": "behind Penance's feet and Inky (z 8)",
+   "colours": [
+    "b0",
+    "b2",
+    "b3",
+    "b4",
+    "bp3"
+   ]
+  },
+  "pen_debris": {
+   "file": "pen_debris.png",
+   "cell": [
+    8,
+    8
+   ],
+   "frames": 8,
+   "timing_f": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "ms": [
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17
+   ],
+   "anchor": [
+    4,
+    4
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "NOT an animation: 8 loose book chunks (index 0-7) for CombatFx.bit(tex, Vector2(8,8), i, ...) on the Slam, the phase change and the defeat. Bigger and outlined versions of boss props/debris_bits (3x3), which vanish at 2x",
+   "z": "cover chip, plum cover corner, page block, torn strip, teal cover, moss clump, spine end, board chip; each with a b0 outline.",
+   "family": "penance",
+   "note": "above (z 30)",
+   "colours": [
+    "b0",
+    "b1",
+    "bp1",
+    "bp2",
+    "bp3",
+    "bw0",
+    "bw1",
+    "bw2",
+    "cv1",
+    "cv2",
+    "mo1",
+    "mo2",
+    "p1",
+    "te1",
+    "te2"
+   ]
+  },
+  "pen_spit_muzzle": {
+   "file": "pen_spit_muzzle.png",
+   "cell": [
+    26,
+    27
+   ],
+   "frames": 4,
+   "timing_f": [
+    3,
+    4,
+    4,
+    5
+   ],
+   "ms": [
+    50,
+    67,
+    67,
+    83
+   ],
+   "anchor": [
+    2,
+    12
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "Penance Page Spit, each page release: at the mouth point (anims spit_spit points.mouth), facing = its facing",
+   "z": "a cone of bone-paper flares out of the book-jaw, breaks into scraps and wet plum pulp drops, leaves a little paper smoke. Pair with page_trail on each page.",
+   "family": "penance",
+   "note": "in front of Penance (z 26)",
+   "colours": [
+    "b0",
+    "b1",
+    "b4",
+    "bp1",
+    "bp2",
+    "bp3",
+    "p1"
+   ]
+  },
+  "shard_pulse_origin": {
+   "file": "shard_pulse_origin.png",
+   "cell": [
+    65,
+    38
+   ],
+   "frames": 4,
+   "timing_f": [
+    4,
+    4,
+    5,
+    6
+   ],
+   "ms": [
+    67,
+    67,
+    83,
+    100
+   ],
+   "anchor": [
+    32,
+    32
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "Penance Shard Pulse release (first active frame): at the floor under the splinter (shard_point.x, floor y), symmetric; then the two shard_pulse_wave sprites travel out both ways",
+   "z": "a vertical column of moon light from the splinter to the floor and a flat moon flare on the floor, then flat dashed ellipses spread along the floor and the column breaks into rising motes. Moon blues only, flat and horizontal: it can never be read as the red closing ring.",
+   "family": "penance",
+   "note": "behind Penance's feet and Inky (z 8) - column in front (z 26) if split",
+   "colours": [
+    "m1",
+    "m2",
+    "m3",
+    "m4",
+    "m5"
+   ]
+  },
+  "shard_pulse_wave": {
+   "file": "shard_pulse_wave.png",
+   "cell": [
+    14,
+    15
+   ],
+   "frames": 6,
+   "timing_f": [
+    3,
+    3,
+    4,
+    4,
+    4,
+    4
+   ],
+   "ms": [
+    50,
+    50,
+    67,
+    67,
+    67,
+    67
+   ],
+   "anchor": [
+    7,
+    12
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "each of the 2 Pulse waves: images 0-1 once as it rises, then LOOP 2-3 while it travels (140 px/s), 4-5 when it dies at the wall. Anchor = floor point under its centre; facing = travel direction",
+   "z": "a moon-light crest leaning forward (lit m1 lip top-left, m5 rim), about 11 px tall over the 16x10 hitbox; replaces props/shockwave.png if you like it better (same colours, bigger and readable at 2x).",
+   "family": "penance",
+   "note": "in front of Inky's feet (z 27)",
+   "colours": [
+    "m1",
+    "m2",
+    "m3",
+    "m4",
+    "m5"
+   ]
+  },
+  "pen_phase2_burst": {
+   "file": "pen_phase2_burst.png",
+   "cell": [
+    116,
+    102
+   ],
+   "frames": 6,
+   "timing_f": [
+    6,
+    4,
+    5,
+    5,
+    6,
+    6
+   ],
+   "ms": [
+    100,
+    67,
+    83,
+    83,
+    100,
+    100
+   ],
+   "anchor": [
+    57,
+    34
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "Penance phase change (phase_changed): at the splinter point (anims phase_change points.splinter) when the outer books fall off (phase_change frame 1); symmetric. Then splinter_glow loops there for the rest of the fight",
+   "z": "a moon flash with 8 thin rays at the splinter while 8 small books (its own cover colours) and 5 pages blast out and tumble down. The flash is moon (a shard event); the books are its body.",
+   "family": "penance",
+   "note": "in front of Penance (z 26)",
+   "colours": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "bp1",
+    "bp2",
+    "bp3",
+    "bw0",
+    "bw1",
+    "bw2",
+    "cv1",
+    "cv2",
+    "m1",
+    "m2",
+    "m3",
+    "p1",
+    "te1",
+    "te2"
+   ]
+  },
+  "splinter_glow": {
+   "file": "splinter_glow.png",
+   "cell": [
+    23,
+    24
+   ],
+   "frames": 4,
+   "timing_f": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "ms": [
+    133,
+    133,
+    133,
+    133
+   ],
+   "anchor": [
+    11,
+    11
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": true,
+   "trigger": "phase 2, loop on the splinter (shard_point) for the rest of the fight (the phase-2 sheet already paints the book's glow; this adds moving light on top)",
+   "z": "four moon glints orbit the splinter at 9-10 px (outside the book, so the mission book stays readable), two bright, two small, and the splinter tip flickers. Pair with the code's additive _Glow.",
+   "family": "penance",
+   "note": "over Penance (z 25)",
+   "colours": [
+    "m1",
+    "m2",
+    "m3"
+   ]
+  },
+  "pen_stagger_letters": {
+   "file": "pen_stagger_letters.png",
+   "cell": [
+    37,
+    15
+   ],
+   "frames": 6,
+   "timing_f": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "ms": [
+    83,
+    83,
+    83,
+    83,
+    83,
+    83
+   ],
+   "anchor": [
+    18,
+    7
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": true,
+   "trigger": "Penance staggered / tumbled (enemy_staggered): loop at its head-book top (head point - (0, 26)) while the stagger lasts",
+   "z": "its \"stars\": five little letters shaken loose from its pages (a e ? r o, original 3x5 glyphs) orbit on a flat ellipse, front ones pale, back ones darker. Loop.",
+   "family": "penance",
+   "note": "above Penance (z 30)",
+   "colours": [
+    "b0",
+    "bp3",
+    "p1"
+   ]
+  },
+  "pen_defeat_dust": {
+   "file": "pen_defeat_dust.png",
+   "cell": [
+    128,
+    22
+   ],
+   "frames": 7,
+   "timing_f": [
+    4,
+    5,
+    5,
+    6,
+    6,
+    8,
+    30
+   ],
+   "ms": [
+    67,
+    83,
+    83,
+    100,
+    100,
+    133,
+    500
+   ],
+   "anchor": [
+    64,
+    20
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": false,
+   "trigger": "Penance defeat, as the heap slumps (defeat frame 2): at the floor under its body centre; symmetric",
+   "z": "a long low bank of dust rises off the collapsing heap, spreads to ~110 px and dithers away while 5 loose pages drift down and lie flat (the last image holds them on the floor; hand over to the lore-drift pages after).",
+   "family": "penance",
+   "note": "in front of Penance (z 26)",
+   "colours": [
+    "b3",
+    "b4",
+    "bp2",
+    "bp3",
+    "p1"
+   ]
+  },
+  "book_freed_glow": {
+   "file": "book_freed_glow.png",
+   "cell": [
+    23,
+    23
+   ],
+   "frames": 6,
+   "timing_f": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "ms": [
+    133,
+    133,
+    133,
+    133,
+    133,
+    133
+   ],
+   "anchor": [
+    11,
+    24
+   ],
+   "facing": "right",
+   "additive": false,
+   "loop": true,
+   "trigger": "after the defeat, loop on the mission book on the floor (defeat points.book) until Inky picks it up; also the freed-page glow for the lore beat",
+   "z": "a low dithered dome of moon light over the book, motes of moon rising and cooling (m1 -> m2 -> m3), the splinter glints twice per loop. Soft and slow: the warp has let go.",
+   "family": "penance",
+   "note": "over the book (z 21)",
+   "colours": [
+    "m1",
+    "m2",
+    "m3",
+    "m4"
+   ]
   }
- }
+ },
+ "source_v2": "New sheets (47) by the VFX artist, Dec 3 (studio/art/vfx, original, code-drawn). Old entries are kept for the effects that have no new sheet (fleck, stain, shard_pop, zzz, tick, ready_tick, squiggle) and as fallbacks; CombatFx.REPLACE maps the old names to the new sheets."
 }

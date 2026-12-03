@@ -246,9 +246,23 @@ func _add_readables() -> void:
 	var script: GDScript = load("res://scripts/readable.gd")
 	var done := {}
 	for id in lay.get("readables", {}):
-		var r: Array = lay["readables"][id]["rect"]
-		add_child(script.new(Rect2(r[0], r[1], r[2] - r[0], r[3] - r[1]), id))
+		var R: Dictionary = lay["readables"][id]
+		var r: Array = R["rect"]
+		var rd: Node2D = script.new(Rect2(r[0], r[1], r[2] - r[0], r[3] - r[1]), id)
+		if R.has("prompt_at") and "hint_at" in rd:
+			rd.hint_at = Vector2(float(R["prompt_at"][0]), float(R["prompt_at"][1]))
+		add_child(rd)
 		done[id] = true
+		if R.has("object_rect"):
+			# zoomed out, the board / notice / sliver are small on screen: a glint on the object while Inky is
+			# near and has not read it yet (the F hint shows over it once he stands in the zone)
+			var g := _Glint.new()
+			g.room = self
+			g.flag = "read_" + str(id)
+			var o: Array = R["object_rect"]
+			g.at = Vector2(float(o[2]) - 2.0, float(o[1]) + 2.0)
+			g.near = Rect2(r[0], r[1], r[2] - r[0], r[3] - r[1]).grow_individual(56, 0, 56, 0)
+			add_child(g)
 	for r in cfg.get("readables", []):
 		if not done.has(r["talk"]):
 			var a: Array = r["rect"]
@@ -486,6 +500,43 @@ class _Placeholder:
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(2, 2))
 		CombatText.draw(self, Vector2(8, 222), "PLACEHOLDER ROOM (art pending)", Color8(0x68, 0x62, 0x7c))
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+## A small stepped sparkle (a plus of 3x3 room-pixel blocks, 4 images) on a readable object: shown while
+## Inky is within reach of it and it has not been read yet. Room pixels, so it scales with the camera.
+class _Glint:
+	extends Node2D
+	var room: CombatRegionRoom
+	var at := Vector2.ZERO
+	var near := Rect2()
+	var flag := ""
+	var _t := 0
+	const C := [Color8(0xf6, 0xeb, 0xc9), Color8(0xe4, 0xeb, 0xff)]
+
+	func _ready() -> void:
+		z_index = 26  # over the room's foreground layer, under the HUD
+
+	func _process(_d: float) -> void:
+		_t += 1
+		var f: Vector2 = room.inky.feet if room.inky else Vector2(-999, -999)
+		var on := near.has_point(Vector2(f.x, near.position.y + 1.0)) and not CombatStory.has_flag(flag) \
+				and not room.input_blocked()
+		if on != visible:
+			visible = on
+		if visible and _t % 6 == 0:
+			queue_redraw()
+
+	func _draw() -> void:
+		var s := Room.S
+		var step := (_t / 9) % 6  # 0 1 2 1 0 then a rest
+		var r: int = [0, 1, 2, 1, 0, -1][step]
+		if r < 0:
+			return
+		var p := at.round()
+		draw_rect(Rect2(p * s, Vector2(s, s)), C[0])
+		for i in range(1, r + 1):
+			for d in [Vector2(i, 0), Vector2(-i, 0), Vector2(0, i), Vector2(0, -i)]:
+				draw_rect(Rect2((p + d) * s, Vector2(s, s)), C[1] if i == r else C[0])
 
 
 class _FallbackLamp:

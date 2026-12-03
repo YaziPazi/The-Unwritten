@@ -1,34 +1,46 @@
 {
  "room": "region1_f1",
- "title": "Forest edge (Dog-Ear tutorial)",
+ "title": "Forest edge (Dog-Ear tutorial), 384x240 for the zoomed-out camera",
  "room_native_size": [
-  284,
-  160
+  384,
+  240
  ],
- "pixel_scale": 3,
+ "pixel_scale": 2,
+ "camera_scale": 2,
  "movement": "HKM side view",
- "floor_y": 140,
+ "camera": {
+  "view_native": [
+   320,
+   240
+  ],
+  "x_min": 0,
+  "x_max": 64,
+  "y": 0,
+  "mode": "follow Inky horizontally; y fixed (the view shows every row)"
+ },
+ "floor_y": 220,
  "walk_x": [
   8,
-  278
+  378
  ],
  "walls": {
   "west": 8,
   "east": null
  },
- "composite": "f1_native_284x160.png",
+ "composite": "f1_native_384x240.png",
  "layers_back_to_front": [
   {
    "file": "layers/f1/00_sky.png",
-   "parallax": 0.05
+   "parallax": 1.0,
+   "note": "keep 1.0 (or <= 0.8 with x offset): the moon must stay in the canopy gap"
   },
   {
    "file": "layers/f1/01_far.png",
-   "parallax": 0.3
+   "parallax": 0.5
   },
   {
    "file": "layers/f1/02_mid.png",
-   "parallax": 0.6
+   "parallax": 0.75
   },
   {
    "file": "layers/f1/03_main.png",
@@ -40,14 +52,15 @@
    "parallax": 1.0
   }
  ],
+ "parallax_note": "all layers are 384 wide; with the camera moving only 64 px, a factor f shifts a layer by 64*(1-f) px at most. Flat composite is the safe choice.",
  "platforms": [],
  "doors": {
   "to_library": {
    "rect": [
     6,
-    94,
+    174,
     30,
-    140
+    220
    ],
    "input": "Up or F",
    "target": "library",
@@ -58,10 +71,10 @@
  "exits": {
   "to_f2": {
    "rect": [
-    278,
-    96,
-    284,
-    140
+    378,
+    176,
+    384,
+    220
    ],
    "target": "region1_f2",
    "spawn": "from_west",
@@ -70,56 +83,66 @@
  },
  "spawns": {
   "from_west": [
-   40,
-   140
+   44,
+   220
   ],
   "from_east": [
-   268,
-   140
+   368,
+   220
+  ],
+  "from_library": [
+   44,
+   220
   ]
  },
  "enemies": [
   {
    "type": "dog_ear",
    "pos": [
-    186,
-    140
+    258,
+    220
    ],
    "state": "asleep",
    "facing": "left",
-   "note": "tutorial Dog-Ear in the moonlit clearing (x 150-215 is open floor)"
+   "note": "tutorial Dog-Ear in the moonlit clearing (x 210-300 is open floor, nothing taller than 4 px on it)"
   }
  ],
  "readables": {
   "read_forest_board": {
    "rect": [
-    62,
-    104,
-    102,
-    140
+    76,
+    184,
+    116,
+    220
    ],
    "object_rect": [
-    70,
-    112,
-    92,
-    125
+    84,
+    192,
+    106,
+    205
    ],
    "input": "F",
    "prompt_at": [
-    81,
-    106
+    95,
+    186
    ]
   }
  },
+ "readable_zones_clear": [
+  [
+   120,
+   300
+  ]
+ ],
  "lamp": null,
  "moon": {
   "centre": [
-   148,
-   14
+   204,
+   30
   ],
   "radius": 10,
-  "note": "in 00_sky; high in a canopy gap"
+  "note": "in 00_sky; high in a canopy gap over the clearing; same crack geometry and size as F2 and R1"
  },
- "light": "cool moonlight from above (shaft x 127-173 on the floor); no warm light in this room",
- "not_walkable": "the fallen giant book at x 120-166 is scenery behind the floor line, not a platform"
+ "light": "cool moonlight from above (shaft x 180-230 on the floor); no warm light in this room",
+ "not_walkable": "the fallen giant book at x 156-202 is scenery behind the floor line, not a platform"
 }

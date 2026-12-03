@@ -1,30 +1,43 @@
 {
  "room": "region1_r1",
- "title": "The ruin's front (Dog-Ear Spitter + Dog-Ear, the notice)",
+ "title": "The ruin's front (Dog-Ear + Dog-Ear Spitter, the notice), 384x240 for the zoomed-out camera",
  "room_native_size": [
-  284,
-  160
+  384,
+  240
  ],
- "pixel_scale": 3,
+ "pixel_scale": 2,
+ "camera_scale": 2,
  "movement": "HKM side view",
- "floor_y": 140,
+ "camera": {
+  "view_native": [
+   320,
+   240
+  ],
+  "x_min": 0,
+  "x_max": 64,
+  "y": 0,
+  "mode": "follow Inky horizontally; y fixed"
+ },
+ "floor_y": 220,
  "walk_x": [
   0,
-  284
+  384
  ],
  "walls": {
   "west": null,
   "east": null
  },
- "composite": "r1_native_284x160.png",
+ "composite": "r1_native_384x240.png",
  "layers_back_to_front": [
   {
    "file": "layers/r1/00_sky.png",
-   "parallax": 0.05
+   "parallax": 1.0,
+   "note": "keep 1.0 (the moon sits over the forest end, clear of the canopy)"
   },
   {
    "file": "layers/r1/01_far.png",
-   "parallax": 0.3
+   "parallax": 0.6,
+   "note": "far wing; seen through the collapsed bay at x 204-226 and above the broken roof"
   },
   {
    "file": "layers/r1/02_facade.png",
@@ -47,28 +60,29 @@
   "to_f2": {
    "rect": [
     0,
-    96,
+    176,
     6,
-    140
+    220
    ],
    "target": "region1_f2",
    "spawn": "from_east"
   },
   "to_r2": {
    "rect": [
-    278,
-    96,
-    284,
-    140
+    378,
+    176,
+    384,
+    220
    ],
    "target": "region1_r2",
    "spawn": "from_west",
+   "note": "R2 is still the 284x160 3x room (floor y 140): arrive at R2 from_west (20,140); the camera goes back to 3x there",
    "alt": {
     "rect": [
-     186,
-     100,
-     216,
-     140
+     232,
+     180,
+     264,
+     220
     ],
     "input": "Up or F",
     "note": "optional: use the open door arch instead of the edge"
@@ -78,60 +92,62 @@
  "spawns": {
   "from_west": [
    16,
-   140
+   220
   ],
   "from_east": [
-   268,
-   140
+   368,
+   220
   ]
  },
  "enemies": [
   {
    "type": "dog_ear",
    "pos": [
-    130,
-    140
+    176,
+    220
    ],
    "facing": "left"
   },
   {
    "type": "dog_ear_spitter",
    "pos": [
-    252,
-    140
+    340,
+    220
    ],
    "facing": "left",
-   "note": "about 120 px of clear flagstones between it and the forest edge"
+   "note": "about 160 px of clear flagstones between it and the forest edge"
   }
  ],
  "readables": {
   "read_ruin_notice": {
    "rect": [
-    216,
-    104,
-    250,
-    140
+    266,
+    184,
+    300,
+    220
    ],
    "object_rect": [
-    227,
-    99,
-    240,
-    114
+    275,
+    179,
+    288,
+    194
    ],
    "input": "F",
    "prompt_at": [
-    233,
-    94
+    281,
+    174
    ]
   }
  },
  "lamp": null,
  "moon": {
   "centre": [
-   68,
-   14
+   84,
+   30
   ],
-  "radius": 10
+  "radius": 10,
+  "note": "over the forest end; same crack geometry and size as F1 and F2"
  },
- "light": "cool moonlight from the west (upper left); no warm light"
+ "light": "cool moonlight from the west (upper left); the east end and the top of the facade fall off; no warm light",
+ "not_walkable": "column drums and blocks at x 120-136, 208-213, 312-320 are low scenery (<= 6 px), not platforms"
 }

@@ -6,6 +6,14 @@ extends Node2D
 
 const DATA: JSON = preload("res://art/combat/vfx/vfx.json")
 const DIR := "res://art/combat/vfx/"
+## Old effect names -> the VFX artist's sheets that replace them (status/vfx.md). Callers keep the old
+## names; the new sheet plays when it is in vfx.json. Particles too (drop -> ink_drop).
+const REPLACE := {
+	"thrust": "nib_thrust_j1", "thrust_riposte": "nib_riposte_stroke", "riposte": "riposte_burst",
+	"hit_light": "hit_spark_light", "hit_heavy": "hit_spark_heavy", "block": "block_puff",
+	"deflect": "deflect_flash", "guard_break": "guard_break_crack", "hurt_drops": "inky_hurt_burst",
+	"bash": "bash_impact", "dust": "dust_puff", "catch": "catch_flash", "drop": "ink_drop",
+}
 
 var _tex := {}
 var _meta := {}
@@ -24,6 +32,7 @@ func _ready() -> void:
 ## Spawns effect `name` with its anchor at native `pos`. `facing` -1 mirrors it. `first_f` overrides the
 ## first image's length (hitstop). Returns the sprite (for effects that follow something).
 func spawn(name: String, pos: Vector2, facing := 1, first_f := -1, timing_override: Array = []) -> Sprite2D:
+	name = real_name(name)
 	var m: Dictionary = _meta[name]
 	var s := Sprite2D.new()
 	s.texture = _tex[name]
@@ -41,8 +50,52 @@ func spawn(name: String, pos: Vector2, facing := 1, first_f := -1, timing_overri
 	var timing: Array = (timing_override if not timing_override.is_empty() else m["timing_f"]).duplicate()
 	if first_f >= 0 and timing.size() > 0:
 		timing[0] = maxi(1, first_f)
-	_live.append({"sprite": s, "name": name, "frame": 0, "left": int(timing[0]), "timing": timing, "cell": cell})
+	_live.append({"sprite": s, "name": name, "frame": 0, "left": int(timing[0]), "timing": timing, "cell": cell,
+			"loop": false, "facing": facing})
 	return s
+
+
+func real_name(name: String) -> String:
+	var n: String = REPLACE.get(name, name)
+	return n if _meta.has(n) else name
+
+
+func has(name: String) -> bool:
+	return _meta.has(name)
+
+
+## A looping effect (the sheet's `loop` sheets: squiggles, shine, drip, whirls, streak, trails, glows). It
+## runs until stop(); move() puts its anchor on a new native point (and turns it with `facing`).
+func spawn_loop(name: String, pos: Vector2, facing := 1) -> Sprite2D:
+	var s := spawn(name, pos, facing)
+	_live[-1]["loop"] = true
+	return s
+
+
+func move(s, pos: Vector2, facing := 0) -> void:
+	if not is_instance_valid(s):
+		return
+	for e in _live:
+		if e["sprite"] == s:
+			if facing != 0 and facing != int(e["facing"]):
+				e["facing"] = facing
+				s.scale.x = 3 * facing
+			s.position = pos.round() * 3 + (Vector2(3, 0) if int(e["facing"]) < 0 else Vector2.ZERO)
+			return
+
+
+func stop(s) -> void:
+	if s == null or not is_instance_valid(s):
+		return
+	for e in _live:
+		if e["sprite"] == s:
+			s.queue_free()
+			_live.erase(e)
+			return
+
+
+func alive(s) -> bool:
+	return s != null and is_instance_valid(s) and not (s as Node).is_queued_for_deletion()
 
 
 func clear() -> void:
@@ -56,6 +109,7 @@ func clear() -> void:
 
 ## A falling particle (fleck / drop) with velocity in native px per frame.
 func particle(name: String, pos: Vector2, vel: Vector2, life: int, grav := 0.06) -> void:
+	name = real_name(name)
 	var s := spawn(name, pos, 1, -1, [life])
 	_live.pop_back()  # managed as a particle instead
 	_parts.append({"sprite": s, "pos": pos, "vel": vel, "grav": grav, "life": life, "age": 0,
@@ -92,6 +146,8 @@ func tick() -> void:
 			continue
 		e["frame"] = int(e["frame"]) + 1
 		var t: Array = e["timing"]
+		if int(e["frame"]) >= t.size() and bool(e.get("loop", false)):
+			e["frame"] = 0
 		if int(e["frame"]) >= t.size():
 			e["sprite"].queue_free()
 			_live.erase(e)

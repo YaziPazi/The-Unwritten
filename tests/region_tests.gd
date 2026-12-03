@@ -219,7 +219,7 @@ func play(item: String) -> void:
 	await goto("region1_forest")
 	var r := room()
 	check(r is CombatRegionRoom and r.arena.living() == 1, "%s F1: one Dog-Ear, asleep" % item)
-	check(not r.open_east and r.inky.walk_max < 270.0, "%s F1: the east is closed until it is freed" % item)
+	check(not r.open_east and r.inky.walk_max < r.width - 24.0, "%s F1: the east is closed until it is freed" % item)
 	await shot("f1_%s_enter" % item)
 	var d: DogEar = r.arena.enemies[0]
 	var won: bool = await fight("%s F1 tutorial" % item, 60 * 120)
