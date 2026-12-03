@@ -42,6 +42,7 @@ var _glow: LampGlow
 var _t := 0.0
 var _lock := false  # a scripted beat is running (the skylight event, the drop)
 var _ledge_seen := false
+var _task_given := false
 var _short_jumps := 0
 var _creak_in := 9.0
 var _amb: AudioStreamPlayer
@@ -113,6 +114,8 @@ func _build() -> void:
 	if story() and story().has_flag("page_fetched"):
 		_take_page(false)
 	if not film_mode:
+		ambience = SFX + "roof_ambience_loop.ogg"
+		ambience_db = -3.0
 		_start_ambience()
 		_after_spawn.call_deferred()
 
@@ -206,7 +209,7 @@ func can_save() -> bool:
 
 
 func input_blocked() -> bool:
-	return film_mode or _lock or super.input_blocked() or (story() != null and story().get("event_running") == true)
+	return film_mode or _lock or super.input_blocked()
 
 
 ## Moonlight instead of lamp light: a cool tint, a pale rim on the top edge and on the moon's side.
@@ -249,6 +252,10 @@ func _process(delta: float) -> void:
 			_toast.visible = false
 	if film_mode:
 		return
+	# Back near the Librarian with the page: they speak up on their own (no F needed).
+	if has_page and not skylight_open and not _task_given and not input_blocked() and plat.on_floor() \
+			and feet_in(layout["librarian"]["talk_zone"]):
+		_give_task()
 	_creak_in -= delta
 	if _creak_in <= 0.0:
 		_creak_in = _rng.randf_range(8.0, 20.0)
@@ -284,6 +291,10 @@ func sfx(name: String, db := 0.0, from := 0.0, length := 0.0) -> AudioStreamPlay
 
 
 func _start_ambience() -> void:
+	var bed := get_node_or_null("/root/Ambience")
+	if bed:
+		bed.play(SFX + "roof_ambience_loop.ogg", -3.0)
+		return
 	if _amb != null or not _streams.has("roof_ambience_loop"):
 		return
 	var st: AudioStream = _streams["roof_ambience_loop"]
@@ -400,8 +411,10 @@ func _on_interact() -> void:
 	elif feet_in(layout["librarian"]["talk_zone"]):
 		if not has_page:
 			Talk.start(_talk("roof_before_page"))
-		elif not skylight_open:
+		elif not _task_given:
 			_give_task()
+		elif skylight_open:
+			Talk.start([_talk("roof_with_page").back()])
 
 
 func _on_down() -> void:
@@ -449,6 +462,7 @@ func _pick_up_page() -> void:
 
 
 func _give_task() -> void:
+	_task_given = true
 	var lines := _talk("roof_with_page")
 	var first := []
 	var rest := []
@@ -461,7 +475,11 @@ func _give_task() -> void:
 	await Talk.finished
 	if rest.is_empty() and not split:
 		return
+	if story():
+		story().set("event_running", true)
 	await _open_skylight()
+	if story():
+		story().set("event_running", false)
 	if not rest.is_empty():
 		Talk.start(rest)
 		await Talk.finished
