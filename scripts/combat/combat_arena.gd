@@ -41,8 +41,14 @@ var tint := Room.CHARACTER_TINT  # the room's light on fighters and items (cool 
 var rim_top := false
 var token_owner: Node = null  # only one enemy may be in its ring at a time (design miniboss 11, F2)
 var use_token := false
+var reserve := 0  # enemies still to come (a room's second wave): the room is not clear while > 0
 
 var _slow_acc := 0.0
+var _slowmo_left := 0  # real frames of the short slow motion (perfect deflect, final blow)
+var _slowmo_rate := 0.5
+var _shake_dir := 1
+var _shake_vertical := false
+var _pips: Node2D
 var _shake: Array = []
 var _shake_i := 0
 var _shake_f := 0
@@ -97,6 +103,9 @@ func setup(p_host: HkmRoom, item_id: String, p_floor_y: float, p_wall_min: float
 	_text = _TextDraw.new()
 	_text.arena = self
 	add_child(_text)
+	_pips = _PipDraw.new()
+	_pips.arena = self
+	add_child(_pips)
 	if with_hud:
 		hud = CombatHud.new()
 		hud.room = self
@@ -164,6 +173,13 @@ func _glyph(action: StringName, delay: float) -> InputHint:
 	return g
 
 
+## A short slow motion (stepped: the world simply steps on fewer frames), for the beats worth savouring.
+func slowmo(real_frames: int, rate := 0.5) -> void:
+	_slowmo_left = maxi(_slowmo_left, real_frames)
+	_slowmo_rate = rate
+	_slow_acc = 0.0
+
+
 ## The J glyph above Inky after 3 s without an attack (teaching step 1).
 func arm_glyph(which: String) -> void:
 	match which:
@@ -220,7 +236,7 @@ func living() -> int:
 	for e in enemies:
 		if is_instance_valid(e) and not e.is_freed() and (not e.has_method("counts") or e.counts()):
 			n += 1
-	return n
+	return n + reserve
 
 
 func take_token(e: Node) -> bool:
@@ -258,8 +274,10 @@ func _physics_process(_delta: float) -> void:
 	comp.poll_input()
 	if not auto_step or host.input_blocked() or not active:
 		return
-	if slow_mo:
-		_slow_acc += 0.25
+	if slow_mo or _slowmo_left > 0:
+		if _slowmo_left > 0:
+			_slowmo_left -= 1
+		_slow_acc += 0.25 if slow_mo else _slowmo_rate
 		if _slow_acc < 1.0:
 			return
 		_slow_acc -= 1.0
@@ -290,6 +308,7 @@ func step_world() -> void:
 	_tick_shake()
 	_tick_sleep_z()
 	_tick_barks()
+	_pips.queue_redraw()
 	if hud:
 		hud.queue_redraw()
 	if debug:
@@ -406,9 +425,15 @@ func _defence_fx(res: String, box: Rect2, e: Node) -> void:
 	var point := _overlap_point(box, comp.hurtbox(), comp.facing_sign())
 	match res:
 		"deflect":
+			var J: Dictionary = CombatTuning.section("juice")
 			if e:
 				e.freeze = CombatTuning.hitstop("deflect")
+				if e.has_method("push"):
+					e.push(float(J["deflect_push_px"]) * comp.facing_sign(), 6)  # it is knocked back off him
 			fx.spawn("deflect", point, 1, CombatTuning.hitstop("deflect"))
+			fx.burst("fleck", point, 5, comp.facing_sign(), 1.4, 16)  # paper sparks fly off the guard
+			if comp.k_f <= int(J["perfect_deflect_f"]):
+				slowmo(int(J["perfect_slowmo_f"]), 0.5)
 			_glyph_k.armed = false
 		"block":
 			if e:
@@ -419,12 +444,13 @@ func _defence_fx(res: String, box: Rect2, e: Node) -> void:
 			if e:
 				e.freeze = CombatTuning.hitstop("block")
 			fx.spawn("guard_break", inky.feet + Vector2(0, -14), 1)
-			shake("guard_break")
+			shake("guard_break", -comp.facing_sign())
 		"hurt":
 			if e:
 				e.freeze = CombatTuning.hitstop("inky_hit")
 			fx.spawn("hurt_drops", inky.feet + Vector2(0, -14), comp.facing_sign(), CombatTuning.hitstop("inky_hit"))
-			shake("inky_hit")
+			fx.burst("drop", inky.feet + Vector2(0, -14), 4, -comp.facing_sign(), 1.0, 20)
+			shake("inky_hit", -comp.facing_sign())
 
 
 func _hit_fx(res: String, info: Dictionary, point: Vector2, hs: int, e: Node) -> void:
@@ -435,23 +461,31 @@ func _hit_fx(res: String, info: Dictionary, point: Vector2, hs: int, e: Node) ->
 			fx.spawn("tick", point, dir, hs)
 		"freed":
 			fx.spawn("hit_heavy", point, dir, hs)
+			fx.burst("drop", point, 5, dir, 1.6, 22)
 			if not e.has_method("own_death_fx") or not e.own_death_fx():
 				fx.spawn("shard_pop", e.ring_point(), 1, CombatTuning.hitstop("freed"))
 				fx.spawn("stain", e.feet + Vector2(0, 0), 1)
-			shake("freed")
+				fx.burst("fleck", e.feet + Vector2(0, -8), 8, 0, 1.5, 30)  # the page's loose bits scatter
+				if living() == 0:
+					slowmo(int(CombatTuning.section("juice")["last_enemy_slowmo_f"]), 0.5)
+			shake("freed", dir)
 		_:
 			if w == "riposte":
 				fx.spawn("riposte", point, dir, hs)
-				shake("riposte")
+				fx.burst("drop", point, 6, dir, 1.8, 24)
+				shake("riposte", dir)
 				events.countered.emit(e, int(info["damage"]))
 			elif w == "heavy":
 				fx.spawn("hit_heavy", point, dir, hs)
 				if String(info["move"]) == "bash":
 					fx.spawn("bash", point - Vector2(2 * dir, 0), dir, hs)
 					fx.spawn("dust", inky.feet + Vector2(-3 * dir, 0), dir)
-				shake("heavy")
+				fx.burst("drop", point, 4, dir, 1.4, 20)
+				shake("heavy", dir)
 			else:
 				fx.spawn("hit_light", point, dir, hs)
+				if res != "armour":
+					fx.burst("drop", point, 2, dir, 1.1, 16)  # ink spatter the way of the hit
 	if String(info["move"]).begins_with("j") or String(info["move"]) == "riposte":
 		var hand := visuals.hand_world()
 		fx.spawn("thrust_riposte" if w == "riposte" else "thrust", hand + Vector2(2 * dir, -1), dir, hs)
@@ -571,12 +605,15 @@ func _tick_sleep_z() -> void:
 
 # --- shake (whole native px, fixed patterns, one step every 2 f) -----------------------------------
 
-func shake(kind: String) -> void:
+## `dir` (-1 / 1): the first kick goes the way of the hit. `vertical`: a slam shakes up and down.
+func shake(kind: String, dir := 1, vertical := false) -> void:
 	if not screen_shake:
 		return
 	_shake = CombatTuning.section("shake")[kind]
 	_shake_i = 0
 	_shake_f = 0
+	_shake_dir = 1 if dir >= 0 else -1
+	_shake_vertical = vertical
 
 
 func _tick_shake() -> void:
@@ -596,7 +633,10 @@ func _tick_shake() -> void:
 ## the camera position the room has just set.
 func _process(_delta: float) -> void:
 	if _shake_off != 0 and host != null:
-		host.position.x += _shake_off * S
+		if _shake_vertical:
+			host.position.y += _shake_off * S
+		else:
+			host.position.x += _shake_off * _shake_dir * S
 
 
 func sync_inky_visuals() -> void:
@@ -649,3 +689,31 @@ class _TextDraw:
 			if int(b["left"]) < 8 and (int(b["left"]) / 2) % 2 == 0:
 				continue
 			CombatText.draw(self, Vector2(roundf(x), roundf(c.y)), b["text"], b["color"])
+
+
+## A tiny row of health pips over a small enemy, only once it is damaged (one pip per 10 HP).
+class _PipDraw:
+	extends Node2D
+	var arena: CombatArena
+	const FULL := Color8(0xf6, 0xeb, 0xc9)
+	const EMPTY := Color8(0x36, 0x31, 0x4f)
+	const EDGE := Color8(0x0c, 0x0a, 0x14)
+
+	func _ready() -> void:
+		z_index = 45
+		scale = Vector2(3, 3)
+
+	func _draw() -> void:
+		for e in arena.enemies:
+			if not is_instance_valid(e) or not (e is DogEar) or e.is_freed() or e.folded():
+				continue
+			var mx := int(e.D["hp"])
+			if e.hp >= mx or e.hp <= 0:
+				continue
+			var n := ceili(mx / 10.0)
+			var left := ceili(e.hp / 10.0)
+			var w := n * 3 + 1
+			var o := Vector2(roundf(e.feet.x - w / 2.0), roundf(e.feet.y) - 23.0)
+			draw_rect(Rect2(o, Vector2(w, 4)), EDGE)
+			for i in n:
+				draw_rect(Rect2(o + Vector2(1 + i * 3, 1), Vector2(2, 2)), FULL if i < left else EMPTY)

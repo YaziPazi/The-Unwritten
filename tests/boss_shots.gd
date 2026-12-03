@@ -1,5 +1,5 @@
 extends Node
-## Frame dumps of each Overdue attack in the real arena (needs a display):
+## Frame dumps of each Penance attack in the real arena (needs a display):
 ##   godot --path . res://tests/boss_shots.tscn -- --out=/abs/dir
 var out := "user://boss_shots"
 
@@ -33,14 +33,24 @@ func _run() -> void:
 	room._started = true
 	room.fighting = true
 	boss.wake(true)
+	room.bar.ink_in()
 	for i in 40:
 		arena.step_world()
+		if i % 3 == 0:
+			await shot("bar_ink_in_%03d" % i)
 	for kind in ["swipe", "slam", "spit", "pulse", "swipe2", "spit2"]:
 		if kind == "pulse":
-			boss.take_hit({"damage": 9999, "poise": 0, "weight": "riposte", "dir": 1, "push_px": 0, "move": "x", "bonus": false})
-			boss.hp = 180
-			for i in 70:
+			# the phase change, frame by frame (every 4th)
+			room.inky.place(Vector2(40, 140))
+			boss.hp = 190
+			boss.state = Overdue.St.RECOIL
+			boss.stun_left = 30
+			await shot("phase_before")
+			boss.take_hit({"damage": 30, "poise": 0, "weight": "riposte", "dir": 1, "push_px": 0, "move": "x", "bonus": false})
+			for i in 110:
 				arena.step_world()
+				if i % 4 == 0:
+					await shot("phase_change_%03d" % i)
 			await shot("phase2_idle")
 		room.inky.place(Vector2(30.0 if kind.begins_with("spit") or kind == "pulse" else boss.feet.x - 62.0, 140))
 		room.inky.facing = "right"
@@ -53,5 +63,14 @@ func _run() -> void:
 			arena.step_world()
 			if i % 6 == 0:
 				await shot("%s_%03d" % [kind, i])
+	# the final blow and the bar breaking apart
+	boss.hp = 5
+	boss.state = Overdue.St.RECOIL
+	boss.stun_left = 30
+	boss.take_hit({"damage": 30, "poise": 0, "weight": "riposte", "dir": 1, "push_px": 0, "move": "x", "bonus": false})
+	for i in 80:
+		arena.step_world()
+		if i % 5 == 0:
+			await shot("defeat_%03d" % i)
 	print("BOSS SHOTS DONE")
 	get_tree().quit(0)

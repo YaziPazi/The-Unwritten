@@ -1,6 +1,6 @@
 class_name Overdue
 extends Node2D
-## "The Overdue", region 1's mini-boss (design/miniboss.md): a heap of lost, rain-swollen books fused by
+## "Penance", region 1's mini-boss (design/miniboss.md): a heap of lost, rain-swollen books fused by
 ## a moon splinter around the mission book. Every number is under "overdue" in data/combat_tuning.json.
 ## HP 200 (phase 2 at 100), poise 8, no contact damage, 1 drop per hit, one attack at a time:
 ##   Page Swipe (single ring 30 f; phase 2: Double Swipe, a second 24 f ring), Spine Slam (double ring
@@ -17,6 +17,7 @@ enum St { HEAP, ASSEMBLE, IDLE, SWIPE, SLAM, SPIT, PULSE, PHASE, RECOIL, STAGGER
 const DIR := "res://art/combat/overdue/"
 const PAGE_TEX := preload("res://art/combat/overdue/page_projectile.png")
 const WAVE_TEX := preload("res://art/combat/overdue/shockwave.png")
+const DEBRIS_TEX := preload("res://art/combat/overdue/debris_bits.png")  # 8 bits, 3x3 each
 
 signal ring_started(kind: String, ring_f: int)
 signal freed  # never emitted: the heap stays in the room as scenery
@@ -52,6 +53,7 @@ var ledge_f := 0
 var low_done := false
 var rng := RandomNumberGenerator.new()
 var forced_next := ""  # tests: the next attack to pick
+var chain_next := ""  # phase 2: an attack that follows the last one after a short beat
 var assemble_len := 72
 var pages_out := 0
 
@@ -64,6 +66,7 @@ var _cell := Vector2i(144, 112)
 var _anchor := Vector2(76, 108)
 var _anim_t := 0
 var _cur := ["heap", 0]  # the frame on show (for the ring points)
+var _glow: Node2D
 var dead_f := 0
 
 
@@ -92,6 +95,9 @@ func _ready() -> void:
 	_sprite = LitSprite.new()
 	_sprite.offset = -_anchor
 	add_child(_sprite)
+	_glow = _Glow.new()
+	_glow.visible = false
+	add_child(_glow)
 	_sync()
 
 
@@ -228,6 +234,9 @@ func tick() -> void:
 		St.PULSE:
 			_tick_pulse()
 		St.PHASE:
+			if state_f == 24:
+				debris(point("body", Vector2(6, -44)), 10, 0, 1.8)  # the second wave of books falling off
+				room.shake("heavy")
 			if state_f > int(D["phase_change_f"]):
 				_to_idle(int(D["idle_f"][1]))
 		St.RECOIL, St.STAGGER, St.TUMBLE:
@@ -254,6 +263,10 @@ func _regen_poise() -> void:
 
 
 func _to_idle(wait: int) -> void:
+	if state != St.IDLE and state != St.PHASE and chain_next != "" and not (state in [St.RECOIL, St.STAGGER, St.TUMBLE]):
+		wait = mini(wait, int(D.get("p2_chain_idle_f", 16)))  # the follow-up comes quickly
+	elif state in [St.RECOIL, St.STAGGER, St.TUMBLE]:
+		chain_next = ""  # knocked off balance: the chain is broken
 	state = St.IDLE
 	state_f = 1
 	idle_left = maxi(1, wait)
@@ -309,6 +322,12 @@ func _pick() -> void:
 		forced_next = ""
 	elif phase == 2 and picks % int(D["pulse"]["every"]) == 0:
 		choice = "pulse"
+		chain_next = ""
+	elif chain_next != "":
+		# phase 2 mixes: a Double Swipe that wasn't stopped runs straight into a Slam; a Spit from range is
+		# followed by its walk-in Swipe. (The Pulse keeps its every-3rd slot.)
+		choice = chain_next
+		chain_next = ""
 	elif gap > float(D["spit"]["use_gap"]) or ledge_f >= int(D["ledge_spit_after_f"]):
 		choice = "spit"
 	elif gap > float(D["swipe"]["use_gap"]):
@@ -328,6 +347,10 @@ func _pick() -> void:
 	last_attacks.append(choice)
 	if last_attacks.size() > 2:
 		last_attacks.pop_front()
+	if phase == 2 and bool(D.get("p2_chains", true)):
+		match choice:
+			"swipe": chain_next = "slam"
+			"spit": chain_next = "swipe" if front_gap() <= float(D["slam"]["use_gap"]) + 20.0 else ""
 	_start(choice)
 
 
@@ -366,10 +389,11 @@ func _tick_slam() -> void:
 	var S: Dictionary = D["slam"]
 	var r := int(S["ring_f"])
 	if state_f == r + 1:
-		room.shake("slam")
+		room.shake("slam", 1, true)
 		var front := feet + Vector2(facing * (float(D["front_edge"]) + 6.0), 0)
-		room.fx.spawn("dust", front + Vector2(-6, 0), -1)
-		room.fx.spawn("dust", front + Vector2(6, 0), 1)
+		for i in 4:
+			room.fx.spawn("dust", front + Vector2(-18 + i * 12, 0), -1 if i < 2 else 1)
+		debris(front + Vector2(0, -4), 7, 0, 1.6)
 		room.fx.spawn("bash", front + Vector2(0, -4), facing, 5)
 	if state_f > r + int(S["active_f"]) + int(S["stuck_f"]):
 		_to_idle(int(D["idle_f"][phase - 1]))
@@ -486,6 +510,13 @@ func on_attack_result(res: String) -> void:
 		_stun(St.RECOIL, int(D["recoil_on_deflect_f"]))
 
 
+## Knocked back off a deflect: the big body only gives a couple of px.
+func push(total_px: float, _frames: int) -> void:
+	var lo: float = room.wall_min + 30.0
+	var hi: float = room.wall_max - 30.0
+	feet.x = clampf(feet.x + signf(total_px) * 2.0, lo, hi)
+
+
 func _stagger() -> void:
 	poise = int(D["poise"])
 	deflect_contrib = false
@@ -545,6 +576,17 @@ func is_open() -> bool:
 	return state == St.RECOIL or state == St.STAGGER or state == St.TUMBLE
 
 
+## Book bits thrown off it (Slam, the phase change, the defeat).
+func debris(at: Vector2, n: int, dir: int, speed := 1.5) -> void:
+	for i in n:
+		var a := (float(i) + 0.5) / float(n)
+		var vx := (a * 2.0 - 1.0) * speed if dir == 0 else (0.3 + a) * speed * dir
+		room.fx.bit(DEBRIS_TEX, Vector2(3, 3), (i * 3 + n) % 8, at + Vector2((a - 0.5) * 16.0, 0),
+				Vector2(vx, -1.0 - 1.4 * absf(sin(a * 9.1))), 34 + (i % 4) * 5)
+
+
+## The phase change is a moment: a hitstop on both fighters, a long shake, the outer books burst off, the
+## small book and its splinter show (the art), and it can't be hurt for the 60 f it takes.
 func _start_phase() -> void:
 	phase = 2
 	hp = int(D["phase2_at"])
@@ -553,8 +595,13 @@ func _start_phase() -> void:
 	state_f = 1
 	hit_done = true
 	picks = 0
+	chain_next = ""
+	var hs := int(CombatTuning.section("juice")["phase_hitstop_f"])
+	freeze = hs
+	target.freeze = maxi(target.freeze, hs)
 	room.shake("phase")
 	room.clear_shots()
+	debris(point("body", Vector2(6, -44)), 14, 0, 2.2)
 	phase_changed.emit()
 
 
@@ -565,6 +612,8 @@ func _defeat() -> void:
 	freeze = int(D["defeat_hitstop_f"])
 	room.clear_shots()
 	room.shake("defeat")
+	room.slowmo(int(CombatTuning.section("juice")["final_blow_slowmo_f"]), 0.34)
+	debris(point("body", Vector2(6, -44)), 16, 0, 2.4)
 	if events:
 		events.enemy_freed.emit(self)
 	defeated.emit()
@@ -681,6 +730,33 @@ func _sync() -> void:
 	_sprite.position.x = (3 if (state == St.PHASE and (_anim_t / 2) % 2 == 0) else 0)
 	var reduce: bool = room != null and room.reduce_flashes
 	_sprite.set_flash(2 if flash > 0 else 0, 0.5 if reduce else 1.0)
+	# phase 2: the splinter's cold light, a stepped additive glow on the heart point
+	_glow.visible = phase == 2 and not is_freed() and state != St.PHASE
+	if _glow.visible:
+		_glow.position = ((shard_point() - feet).round()) * 3.0
+		_glow.step = (_anim_t / 14) % 2
+		_glow.queue_redraw()
+
+
+## The splinter's glow: rings of 3x3 blocks, additive, two brightness steps (like the room lamps' glow).
+class _Glow:
+	extends Node2D
+	var step := 0
+
+	func _ready() -> void:
+		var m := CanvasItemMaterial.new()
+		m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		material = m
+
+	func _draw() -> void:
+		var r := 9 + step
+		for y in range(-r, r + 1):
+			for x in range(-r, r + 1):
+				var d := sqrt(float(x * x + y * y))
+				if d > r:
+					continue
+				var a := 0.05 if d > r * 0.66 else (0.10 if d > r * 0.33 else 0.17)
+				draw_rect(Rect2(x * 3, y * 3, 3, 3), Color(0.43, 0.5, 0.95, a))
 
 
 ## Where the small book lies once the heap has fallen apart (the "book" point of the defeat frames).

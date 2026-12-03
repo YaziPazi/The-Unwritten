@@ -46,7 +46,7 @@ func refresh() -> void:
 	if e:
 		lines.append("%s %s  hp %d  poise %d  d %d" % [e.get_script().get_global_name(), e.state_name(), e.hp, e.poise, int(e.distance())])
 	else:
-		lines.append("no enemy (R Dog-Ear, G Spitter, O the Overdue)")
+		lines.append("no enemy (R Dog-Ear, G Spitter, O Penance)")
 	lines.append("1 Nib 2 Hardcover  R respawn  T slow%s  H boxes  B backdrop  F5 reload" % (" ON" if room.slow_mo else ""))
 	if _note_t > 0:
 		_note_t -= 1

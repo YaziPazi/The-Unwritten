@@ -80,7 +80,13 @@ static func bark(arena: CombatArena, id: String, who: Node2D, up := 40.0) -> voi
 	if s != null and s.has_method("bark_at"):
 		var b = s.bark_at(arena.host, id, who.feet + Vector2(0, -up))
 		if b != null and "follow" in b:
-			b.follow = who
+			# follow the speaker, but keep the line inside the view (he is often against a wall)
+			var anchor := _BarkAnchor.new()
+			anchor.who = who
+			anchor.host = arena.host
+			anchor.half = CombatText.width(bark_text(id)) / 3.0 + 4.0  # UI px -> native px
+			b.add_child(anchor)
+			b.follow = anchor
 			b.follow_offset = Vector2(0, -up)
 		return
 	arena.bark(bark_text(id), who, 120, up)
@@ -116,3 +122,18 @@ static func card_title(id: String, fallback: String) -> String:
 	if s != null and s.has_method("card"):
 		return str(s.card(id).get("title", fallback))
 	return fallback
+
+
+class _BarkAnchor:
+	extends Node2D
+	var who: Node2D
+	var host: Room
+	var half := 30.0
+	var feet: Vector2:
+		get:
+			if not is_instance_valid(who):
+				return Vector2.ZERO
+			var left: float = host.cam.x / Room.S
+			var lo := left + minf(half, 100.0)
+			var hi := left + 213.0 - minf(half, 100.0)
+			return Vector2(clampf(who.feet.x, lo, maxf(lo, hi)), who.feet.y)

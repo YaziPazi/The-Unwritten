@@ -268,6 +268,9 @@ func _spawn_enemies() -> void:
 		var d := arena.spawn_dog_ear(int(e.get("step", 3)), float(e["x"]), str(e.get("variant", "")))
 		d.teaches = bool(cfg.get("tutorial", false))
 		d.facing = -1
+	# a second wave hops in once the first is freed (it counts toward the room from the start)
+	_wave2 = cfg.get("wave2", []).duplicate()
+	arena.reserve = _wave2.size()
 	if bool(cfg.get("tutorial", false)):
 		arena.arm_glyph("j")
 		arena.events.hit_landed.connect(func(_a, _t, _d, _k): _bark_once("CB-first-hit"), CONNECT_ONE_SHOT)
@@ -297,6 +300,30 @@ func _make_gate() -> void:
 
 
 var _east_limit := 0.0
+var _wave2: Array = []
+var _wave_t := 0
+
+
+## The second wave: when only the reserve is left, they come in from the far side after a short beat,
+## each with a puff of page bits, and wait a moment before their first attack.
+func _tick_waves() -> void:
+	if _wave2.is_empty() or arena.living() > arena.reserve:
+		_wave_t = 0
+		return
+	_wave_t += 1
+	if _wave_t < 50:
+		return
+	for e in _wave2:
+		var x := float(e["x"])
+		if absf(x - inky.feet.x) < 50.0:  # never on top of him
+			x = clampf(inky.feet.x + (60.0 if inky.feet.x < width / 2.0 else -60.0), arena.wall_min + 12.0, arena.wall_max - 12.0)
+		var d := arena.spawn_dog_ear(3, x, str(e.get("variant", "")))
+		d.idle_left = 70
+		arena.fx.burst("fleck", Vector2(x, floor_y - 8.0), 7, 0, 1.3, 26)
+		arena.fx.spawn("dust", Vector2(x, floor_y), 1)
+	_wave2.clear()
+	arena.reserve = 0
+	_bark_once("CB-pair" if cfg.get("barks", []).is_empty() else "FO-dogears-flee")
 
 
 func _set_seal(f: int) -> void:
@@ -336,12 +363,18 @@ func _bark_once(id: String) -> void:
 	CombatStory.bark(arena, id, inky, 38.0)
 
 
+## Out of drops: a clear beat (slow motion on the last hit, the room dims in steps), then back to the
+## checkpoint with full drops.
 func _on_down() -> void:
 	if _down:
 		return
 	_down = true
 	arena.locked = true
-	await get_tree().create_timer(0.9).timeout
+	arena.slowmo(40, 0.34)
+	arena.fx.burst("drop", inky.feet + Vector2(0, -14), 8, 0, 1.6, 34)
+	await get_tree().create_timer(0.7).timeout
+	await overlay.dim_out()
+	await get_tree().create_timer(0.25).timeout
 	CombatStory.respawn()
 
 
@@ -365,6 +398,7 @@ func _physics_process(_delta: float) -> void:
 		_exit(w)
 	elif cfg.has("east") and open_east and inky.feet.x >= inky.walk_max - 0.5 and inky.on_floor():
 		_exit(cfg["east"])
+	_tick_waves()
 	_room_step()
 
 

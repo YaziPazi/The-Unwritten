@@ -61,7 +61,7 @@ Code map:
 
 Flow: Title > New Game > opening film > Moon Roof (fetch the page, drop through the skylight) > loft (lands on the
 bed) > library (desk talk) > lobby > bar > desk (starter choice) > the new door > forest F1, F2 > ruin R1 > R2
-(reading lamp) > R3 (the Overdue) > BOOK RECOVERED > the hall lamp > fade home to the desk > end card > title.
+(reading lamp) > R3 (Penance) > BOOK RECOVERED > the hall lamp > fade home to the desk > end card > title.
 `godot --headless --path . res://tests/first15_flow.tscn` plays all of it by script (and Continue afterwards).
 
 - **Story** (autoload, `scripts/story.gd`): flags (`get_flag/set_flag/has_flag`, saved under "flags" in the save;
@@ -261,6 +261,9 @@ bed) > library (desk talk) > lobby > bar > desk (starter choice) > the new door 
 
 ## Combat (first region)
 
+The region-1 mini-boss is called **Penance** (Yazzy, Dec 3; no "the"). It was "the Overdue" while it was built, so
+the code, tuning key, bark ids and art files still say `overdue` (`overdue.gd`, `"overdue"`, `OV-*`, `overdue_sheet.png`).
+
 Design: `studio/design/combat_and_starter_items_v2.md` and `studio/design/miniboss.md`; every number is in
 `data/combat_tuning.json` (F5 reloads it in the test room).
 - `scripts/combat/combat_arena.gd` (CombatArena): the fight as a child of any side-view room. It steps Inky's
@@ -272,13 +275,13 @@ Design: `studio/design/combat_and_starter_items_v2.md` and `studio/design/minibo
 - Enemies: `dog_ear.gd` (+ Spitter and damp variants from the tuning file), `overdue.gd` (the mini-boss),
   `practice_goose.gd`. `combat_shot.gd` = pages and floor waves with a red ring that travels with them.
 - Rooms: `scripts/rooms/combat_region_room.gd` builds the five region-1 rooms from `data/region1_rooms.json` and the
-  environment artist's layouts in `art/rooms/region1/`; `combat_boss_room.gd` adds the Overdue's intro, phases, the
+  environment artist's layouts in `art/rooms/region1/`; `combat_boss_room.gd` adds Penance's intro, phases, the
   book and BOOK RECOVERED. `scripts/starter_choice.gd` is the starter scene in the library (the book is greyed
   out: not ready yet). `scripts/combat/combat_story.gd` is the only link to Story (flags, talks, barks, checkpoints).
 - Test room: `godot --path . -- --combat` (debug builds). Tests: `tests/combat_tests.tscn` (frame data),
   `tests/region_tests.tscn` (a bot plays forest -> boss -> home with both items; `-- --tune` runs the boss against
   bots of different skill), `tests/starter_tests.tscn`. `tests/boss_shots.tscn` dumps frames of each boss attack.
 - Tuning that differs from the design docs on purpose (bot runs showed mashing J beat the boss in about 8 s with
-  the design numbers): the Overdue has 360 HP (phase 2 at 180), takes 25 % damage from light hits unless it is
+  the design numbers): Penance has 360 HP (phase 2 at 180), takes 25 % damage from light hits unless it is
   open (stuck after a Slam, recoiling, staggered or tumbling; bash 50 %, thrown cover 60 %), J alone never
   staggers it, and a riposte takes 4 poise instead of always staggering. All under `overdue` in the tuning file.

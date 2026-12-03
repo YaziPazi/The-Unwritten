@@ -1,6 +1,6 @@
 class_name CombatShot
 extends Node2D
-## A projectile or floor wave (Dog-Ear Spitter's page, the Overdue's pages and Shard Pulse waves).
+## A projectile or floor wave (Dog-Ear Spitter's page, Penance's pages and Shard Pulse waves).
 ## Rule (miniboss.md 4.1): a red ring travels with it, sized every frame from (distance to Inky's
 ## hurtbox / speed), so it always closes the moment it reaches him, even if he moves.
 ## A deflect with the Hardcover reflects a page (x1.5 speed) back at the enemies; any other deflect

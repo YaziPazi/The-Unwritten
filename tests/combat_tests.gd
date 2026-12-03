@@ -351,7 +351,7 @@ func t11_lunge() -> void:
 		ok(is_equal_approx(d.feet.x, x0) and d.lunge_stopped, "11: Lunge from %d px stops on contact" % dist)
 
 
-# --- first-region additions (miniboss.md): projectiles and the Overdue -------------------------------
+# --- first-region additions (miniboss.md): projectiles and Penance -------------------------------
 
 ## A page fired at Inky from the right at `height` above the floor (centre), 90 px/s.
 func _page(x: float, height: float) -> CombatShot:
@@ -461,7 +461,7 @@ func t13_overdue() -> void:
 	hp0 = o.hp
 	press(&"counter")
 	await step_until(func(): return o.hp < hp0, 40)
-	ok(hp0 - o.hp == 30, "13: the riposte lands in full on an open Overdue (30)")
+	ok(hp0 - o.hp == 30, "13: the riposte lands in full on an open Penance (30)")
 	# Slam: double ring 40 f; stepping back gets out; then it is stuck 50 f with no armour and takes full damage
 	o = await _overdue("nib", 150.0 - 40.0 - 30.0)
 	o.forced_next = "slam"

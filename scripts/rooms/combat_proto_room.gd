@@ -3,7 +3,7 @@ extends HkmRoom
 ## Combat prototype 1 test room (design v2, 5.1): one screen, 213x160 native, floor y 140, walls x 4 / 209,
 ## a 48 px ledge at x 140-188, 40 px up. Inky (x 30) vs Dog-Ear (x 160). The fight itself is a CombatArena.
 ## Debug: 1 / 2 switch item (Nib / Hardcover; 3 = book, not built), R respawn Dog-Ear (folded, step 2),
-## Shift+R from asleep, G spawn a Spitter, O spawn the Overdue, T slow motion 0.25x, H boxes, F5 reload
+## Shift+R from asleep, G spawn a Spitter, O spawn Penance, T slow motion 0.25x, H boxes, F5 reload
 ## tuning, B library backdrop (readability check). Esc / Start pause (P is next to L, so it doesn't pause).
 
 const BG := Color8(0x06, 0x04, 0x09)

@@ -16,6 +16,7 @@ var _card_y := 150.0
 var _card_step := 0  # 0..4 (stepped in / out)
 var _ui: Node2D
 var _acc := 0.0
+var veil := 0  # 0..4: the screen dims in steps (Inky is down)
 
 
 func _ready() -> void:
@@ -67,7 +68,17 @@ func card(text: String, seconds: float, y := 150.0) -> void:
 	_ui.queue_redraw()
 
 
+## The defeat beat: the room dims in four steps (stepped, no smooth fade).
+func dim_out() -> void:
+	for i in range(1, 5):
+		veil = i
+		_ui.queue_redraw()
+		await get_tree().create_timer(0.12).timeout
+
+
 func _draw_ui() -> void:
+	if veil > 0:
+		_ui.draw_rect(Rect2(0, 0, 320, 240), Color(BAR, veil * 0.22))
 	if bar > 0:
 		_ui.draw_rect(Rect2(0, 0, 320, bar), BAR)
 		_ui.draw_rect(Rect2(0, 240 - bar, 320, bar), BAR)

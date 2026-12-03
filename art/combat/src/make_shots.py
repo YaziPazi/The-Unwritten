@@ -1,4 +1,4 @@
-"""Projectiles (original pixel art, drawn from text maps): the page shot (Dog-Ear Spitter, the Overdue's
+"""Projectiles (original pixel art, drawn from text maps): the page shot (Dog-Ear Spitter, Penance's
 Page Spit; 7x5 inside a 9x7 cell, 2-frame flutter, faces/flies left) and the Shard Pulse floor wave
 (16x10, 2 frames, travels left; the game mirrors both). Paper f6ebc9 d8c08a, fold 94806c, outline 0c0a14;
 wave: paper crest over Inky-ramp ink 36314f 68627c."""

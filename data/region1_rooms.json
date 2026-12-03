@@ -1,5 +1,5 @@
 {
- "_doc": "Region 1 combat rooms (design/miniboss.md section 11). Art and geometry come from art/rooms/region1/<art>_layout.json (the environment artist's format) when it exists; without it the room is a clearly marked code-drawn placeholder using the numbers here. enemies: type dog_ear, step 1 = the asleep tutorial Dog-Ear, 3 = open; variant spitter / damp. barks: a line over Inky the first time he passes x.",
+ "_doc": "Region 1 combat rooms (design/miniboss.md section 11). Art and geometry come from art/rooms/region1/<art>_layout.json (the environment artist's format) when it exists; without it the room is a clearly marked code-drawn placeholder using the numbers here. enemies: type dog_ear, step 1 = the asleep tutorial Dog-Ear, 3 = open; variant spitter / damp. barks: a line over Inky the first time he passes x. wave2: enemies that hop in once the first wave is freed (the room is clear only after them).",
  "region1_forest": {
   "art": "f1",
   "width": 284,
@@ -76,7 +76,12 @@
     "id": "CB-pair"
    }
   ],
-  "readables": []
+  "readables": [],
+  "wave2": [
+   {
+    "x": 236
+   }
+  ]
  },
  "region1_ruin": {
   "art": "r1",
@@ -116,7 +121,12 @@
     "id": "RU-windows"
    }
   ],
-  "readables": []
+  "readables": [],
+  "wave2": [
+   {
+    "x": 90
+   }
+  ]
  },
  "region1_ruin2": {
   "art": "r2",

@@ -1,6 +1,6 @@
 class_name CombatBossRoom
 extends CombatRegionRoom
-## R3, the collapsed reading hall: the Overdue (design/miniboss.md). One screen, camera locked.
+## R3, the collapsed reading hall: Penance (design/miniboss.md). One screen, camera locked.
 ## Flow: Inky passes x 70 -> letterbox bars, roots seal the entrance, the heap gets up, its bark, the name
 ## card, bars out (about 4 s; on a retry none of that: it assembles in 0.5 s) -> the fight (two phases)
 ## -> last hit: 20 f hitstop, its last bark, the heap sags, the loose pages drift to the small book and
@@ -16,6 +16,8 @@ var boss: Overdue
 var fighting := false
 var book_ready := false
 
+var bar: BossBar
+var _tint_step := 0
 var _door_seal: Sprite2D
 var _book: Sprite2D
 var _book_t := 0
@@ -53,6 +55,9 @@ func _after_build() -> void:
 		_started = true
 	else:
 		arena.add_enemy(boss)
+		bar = BossBar.new()
+		bar.marker = float(CombatTuning.section("overdue")["phase2_at"]) / float(CombatTuning.section("overdue")["hp"])
+		add_child(bar)
 		boss.phase_changed.connect(_on_phase2)
 		boss.low_hp.connect(func(): CombatStory.bark(arena, "OV-low", boss, 62.0))
 		boss.defeated.connect(_on_defeated)
@@ -70,6 +75,9 @@ func _door_frames(frames: Array) -> void:
 
 func _room_step() -> void:
 	_book_t += 1
+	if bar != null:
+		bar.set_health(float(boss.hp) / float(CombatTuning.section("overdue")["hp"]), boss.phase)
+		bar.tick()
 	if _book.visible:
 		_book.region_rect = Rect2(17 if (_book_t / 42) % 2 == 1 else 0, 0, 17, 13)
 	if not _started and inky.feet.x > float(cfg["boss"]["trigger_x"]):
@@ -88,6 +96,7 @@ func _intro() -> void:
 	if retry:
 		_door_seal.region_rect = Rect2(72, 0, 24, 44)
 		boss.wake(true)
+		bar.ink_in()
 		return
 	CombatStory.set_flag("boss1_seen")
 	busy = true
@@ -99,18 +108,38 @@ func _intro() -> void:
 	await get_tree().create_timer(0.7).timeout
 	CombatStory.bark(arena, "OV-B1", boss, 62.0)
 	await get_tree().create_timer(0.9).timeout
-	await overlay.card("THE OVERDUE", 1.5, 178.0)
+	await overlay.card("PENANCE", 1.5, 178.0)
 	overlay.bars(false)
 	arena.locked = false
 	busy = false
+	bar.ink_in()  # its health bar inks in as control comes back
 	CombatStory.bark(arena, "OV-B1-inky", inky, 38.0)
 
 
+## Phase 2: the hall goes colder in three steps as the splinter shows (the fighters' light and the room
+## layers shift toward the moon's blue), then its line, then Inky's.
 func _on_phase2() -> void:
+	_cool_room()
+	await get_tree().create_timer(0.35).timeout
 	CombatStory.bark(arena, "OV-B2", boss, 62.0)
 	await get_tree().create_timer(1.8).timeout
 	if fighting:
 		CombatStory.bark(arena, "OV-B2-inky", inky, 38.0)
+
+
+func _cool_room() -> void:
+	for i in range(1, 4):
+		_tint_step = i
+		var k := i / 3.0
+		arena.tint = MOON_TINT.lerp(Color(0.66, 0.78, 1.0), k)
+		for l in _layers:
+			(l[0] as Sprite2D).modulate = Color(1, 1, 1).lerp(Color(0.8, 0.86, 1.0), k)
+		await get_tree().create_timer(0.18).timeout
+
+
+func light_sprite(sprite: LitSprite, _at: Vector2, brightness := 1.0, _rim := true) -> void:
+	sprite.set_light(arena.tint if arena != null else MOON_TINT, brightness, true)
+	sprite.rim_toward = 0.0
 
 
 func _on_cleared() -> void:
@@ -120,6 +149,9 @@ func _on_cleared() -> void:
 func _on_defeated() -> void:
 	fighting = false
 	busy = true
+	if bar != null:
+		bar.set_health(0.0, boss.phase)
+		bar.break_apart()
 	CombatStory.set_flag("boss1_defeated")
 	CombatStory.drops = comp.drops
 	await get_tree().create_timer(0.5).timeout

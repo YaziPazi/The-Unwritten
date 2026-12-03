@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": "first15-v3",
-    "mission_shape": "goal (starter_chosen_*: S14-S14f; the book is named there: Bea) -> journey (forest_enter, read_forest_*, FO barks, Dog-Ear fights) -> ruin (ruin_enter, read_ruin_*, lamp_save) -> boss (the Overdue: OV-* barks, per miniboss.md) -> book recovered (touch the book: boss_book_freed FP1-FP4, then the lift with bark OV-B4, then cards.book_recovered) -> ending: save at the lamp, stepped fade to the desk, mission_return_desk (MR1-MR9), then cards.end. There is no ruin-only ending.",
-    "new_text_for_yazzy": "The readable objects (RD1-RD5), the book's name (Bea, in S14), the Overdue's fragments (OV-B1, OV-B2, OV-low, OV-B3), the book beat (FP1-FP4) and the lore lines D6-D6c, S14b-S14e, MR1-MR9 are new wording built only on his canon; he should approve them.",
+    "mission_shape": "goal (starter_chosen_*: S14-S14f; the book is named there: Bea) -> journey (forest_enter, read_forest_*, FO barks, Dog-Ear fights) -> ruin (ruin_enter, read_ruin_*, lamp_save) -> boss (Penance: OV-* barks, per miniboss.md) -> book recovered (touch the book: boss_book_freed FP1-FP4, then the lift with bark OV-B4, then cards.book_recovered) -> ending: save at the lamp, stepped fade to the desk, mission_return_desk (MR1-MR9), then cards.end. There is no ruin-only ending.",
+    "new_text_for_yazzy": "The readable objects (RD1-RD5), the book's name (Bea, in S14), Penance's fragments (OV-B1, OV-B2, OV-low, OV-B3), the book beat (FP1-FP4) and the lore lines D6-D6c, S14b-S14e, MR1-MR9 are new wording built only on his canon; he should approve them.",
     "source": "opening_script_v3.md (opening, roof, desk), combat_and_starter_items_v2.md section 1 (starter scene, narrative pass)",
     "format": "Every array under 'talks' can be passed straight to Talk.start(lines). A line is {\"speaker\", \"text\"}; extra keys (id, auto_next, hold, after) are ignored by talk.gd today and are for the new opening/combat code. Speakers: librarian, inky, bartender, shroomy, and \"\" for a room message (no portrait, no blips).",
     "needs_code": [
@@ -238,11 +238,11 @@
 
     "FO-dogears-flee":  {"speaker": "inky", "text": "...they're running away?", "note": "first time Dog-Ears flee from the arena direction"},
 
-    "OV-B1":            {"speaker": "overdue", "text": "—did you lock the back door?", "note": "miniboss.md B1, wake: after the assemble, as the roots close the entrance; page-rustle blips; then the name card THE OVERDUE. The Overdue's lines are torn scraps of other people's memories: they start with a dash (the tear), never with Inky's dots"},
+    "OV-B1":            {"speaker": "overdue", "text": "—did you lock the back door?", "note": "miniboss.md B1, wake: after the assemble, as the roots close the entrance; page-rustle blips; then the name card PENANCE. Penance's lines are torn scraps of other people's memories: they start with a dash (the tear), never with Inky's dots"},
     "OV-B1-inky":       {"speaker": "inky",    "text": "...i. um. ...what door?", "note": "as the bars retract; not on a retry"},
     "OV-B2":            {"speaker": "overdue", "text": "—Bea? Bea, come and look—", "note": "miniboss.md B2, phase 2, as the outer books fall and the mission book shows; this scrap comes from the mission book itself"},
     "OV-B2-inky":       {"speaker": "inky",    "text": "...oh. that's... that's bea.", "note": "phase 2, when the mission book shows in its chest; once"},
-    "OV-low":           {"speaker": "overdue", "text": "—we're out of milk again.", "note": "NEW key. The Overdue at low health (suggest 40 HP or under), once per attempt"},
+    "OV-low":           {"speaker": "overdue", "text": "—we're out of milk again.", "note": "NEW key. Penance at low health (suggest 40 HP or under), once per attempt"},
     "OV-low-drops":     {"speaker": "inky",    "text": "n-no. not yet. not yet...", "note": "Inky at 1 drop, once per attempt"},
     "OV-B3":            {"speaker": "overdue", "text": "—can you leave the light on?", "note": "miniboss.md B3, freed: on the last hit, as the heap sags. The reading lamp lighting itself afterwards answers it; nobody says so"},
     "OV-B4":            {"speaker": "inky",    "text": "...um. hi, bea.", "note": "miniboss.md B4, as Inky lifts the book over his head, after boss_book_freed closes and before the BOOK RECOVERED banner. His only line in the beat"}

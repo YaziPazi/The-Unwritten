@@ -62,6 +62,29 @@ func particle(name: String, pos: Vector2, vel: Vector2, life: int, grav := 0.06)
 			"cell": Vector2(_meta[name]["cell"][0], _meta[name]["cell"][1]), "frames": int(_meta[name]["frames"])})
 
 
+## A loose bit thrown with gravity: one `cell`-sized frame `index` of a strip texture (book debris, page bits).
+func bit(tex: Texture2D, cell: Vector2, index: int, pos: Vector2, vel: Vector2, life: int, grav := 0.12) -> void:
+	var s := Sprite2D.new()
+	s.texture = tex
+	s.centered = false
+	s.region_enabled = true
+	s.region_rect = Rect2(Vector2(cell.x * index, 0), cell)
+	s.scale = Vector2(3, 3)
+	s.position = pos.round() * 3
+	add_child(s)
+	_parts.append({"sprite": s, "pos": pos, "vel": vel, "grav": grav, "life": life, "age": 0, "cell": cell, "frames": 1,
+			"blink": true})
+
+
+## A burst of `n` particles of effect `name` fanned around direction `dir` (-1 / 1; 0 = all round).
+func burst(name: String, pos: Vector2, n: int, dir: int, speed := 1.2, life := 22) -> void:
+	for i in n:
+		var a := (float(i) + 0.5) / float(n)  # 0..1
+		var vx := (0.4 + a) * speed * dir if dir != 0 else (a * 2.0 - 1.0) * speed
+		var vy := -0.4 - 1.1 * absf(sin(a * 7.3 + float(n)))
+		particle(name, pos, Vector2(vx, vy), life + (i % 3) * 4, 0.12)
+
+
 func tick() -> void:
 	for e in _live.duplicate():
 		e["left"] = int(e["left"]) - 1
@@ -89,6 +112,8 @@ func tick() -> void:
 		var cell: Vector2 = p["cell"]
 		if int(p["frames"]) > 1 and int(p["age"]) > int(p["life"]) / 2:
 			s.region_rect = Rect2(Vector2(cell.x, 0), cell)
+		if p.get("blink", false) and int(p["age"]) > int(p["life"]) * 2 / 3:
+			s.visible = (int(p["age"]) / 2) % 2 == 0  # blinks out (stepped, no fade)
 		if int(p["age"]) >= int(p["life"]):
 			s.queue_free()
 			_parts.erase(p)

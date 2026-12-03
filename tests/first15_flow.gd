@@ -2,7 +2,7 @@ extends "res://tests/playtest_runner.gd"
 ## Scripted playthrough of the first mission, from New Game to the end card and back to the title:
 ## film (skipped) -> Moon Roof (page, skylight) -> loft (lands on the bed) -> library (gates, desk talk)
 ## -> lobby -> bar -> desk (starter choice) -> the region-1 door -> forest F1, F2 -> ruin R1 -> R2
-## (readables, reading lamp save) -> R3 (the Overdue, the book, BOOK RECOVERED) -> home to the desk ->
+## (readables, reading lamp save) -> R3 (Penance, the book, BOOK RECOVERED) -> home to the desk ->
 ## end card -> title -> Continue. Real input where it matters (talk keys, the prompt, attacks, doors);
 ## long walks are shortened by placing Inky near the trigger first.
 ## Prints PASS/FAIL and quits with the number of failures. With a display it saves screenshots to
@@ -455,12 +455,12 @@ func _boss_and_home() -> void:
 		await until(func(): return feet().y == 140.0, 2.0)
 		await place(24)
 	Input.action_press("move_right")
-	ok(await until(func(): return Story.has_flag("boss1_seen"), 6.0), "hall: walking in starts the Overdue's intro (boss1_seen)")
+	ok(await until(func(): return Story.has_flag("boss1_seen"), 6.0), "hall: walking in starts Penance's intro (boss1_seen)")
 	Input.action_release("move_right")
 	await secs(2.2)
 	await shot("flow_boss_intro")
 	ok(await until(free_to_move, 12.0), "hall: the intro ends and control returns")
-	ok(await fight(400.0), "the Overdue is beaten")
+	ok(await fight(400.0), "Penance is beaten")
 	ok(await until(func(): return Story.has_flag("boss1_defeated"), 6.0), "boss1_defeated set")
 	ok(not Story.has_flag("mission1_book"), "the book is not Inky's until he picks it up")
 	ok(Objective.current() == "Pick up the freed book.", "objective: %s" % Objective.current())

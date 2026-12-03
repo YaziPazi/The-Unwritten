@@ -1,7 +1,7 @@
 extends Node
 ## Scripted playthrough of region 1 with a bot (tests/combat_bot.gd), for both starter items:
 ## forest (the Dog-Ear tutorial) -> forest 2 (the pair, one attacks at a time) -> ruin (Dog-Ear + Spitter)
-## -> ruin 2 (the lamp) -> the Overdue (intro, two phases, defeat, the book, BOOK RECOVERED) -> home.
+## -> ruin 2 (the lamp) -> Penance (intro, two phases, defeat, the book, BOOK RECOVERED) -> home.
 ## Also: a defeat sends Inky back to the checkpoint with full drops, and the boss intro is skipped on a retry.
 ##   godot --headless --path . res://tests/region_tests.tscn            (PASS / FAIL, exit code = failures)
 ##   ... -- --shots=/abs/dir   with a display: saves stills of each room and of the boss fight
@@ -149,7 +149,13 @@ func walk_to(x: float, ticks := 900) -> void:
 func fight(label: String, max_ticks: int) -> bool:
 	var r := room()
 	var d0: int = r.comp.drops
-	var t: int = await wait_for(func(): return room() != r or r.arena.living() == 0 or r.comp.down, max_ticks)
+	var n := [0]
+	var tag := label.replace(" ", "_")
+	var t: int = await wait_for(func():
+		n[0] += 1
+		if shots_dir != "" and n[0] % 100 == 0 and n[0] <= 800:
+			shot("fight_%s_%03d" % [tag, n[0] / 100])
+		return room() != r or r.arena.living() == 0 or r.comp.down, max_ticks)
 	var won: bool = room() == r and r.arena.living() == 0 and not r.comp.down
 	report.append("%s: %s in %.1f s, drops %d -> %d, %s" % [label, "won" if won else ("DOWN" if r.comp.down else "timeout"),
 			t / 60.0, d0, r.comp.drops, str(bot.stats)])
@@ -222,7 +228,7 @@ func play(item: String) -> void:
 	await leave(1, "region1_forest2")
 	# F2: the pair
 	r = room()
-	check(r.room_id == "region1_forest2" and r.arena.living() == 2, "%s F2: two Dog-Ears" % item)
+	check(r.room_id == "region1_forest2" and r.arena.enemies.size() == 2 and r.arena.reserve == 1, "%s F2: two Dog-Ears, one more to come" % item)
 	var overlap := [0]
 	var probe := func():
 		var n := 0
@@ -241,7 +247,7 @@ func play(item: String) -> void:
 	await leave(1, "region1_ruin")
 	# R1: Dog-Ear + Spitter
 	r = room()
-	check(r.room_id == "region1_ruin" and r.arena.living() == 2, "%s R1: a Dog-Ear and a Spitter" % item)
+	check(r.room_id == "region1_ruin" and r.arena.enemies.size() == 2 and r.arena.reserve == 1, "%s R1: a Dog-Ear and a Spitter, one more to come" % item)
 	await shot("r1_%s_enter" % item)
 	won = await fight("%s R1 spitter" % item, 60 * 150)
 	check(won, "%s R1: both freed" % item)
@@ -262,7 +268,7 @@ func play(item: String) -> void:
 				await get_tree().physics_frame
 	check(r.comp.drops == 5, "%s R2: the reading lamp refills the drops" % item)
 	await leave(1, "region1_boss")
-	# R3: the Overdue
+	# R3: Penance
 	r = room()
 	check(r is CombatBossRoom and r.boss.state == Overdue.St.HEAP, "%s R3: the heap lies dormant" % item)
 	await shot("r3_%s_enter" % item)
@@ -274,6 +280,8 @@ func play(item: String) -> void:
 	t = await wait_for(func(): return not r.arena.locked, 60 * 8)
 	check(t >= 0 and t <= 60 * 6, "%s R3: the intro gives control back within 6 s (%d f)" % [item, t])
 	check(CombatStory.has_flag("boss1_seen") and r.inky.walk_min >= 20.0, "%s R3: boss1_seen set, the entrance is sealed" % item)
+	await wait_for(func(): return r.bar.state == BossBar.St.SHOWN, 120)
+	check(r.bar.state == BossBar.St.SHOWN and r.bar.title == "Penance", "%s R3: the health bar inks in, named Penance" % item)
 	var snap := [0]
 	var boss: Overdue = r.boss
 	var snapper := func():
@@ -283,9 +291,10 @@ func play(item: String) -> void:
 	get_tree().physics_frame.connect(snapper)
 	var saw_p2 := [false]
 	boss.phase_changed.connect(func(): saw_p2[0] = true; shot("r3_%s_phase2" % item))
-	won = await fight("%s R3 the Overdue" % item, 60 * 240)
+	won = await fight("%s R3 Penance" % item, 60 * 240)
 	get_tree().physics_frame.disconnect(snapper)
-	check(won, "%s R3: the Overdue is beaten" % item)
+	check(won, "%s R3: Penance is beaten" % item)
+	check(r.bar != null and r.bar.state in [BossBar.St.BREAKING, BossBar.St.GONE], "%s R3: its health bar breaks apart" % item)
 	check(saw_p2[0], "%s R3: phase 2 happened at 100 HP" % item)
 	check(CombatStory.has_flag("boss1_defeated"), "%s R3: boss1_defeated set" % item)
 	bot.release_all()
@@ -321,7 +330,7 @@ func retry_check() -> void:
 	await wait_for(func(): return not r.arena.locked and r.fighting, 60 * 8)
 	r.comp.drops = 1
 	var t: int = await wait_for(func(): return r.comp.down, 60 * 60)
-	check(t >= 0, "retry: the Overdue can beat a player who never defends")
+	check(t >= 0, "retry: Penance can beat a player who never defends")
 	await settle("region1_ruin2")
 	r = room()
 	check(r.room_id == "region1_ruin2" and r.comp.drops == 5, "retry: back at the checkpoint before the arena with full drops")
